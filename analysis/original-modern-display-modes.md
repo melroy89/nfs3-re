@@ -76,6 +76,8 @@ The 1.6.1 collector is a different byte sequence and retains
 the same key-length check. This dates the setting-to-collector
 path independently of which mode rows a driver supplies.
 
+In the 1.6.0 → 1.6.1 comparison, the insertion shift at `004482a2` now computes its endpoints from the saved old count in EBX. For old count N and insertion index I, both versions use `69 * (N - I)` DWORDs in the backward copy. In 1.6.0 the destination is derived from the count in memory after incrementing it, and the source is one stride below it. In 1.6.1 the source is derived from N and the destination is one stride above it. With serialized calls and a stable count, these expressions identify the same source and destination. Both clear the vacated slot and restore the forward direction before writing the record. This local comparison does not establish behavior if the count changes concurrently.
+
 ## 4. Count boundary differs from the headline limit
 
 At `00448263..0044826c`, Modern checks `count > 0x64` with unsigned **JA**, rather than `count >= 0x64`. A new unique candidate is admitted when count equals 100 and increments it to **101**. Duplicate/replacement processing occurs before that admission check. Original checks signed `count >= 20` before appending.
