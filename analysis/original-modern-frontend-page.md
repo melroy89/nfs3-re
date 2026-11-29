@@ -430,6 +430,15 @@ This establishes the advertised **MP150-022 conditional LOGO2 animation mechanis
 
 Final1.6.1 uses the separately audited **logos.qfs → LTBL →12-byte records** mechanism. The final atlas and conditional model keys must not be substituted for these historical16-byte records/two handles. This pass resolves the existence of the historical optional two-image route; the caller and package checks above date the metadata-driven consolidation to 1.6.0. Full asset correspondence remains follow-up work. For reconstruction, preserve version-specific count/identifier addresses: using1.4.0’s meaning of`007a1b90` in1.5.0 would overwrite its first uploaded identifier.
 
+A four-build operand check confirms the storage handoff. Search the PE `.code` raw bytes for the little-endian DWORD addresses and decode each matching operand:
+
+| Address | 1.5.2 and 1.5.3 | 1.6.0 and 1.6.1 |
+|---|---|---|
+| `007a1abc` | Four operands in each build. Two read the selection divisor, one publishes the loader count, and one tests it at animation entry. | No exact operand. The loader publishes its count at `007a1b90`. |
+| `0066133c` | No exact operand. | Two operands in each build. The loader sets EDI to the table base at `004a43c8`, and the draw routine adds the base while indexing a 12-byte record at `004a4598`. |
+
+Exact-address scanning covers direct operands in these EXEs. Computed aliases and address lifetimes across reloads remain outside that check.
+
 ### Adjacent resource-size helper and caller evidence
 
 Official final Modern places a separate helper at `004f1f88..004f1fad`.
