@@ -39,6 +39,8 @@ The progress setup differs after raster cleanup:
 
 The old x87 stack sequence is preserved in the capture, but the complete meaning of its two progress globals depends on the unverified contract of `004d1000` and associated renderer state. Accordingly, this comparison does not translate these globals into a progress-bar width, fill direction, or screen location.
 
+The original formats localized string ID `0x18c` with `%s` (format at `0053bdd8`). The 1.0.0 formatter at `00494c60` instead fetches ID `0x1e0` and applies `%s...` from `00538c24` without checking whether the returned string is empty. An empty translation therefore yields the three dots on this path. In 1.4.0 the helper moves to `00494c5c`, clears the output’s first byte, and skips formatting on an empty translation. The final helper retains that branch and the same format. This separates the first-release label change from the later suppression of a bare ellipsis. The displayed translation and render result remain untested.
+
 ## Retained evidence
 
 Run `python3 analysis/scripts/audit_loading_artwork_difference.py` (Python `pefile`, GNU `objdump`). The [manifest](evidence/audits/original-modern-loading-artwork.json) records full matched initializer spans, helper preservation/rounding witnesses, binary identities and exact float constants. Raw assembly remains ignored under `analysis/captures/modern-differences/loading-artwork/`.
