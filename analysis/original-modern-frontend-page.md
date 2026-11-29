@@ -206,6 +206,10 @@ The code establishes model-dependent logo admission and a30-entry stop check on 
 
 ### The per-logo registry filter first appears in 1.6.0
 
+In 1.5.2 and 1.5.3, the entry at `004a4390` first checks capability mask `0x06` at `007a3a58`. If admitted, it requests `logo.qfs` and sets its working count to 6 when that load succeeds. It publishes the final count at `007a1abc` on exit. In 1.5.2 it immediately tries `logo2.qfs`, raising the count to 8 on success. Version 1.5.3 inserts a call to the one-key predicate `00439ce0` at `004a43b1` before the second request. If key `0x25` is absent, it skips `logo2.qfs` and still publishes 6. If the key is present, the second load can still fail, also leaving 6. Both builds publish 0 if the initial gate blocks or the first load fails.
+
+Reproduce by disassembling `004a4390..004a43ce` in 1.5.2 and `004a4390..004a43d7` in 1.5.3, and reading the strings at `0053cf28` and `0053cf34`. This establishes a new dependency on a registered model key for the optional second logo resource. The display result and installed key availability remain untested.
+
 Across the twelve retained Modern executables, the call at `00460489` targets `004a4390` through 1.5.3 and `004a4374` starting in 1.6.0. The latter loader calls the single-key registry predicate at `004a440a` for each nonzero model key, independently of the car-selection background's two-key wrapper. Its record-loop span `004a4400..004a442e` is byte-identical in 1.6.0 and 1.6.1 (SHA-256 `17bb44e6fc520034385648d902f0f4dd6ada5dfab03202b5a7e3897f6017258a`). This includes the terminal-rejection fall-through described above.
 
 Both release packages contain the same `fedata/art/logos.qfs` (SHA-256 `af45f1f6fff4fc6a9e2681c96c87fdcde2629fb490b2f511725ea97e7cad1a30`). Reproduce by resolving the relative call in each archived executable, comparing the loop span and hashing the exact archive member. The ordinary route checks the Ford Falcon GT and HSV VT GTS records separately when their keys occur in the table. Actual slideshow output remains untested.
