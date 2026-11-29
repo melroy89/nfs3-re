@@ -349,6 +349,24 @@ The uninitialized section starts at RVA `0x16e000` throughout. Its header has ze
 
 The 1.4.0 image grows one page alongside a larger resource section. The uninitialized declaration and later section RVAs already match their final values in 1.2.0. The [display-mode comparison](original-modern-display-modes.md) identifies one consumer of the added address space. In 1.0.0 and 1.1.0, seven HIGHLOW operands point to `00a18400`, the record-bank base and the end of the original declared uninitialized range. From 1.2.0, the bank starts below that boundary at `00a18320`, and code reaches later records by adding a `0x114` stride per index. A scan of all HIGHLOW operands finds no direct value inside the added range in 1.2.0–1.6.1. The indexed bank illustrates why this scan alone cannot establish which storage is used. Reproduce by reading each type-3 relocation's file-backed DWORD and filtering values between the original end VA and the inspected build's declared uninitialized end.
 
+### Final release code changes relative to 1.6.0
+
+The archived 1.6.0 and official 1.6.1 code sections differ at **7,460 byte positions** in 256 contiguous runs across 31 aligned 4 KiB pages. The nine densest pages contain 6,980 of those positions. Extract the root executables, pair the code section bytes by VA and group unequal positions by `VA & ~0xfff` to reproduce.
+
+| Page start | Unequal bytes | Evidence in or near the page |
+|---|---:|---|
+| `004b5000` | 1,999 | [Renderer startup checks](original-modern-renderer-loading.md) |
+| `00517000` | 1,170 | [Retired renderer snapshots](original-modern-renderer-loading.md) and [mode and RNG helpers](original-modern-mode-selection.md) |
+| `004f8000` | 1,164 | [Renderer load and cleanup](original-modern-renderer-loading.md) |
+| `004a3000` | 1,043 | Application startup and dispatch |
+| `004be000` | 430 | [Display-mode setup and refresh](original-modern-mode-selection.md) |
+| `00448000` | 416 | [Collector and accessors](original-modern-display-modes.md) and [graphics-menu callers](original-modern-graphics-menu-transition.md) |
+| `004a6000` | 340 | [Startup paths](original-modern-startup-paths.md) and [language configuration](original-modern-language-table.md) |
+| `00524000` | 231 | Further code attribution pending |
+| `004f9000` | 187 | String and file helper region |
+
+The links identify mechanisms within each page. Full attribution by instruction or data item remains pending for the final release pair.
+
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
 The [initialized-data address index](original-modern-initialized-data-index.md) separately records all11,576 differing `DGROUP`/`.data` bytes in605 contiguous runs, with original/Modern bytes and relocation-operand annotations. It covers file-backed data only; types, object correspondence and initialization lifetimes still require explicit tracing.
