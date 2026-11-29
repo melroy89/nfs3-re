@@ -494,6 +494,8 @@ On page `004f9000`, one byte at `004f9194` follows the relocated NUL-copy routin
 
 On page `004e2000`, all 17 unequal bytes occur in address operands. Resolving them in each executable yields the same `GDIPLUS.DLL` name, the same ordered seven export names from `GdiplusStartup` through `GdiplusShutdown`, and the same PNG/JPEG MIME strings. The export table and slots, startup structure and two 16-byte encoder ID destinations move back by `0x80`. The DLL name and MIME strings move back by `0x84`. The startup structure and initial encoder IDs match byte for byte. This accounts for the page’s changes as data relocation. Screenshot behavior still depends on the surrounding code and the loaded GDI+ implementation.
 
+The adjacent screenshot page `004e3000` has 13 unequal bytes across nine operands. The three indirect calls still resolve to the slots for `GdipCreateBitmapFromGdiDib`, `GdipSaveImageToFile` and `GdipDisposeImage`. The screenshot directory prefix and `nfs3_%04d.%s` format match at their new addresses. The copy call follows the byte-identical 13-byte helper from `004f939c` to `004f93b8`. The last three operands follow the relocated PNG/JPEG encoder IDs and JPEG parameter record, whose initial bytes match. The page-level comparison establishes relocation of these references. Actual screenshot output remains untested.
+
 The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
 
 | Page start | Unequal bytes | Window (end exclusive) | Mechanism |
@@ -506,7 +508,7 @@ The other 480 unequal bytes fall across the 22 pages below. Each window runs fro
 | `004fb000` | 36 | `004fb747..004fb76e` | [INI environment key construction](ini-environment-contract.md#environment-key-construction-by-release) |
 | `00472000` | 27 | `00472158..00472de5` | Replaces the 25-byte [state 14 input gate](original-modern-state14.md#the-intermediate-gate-in-150-through-160) with NOPs and updates two call operands for relocated mode helpers. |
 | `004e2000` | 17 | `004e2ec3..004e2fdd` | Follows relocated GDI+ loader data and encoder storage. |
-| `004e3000` | 13 | `004e3041..004e3215` | Updates interface slots and screenshot filename construction operands. |
+| `004e3000` | 13 | `004e3041..004e3215` | Follows relocated GDI+ slots, screenshot data and the unchanged NUL-copy helper. |
 | `00489000` | 8 | `00489ade..00489bb2` | Follows the relocated NUL-copy and type-10 resource helpers. |
 | `00441000` | 6 | `00441baa..00441bc1` | Follows the relocated bounded byte copy at three call sites. |
 | `00490000` | 6 | `004900d1..00490124` | Follows the relocated integer-to-binary32 conversion. |
