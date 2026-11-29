@@ -21,6 +21,8 @@ For zero input, an existing held-state is cleared without queuing; if held-state
 
 Consumer `004c4480` handles a nonzero request, then clears the latch regardless of preparation/launch success. Requests can coalesce; the latch is not an outstanding-worker counter. These instructions support **MP140-049**'s one-second repeat mechanism but do not prove exactly one saved image per second under arbitrary event/consumer timing. Release/repress can queue sooner; existing pending events can refresh the timestamp. No repeat-rate measurement was performed.
 
+The retained 1.4.0 key hook already checks the screenshot enable cell and VK `0x2c` at `004cccee..004cccff`, then calls the repeat helper. At `004cdc6e` the helper compares elapsed time with 1,000, using `GetTickCount` through import slot `00534568`. The direct import call at `004cdc55` persists through 1.5.2. Starting with 1.5.3, the same site calls the game clock wrapper `004f2790`, while the threshold stays 1,000. The code at `004cdc50` in 1.3.1 belongs to a different routine, so its same-address caller does not indicate an earlier screenshot gate. These are static timing rules. Actual key-repeat and save rates remain untested.
+
 ## Numbering: atomic selection, not a directory maximum scan
 
 Original increments ordinary counter `005600f8` before formatting `%s\\nfs3_%02d.tga` and probes file existence, trying another number on collision (`004c44f9..004c4534`). Modern worker uses `LOCK XADD [006fd1e0],1`, then INC of the returned old value, to obtain low32(old+1) before formatting `nfs3_%04d.%s` (`004e31c4..004e31dc`). An existing non-directory file leads back to another atomic increment.
