@@ -212,6 +212,8 @@ Reproduce by disassembling `004a4390..004a43ce` in 1.5.2 and `004a4390..004a43d7
 
 Across the twelve retained Modern executables, the call at `00460489` targets `004a4390` through 1.5.3 and `004a4374` starting in 1.6.0. The latter loader calls the single-key registry predicate at `004a440a` for each nonzero model key, independently of the car-selection background's two-key wrapper. Its record-loop span `004a4400..004a442e` is byte-identical in 1.6.0 and 1.6.1 (SHA-256 `17bb44e6fc520034385648d902f0f4dd6ada5dfab03202b5a7e3897f6017258a`). This includes the terminal-rejection fall-through described above.
 
+Across the full 203-byte loader, 1.6.0 and 1.6.1 differ at only two bytes, `004a4396` and `004a43a0`. These are the displacements of the two path-copy calls, which retarget from `004f939c` to `004f93b8`. The 13-byte helper bodies at those respective addresses match. They copy the directory and then the filename through NUL, leaving the destination at the terminator between calls. The capability check, file admission, record loop and cleanup instructions are unchanged across that pair. Archive listings for 1.5.2 and 1.5.3 contain none of `logo.qfs`, `logo2.qfs` or `logos.qfs`, so those patch packages alone do not establish what was present in an installed game.
+
 Both release packages contain the same `fedata/art/logos.qfs` (SHA-256 `af45f1f6fff4fc6a9e2681c96c87fdcde2629fb490b2f511725ea97e7cad1a30`). Reproduce by resolving the relative call in each archived executable, comparing the loop span and hashing the exact archive member. The ordinary route checks the Ford Falcon GT and HSV VT GTS records separately when their keys occur in the table. Actual slideshow output remains untested.
 
 ## Official logo asset: conditional trailing records exist
