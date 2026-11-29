@@ -432,7 +432,17 @@ The 1.6.0 → 1.6.1 executable comparison finds **1,774 unequal bytes** in the e
 | `0054d300..0054d900` | 406 | Renderer and screenshot interface data, including names and slot tables. |
 | Other initialized data | 11 | Five at `00564400..00564500`, two each on the `00555c00` and `0055e800` pages, and one each on the `00561200` and `00567d00` pages. These are 256-byte windows. |
 
-The counts use equal virtual addresses. A relocated table contributes unequal bytes even when its decoded entries match. Field-level attribution remains open for the smaller windows and parts of the larger ones.
+The counts use equal virtual addresses. A relocated table contributes unequal bytes even when its decoded entries match. Field-level attribution remains open for parts of the three larger windows.
+
+The 11 differences outside the three large windows resolve to these fields:
+
+| Field | Unequal bytes | 1.6.0 → 1.6.1 |
+|---|---:|---|
+| Projection defaults at `00564424`, `00564428`, `00564434`, `00564438`, `00564450` | 5 | Four nonzero extent and centre values and the final state value become zero. See the [projection comparison](original-modern-projection.md). |
+| About page pointers at `00555c0c` and `00555c10` | 2 | Both move forward `0x24` and still resolve to `ABOUT.QFS` and `cred`. |
+| Pointer at `0055e8cf` | 2 | `004a3afd` → `004a3f7d`. Its containing record still needs a consumer trace. |
+| Icon name pointer at `005612a8` | 1 | `0053f7a4` → `0053f7c8`, still `MAIN.ICO`. |
+| Mode callback pointer at `00567dc8` | 1 | `00517630` → `00517620`, following the [video initialization rewrite](original-modern-renderer-lifecycle.md). |
 
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
