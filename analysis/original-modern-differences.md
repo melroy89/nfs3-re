@@ -349,6 +349,22 @@ The uninitialized section starts at RVA `0x16e000` throughout. Its header has ze
 
 The 1.4.0 image grows one page alongside a larger resource section. The uninitialized declaration and later section RVAs already match their final values in 1.2.0. The [display-mode comparison](original-modern-display-modes.md) identifies one consumer of the added address space. In 1.0.0 and 1.1.0, seven HIGHLOW operands point to `00a18400`, the record-bank base and the end of the original declared uninitialized range. From 1.2.0, the bank starts below that boundary at `00a18320`, and code reaches later records by adding a `0x114` stride per index. A scan of all HIGHLOW operands finds no direct value inside the added range in 1.2.0–1.6.1. The indexed bank illustrates why this scan alone cannot establish which storage is used. Reproduce by reading each type-3 relocation's file-backed DWORD and filtering values between the original end VA and the inspected build's declared uninitialized end.
 
+### Final release file layout
+
+Modern Patch 1.6.0 → 1.6.1 changes 11 bytes in the first `0x400` file bytes. Four belong to the COFF timestamp, three to the PE checksum, one each to the resource directory and section sizes, and two to the relocation directory size. Both stored checksums match recalculation (`0x1ac6f2` and `0x19eb24`). The resource section accounts for all 512 bytes of file growth. Both builds have contiguous file-backed sections and no overlay.
+
+| File region | Unequal paired bytes | Bytes present only in 1.6.1 |
+|---|---:|---:|
+| Headers | 11 | 0 |
+| Code | 7,460 | 0 |
+| Imports | 0 | 0 |
+| Initialized data | 1,774 | 0 |
+| Relocations | 66,823 | 0 |
+| Resources | 49,172 | 512 |
+| **Total** | **125,240** | **512** |
+
+The table pairs bytes by offset within each region. Changes that shift later records count as unequal positions. The following inventories compare their contents by address or record identity where applicable.
+
 ### Final release code changes relative to 1.6.0
 
 The archived 1.6.0 and official 1.6.1 code sections differ at **7,460 byte positions** in 256 contiguous runs across 31 aligned 4 KiB pages. The nine densest pages contain 6,980 of those positions. Extract the root executables, pair the code section bytes by VA and group unequal positions by `VA & ~0xfff` to reproduce.
