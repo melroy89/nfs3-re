@@ -775,6 +775,8 @@ The two shorter sections also lose 1,536 and 512 raw bytes respectively. Equal-o
 
 The `.idata` comparison counts 1,025 unequal bytes at fixed VAs. Two lie in the import descriptors, 65 in the lookup thunk span `005340f0..00534458`, 65 in the IAT span `00534458..005347c0`, and 893 from `005347c0` to the end of the raw section. Parsing the import descriptors gives 206 entries in 1.5.2 and 207 in 1.5.3. Of the 181 retained named entries, 126 keep the same hint/name RVA and 55 move forward 14 bytes, the size of the inserted `timeGetTime` hint/name record including its terminator. This explains how one new binding and four moved IAT slots can produce a much larger raw diff across the thunk and string storage.
 
+A byte-aligned check accounts for the entire tail `005347c0..00535600`. The bytes before `005350e8` match. At that address, 1.5.3 inserts the 14-byte record consisting of little-endian hint `0x0095` and NUL-terminated `timeGetTime`. The rest matches after shifting by 14 bytes and dropping 14 trailing zero bytes from the old span. Of the ten nonnull descriptors, only the second KERNEL32 descriptor changes: both its original thunk and first thunk RVAs advance four bytes to accommodate the additional WINMM entry. The old and new executable imports therefore support the same nine other descriptor positions and all prior symbols, with the new clock binding as the sole addition.
+
 ### Where the 1.5.3 data bytes changed
 
 All 407 unequal `.data` bytes fall in these end-exclusive ranges. Reproduce by mapping both raw sections to VAs and comparing bytes at equal addresses.
