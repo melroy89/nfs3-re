@@ -349,6 +349,27 @@ The uninitialized section starts at RVA `0x16e000` throughout. Its header has ze
 
 The 1.4.0 image grows one page alongside a larger resource section. The uninitialized declaration and later section RVAs already match their final values in 1.2.0. The [display-mode comparison](original-modern-display-modes.md) identifies one consumer of the added address space. In 1.0.0 and 1.1.0, seven HIGHLOW operands point to `00a18400`, the record-bank base and the end of the original declared uninitialized range. From 1.2.0, the bank starts below that boundary at `00a18320`, and code reaches later records by adding a `0x114` stride per index. A scan of all HIGHLOW operands finds no direct value inside the added range in 1.2.0–1.6.1. The indexed bank illustrates why this scan alone cannot establish which storage is used. Reproduce by reading each type-3 relocation's file-backed DWORD and filtering values between the original end VA and the inspected build's declared uninitialized end.
 
+### Code and data changes across retained releases
+
+The supplied original and all twelve retained Modern executables share the same code and initialized-data VAs and raw lengths. Compare each root executable to its predecessor at equal offsets within those two sections. The counts include embedded data in the code section and bytes shifted by relocation.
+
+| Transition | Unequal code bytes | Unequal initialized-data bytes |
+|---|---:|---:|
+| Supplied original → 1.0.0 | 10,541 | 9,129 |
+| 1.0.0 → 1.1.0 | 1,585 | 859 |
+| 1.1.0 → 1.2.0 | 2,531 | 1,044 |
+| 1.2.0 → 1.3.0 | 879 | 454 |
+| 1.3.0 → 1.3.1 | 1,054 | 152 |
+| 1.3.1 → 1.4.0 | 16,672 | 2,862 |
+| 1.4.0 → 1.5.0 | 14,890 | 2,650 |
+| 1.5.0 → 1.5.1 | 2,958 | 442 |
+| 1.5.1 → 1.5.2 | 3,354 | 470 |
+| 1.5.2 → 1.5.3 | 4,561 | 407 |
+| 1.5.3 → 1.6.0 | 7,697 | 3,824 |
+| 1.6.0 → 1.6.1 | 7,460 | 1,774 |
+
+The 1.4.0 and 1.5.0 transitions have the largest code diffs. These counts help locate work for the historical comparison. They cannot be added to obtain the original-to-final diff, since later releases may edit or restore the same bytes.
+
 ### Final release file layout
 
 Modern Patch 1.6.0 → 1.6.1 changes 11 bytes in the first `0x400` file bytes. Four belong to the COFF timestamp, three to the PE checksum, one each to the resource directory and section sizes, and two to the relocation directory size. Both stored checksums match recalculation (`0x1ac6f2` and `0x19eb24`). The resource section accounts for all 512 bytes of file growth. Both builds have contiguous file-backed sections and no overlay.
