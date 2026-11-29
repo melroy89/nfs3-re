@@ -748,6 +748,8 @@ The [cursor-position comparison](original-modern-cursor-position.md) identifies 
 
 The [replay-list cursor follow-up](original-modern-replay-list-cursor.md) ties the official replay control to its selection-list callback and documents the60-unit Y correction and shared-tail retargeting.
 
+The early DX8 intro issue has a conditional explanation in the retained code. In 1.1.0 and 1.2.0 the DX8 lock export reports token 6 for the checked 32-bit formats, the game records that as depth 32, and the movie raster fallback accepts only depths 15 and 16. Actual format selection and use of the fallback at title playback remain unverified. The 1.2.0 preference for a 16-bit 640×480 catalog row is a separate DX6 policy. [Movie and DX8 trace](original-modern-idle-movie.md#historical-movie-option-spelling-and-the-early-title-gate) · [DX6 mode policy](original-modern-display-modes.md#early120-dx6-mode-policies-and-the640-by480-caveat)
+
 The [title-delay comparison](original-modern-title-delay.md) maps IntroSplashTime’s0..10-second consumer, zero-skip behavior and changed clock policy, separately from movie admission.
 
 The [startup requirements comparison](original-modern-startup-requirements.md) maps changed memory arithmetic and desktop-depth admission, plus removed original corruption/resource diagnostics, DirectDraw capability and installation/media gates. It distinguishes removed callers from retained directory/file-enumeration helpers and records their capacity, shared-state and API-failure limits. These additional code findings have no assigned release-note ID.
