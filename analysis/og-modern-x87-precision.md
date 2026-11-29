@@ -490,7 +490,23 @@ retain the 29-byte original body. Starting at 1.5.3, all retained
 builds use the same 23-byte replacement followed by six NOPs. The
 five-byte call at `004ab10c` stays `e8 45 4c 03 00` throughout.
 This local change therefore predates the 1.5.3 → 1.6.0 removal of
-the broader single-precision switches.
+the broader single-precision switches. The 1.0.0 build also retains the
+original 29-byte body. The decoded caller census across the retained builds
+shows which changes coincide with the helper rewrite.
+
+| Executable | Direct call sites | Caller address changes from preceding group |
+|---|---:|---|
+| Original | 467 | Baseline |
+| 1.0.0–1.3.1 | 459 | 4 added, 12 removed |
+| 1.4.0 | 459 | 4 added, 4 removed |
+| 1.5.0–1.5.2 | 458 | 9 added, 10 removed |
+| 1.5.3 | 446 | 12 removed |
+| 1.6.0–1.6.1 | 436 | 10 removed |
+
+Use `objdump -d -Mintel` and compare the sets of decoded CALL addresses
+targeting `004dfd56`. Builds grouped together have identical sets.
+A site moving between addresses counts as a removal and an addition.
+The 1.4.0 count alone would therefore miss eight changed addresses.
 
 The drivetrain is one consumer of a shared helper. Running
 `objdump -d -Mintel` on each file pinned in the dependency manifest
