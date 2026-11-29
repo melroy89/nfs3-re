@@ -204,12 +204,13 @@ A linear `objdump -d -Mintel` sweep for calls through the SetForegroundWindow im
 | Executable | Additional direct call sites |
 |---|---|
 | Original | `004cd6a2` (recurring loop), `004f9231` |
-| 1.1.0 and 1.3.1 | `004f9231` |
-| 1.4.0 and 1.5.0 | None |
-| 1.6.0 | `004bef4e` |
+| 1.0.0–1.3.1 | `004f9231` |
+| 1.4.0–1.5.1 | None |
+| 1.5.2 | `004bef5e` |
+| 1.5.3–1.6.0 | `004bef4e` |
 | Installed 1.6.1 | `004bef5c` |
 
-Thus the 1.3.1 → 1.4.0 comparison also loses the separate site at `004f9231`. The 1.6.0 and 1.6.1 additions both occur in runtime display-mode application at `004beeb0`. Each calls SetForegroundWindow on the game HWND after publishing the selected record dimensions through `004cdbd0`. The same-index path reaches publication without calling the driver, while a different index reaches it only on the admitted, nonzero driver-result path. A zero driver result skips the foreground request. See the [mode application comparison](original-modern-mode-selection.md). The removed site at `004f9231` belonged to [duplicate-instance recovery](original-modern-startup-requirements.md#separate-original-mutextitle-recovery-and-repurposed-handle-storage). In 1.3.1, startup still calls `004f91d0` at `004b6058`. That helper requests foreground focus only after the named mutex reports an existing instance and the title lookup finds a window. In 1.4.0 the old helper span contains different code and the decoded direct startup call is gone. The separate class-based FindWindowA call at `004a38ce` survives. Indirect calls and OS focus outcomes remain open.
+Thus the 1.3.1 → 1.4.0 comparison also loses the separate site at `004f9231`. The separate foreground call first reappears in the decoded inventory in 1.5.2. The confirmed 1.6.0 and 1.6.1 sites both occur in runtime display-mode application at `004beeb0`. Each calls SetForegroundWindow on the game HWND after publishing the selected record dimensions through `004cdbd0`. The same-index path reaches publication without calling the driver, while a different index reaches it only on the admitted, nonzero driver-result path. A zero driver result skips the foreground request. See the [mode application comparison](original-modern-mode-selection.md). The removed site at `004f9231` belonged to [duplicate-instance recovery](original-modern-startup-requirements.md#separate-original-mutextitle-recovery-and-repurposed-handle-storage). In 1.3.1, startup still calls `004f91d0` at `004b6058`. That helper requests foreground focus only after the named mutex reports an existing instance and the title lookup finds a window. In 1.4.0 the old helper span contains different code and the decoded direct startup call is gone. The separate class-based FindWindowA call at `004a38ce` survives. Indirect calls and OS focus outcomes remain open.
 
 ### Original mode-state producers: a bounded link
 
