@@ -29,6 +29,8 @@ Modern delegates to the existing scaled helper **`00470b20`**, setting incoming 
 
 These are instruction-derived examples, not executed probes. Arbitrary values require the actual wrapping SUB and signed comparisons; an unbounded mathematical clamp is not a complete C contract. The scaled helper additionally multiplies by its caller-supplied factor modulo32 bits, but this Modern wrapper supplies exactly1.
 
+The scaled helper had its own historical gate. In 1.0.0–1.1.0, `00470b26` tests the same driver-class mask `[007a3a58] & 0x50` as the setter. From 1.2.0 it tests DWORD `007a3a64` for nonzero, matching the supplied original. The rest of the complete 74-byte helper matches across all twelve retained Modern releases, including its scale calculation and state-dispatch call. The separate 40-byte reset helper is identical throughout. Thus from 1.2.0 the scaler and setter have distinct checks, even when 1.6.1 routes the enabled setter through the scaler. Reproduce by comparing `00470b20..00470b6a` and `00470b90..00470bb8` in the [retained releases](captures/modern-differences/upstream/history/).
+
 ## Disabled path can now clear stale cached state
 
 Original returns without a state call or cache reset when `007a3a64==0`. Modern instead checks **`00678b40`**: if it is−1, return; otherwise call reset helper **`00470b90`**. That helper is byte-identical in this pair: it writes−1 to `00678b40`, zero to **`00678b44`**, and invokes `00431900` with EAX14/EDX0.
