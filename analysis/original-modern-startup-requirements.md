@@ -723,6 +723,8 @@ reading their PE resource trees and version string tables.
 These are resource metadata changes alongside the import-header
 updates. The resource comparison supplies no startup outcome.
 
+A whole-file comparison accounts for all unequal byte positions in the five changed renderer DLLs. The paired files have equal lengths and the first raw section begins at offset `0x400` in each. DX5 has 12 changed header bytes and 23 changed resource bytes. SoftTri has 13 changed header bytes and 33 changed resource bytes. The three `voodoo2a.dll` pairs (dgVoodoo, Glide3x and nGlide) each have seven changed bytes, all before `0x400`. Extract the matching archive paths, compare by file offset, and map offsets at or above `0x400` through the raw section ranges to reproduce. Together with the unchanged DLLs and the sound comparison above, this accounts for every bundled DLL byte change at this release boundary. It leaves the executable changes and runtime startup behavior as separate evidence.
+
 ### File layout changes alongside the import update
 
 At the 1.5.2 → 1.5.3 boundary, the executable keeps all six
