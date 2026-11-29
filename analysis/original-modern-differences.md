@@ -1636,7 +1636,7 @@ The [vehicle-detail follow-up](original-modern-vehicle-dispatch.md#car-detail-bi
 
 ## Historical EXE mode-menu capacity and label consumers
 
-The [capacity history](original-modern-display-modes.md#historical-exe-capacity-expands-from51-to101-local-entries) verifies original20, early1.1.0 local51 and direct1.2.0 expansion to101, alongside matching cleared label banks, inclusive dynamic-label ranges, descriptor pointers and record-label accessors. Headlines50/100 are not exact local limits. MP100-009 advances vendor-only→partial; MP120-008’s historical mechanism boundary is now verified. Counts122/49/117/2;1.0.0 introduction, provider ceilings, complete storage/UI lifetime and actual displays remain unverified. No target execution or database changes.
+The [capacity history](original-modern-display-modes.md#historical-exe-capacity-expands-from51-to101-local-entries) verifies 20 in the original, 51 in 1.0.0–1.1.0 and 101 in 1.2.0–1.6.1, alongside matching cleared label banks, inclusive dynamic-label ranges, descriptor pointers and record-label accessors. Headlines50/100 are not exact local limits. MP100-009 advances vendor-only→partial; MP120-008’s historical mechanism boundary is now verified. Provider ceilings, complete storage/UI lifetime and actual displays remain unverified. No target execution or database changes.
 
 ## Historical optional LOGO2 producer and draw consumer
 
