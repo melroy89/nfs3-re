@@ -421,6 +421,8 @@ The playback-pose path initializes the selector to zero at `004b9e2d`. With the 
 | Original | ≤30 | (30, 60] | (60, 120] | (120, 300] | >300 |
 | Modern | ≤100 | (100, 175] | (175, 250] | (250, 300] | >300 |
 
+The selected band indexes the four DWORD targets at `004b9ddc`: `004ba0ba`, `004ba18c`, `004ba25e` and `004ba27e`. The corresponding cases pass geometry selectors 0–4, 5–9, 10 and 11 respectively to `0049de20`. Thus the row-0 example at 80 changes the requested geometry from selector 10 to the band that uses selectors 0–4. The table and dispatch window `004ba0a5..004ba2a6` match byte for byte across the original and all twelve retained Modern builds (SHA-256 `1b61c2d57c7bc111f584bbfe62a7c7a533dc224320a842dabc2709c78fc51571` and `a160141834e31d41f36a38737954633218c7234f6ed342e1a4c74a3cb51a49ba`, respectively). The model assets and actual draw results were outside this check.
+
 ### The largest 1.4.0 code changes
 
 The 1.3.1 → 1.4.0 code diff contains 16,672 unequal bytes in 724 runs across 74 aligned 4 KiB pages. The eight densest pages are below. Windows are end exclusive and include any unchanged bytes between the first and last differences.
