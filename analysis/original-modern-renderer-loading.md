@@ -417,6 +417,17 @@ This is the historical special `[NGLIDE]` implementation in a DLL. The final EXE
 
 The DX6 fallback persists through 1.6.0, including all four 1.5.x releases. Version 1.2.0 is the first checked release with DX6 instead of DX5, preceding the 1.4.0 key rename. In 1.2.0 and 1.3.0, the reader at `004b5761` supplies the fallback at `0053ee54`. To reproduce the later checks, find calls to `004fb714` whose EBX points to `ThrashDriver`, then resolve their EDX string in the same executable. Version 1.6.1 changes the fallback to DX7 as described above.
 
+The shipped root INIs follow a different sequence. Extract `nfs3.ini` from each of the twelve [upstream releases](captures/modern-differences/upstream/history/) to reproduce the active assignments.
+
+| Release | Shipped setting | Executable fallback |
+|---|---|---|
+| 1.0.0 | `VideoDriver=Voodoo2` | `d3d` |
+| 1.1.0 | `VideoDriver=Voodoo2` | `dx5` |
+| 1.2.0 | `VideoDriver=dx6` | `dx6` |
+| 1.3.0–1.3.1 | `VideoDriver=nglide` | `dx6` |
+| 1.4.0–1.6.0 | `ThrashDriver=nglide` | `dx6` |
+| 1.6.1 | `ThrashDriver=nglide` | `dx7` |
+
 These are code-supplied fallbacks, not observed user settings or guaranteed loaded drivers. They establish **MP140-045's live1.3.1→1.4.0 key rename**, rather than relying on README text or a changed string alone. Captured branches have no alternate-key retry; computed/other caller aliases remain outside this inspection. The final directory/configuration mechanism is separately mapped earlier in this chapter.
 
 Early1.1.0's complete151-byte parser`004b57d4..004b586b` accepts ESI pointing to a byte string. For ordinary nonempty inputs it writes path buffer`007a3a74`, prepending`.\` unless the input begins`.\` or`./`, converts`/` to`\` during copying, and terminates the copied filename when it consumes`@`. It appends`.dll` unless the copied path already ends in those four bytes. The preceding settings branch passes through an input-normalization helper; full locale/exception semantics are not requalified here. LoadLibraryA receives this buffer at`004b5775..004b5780`.
