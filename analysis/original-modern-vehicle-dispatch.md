@@ -214,6 +214,8 @@ this window from each archived EXE. The branch establishes
 admission to the helper. Visible detail depends on the helper's
 downstream decisions and the rendered scene.
 
+Complete-body comparison across the retained releases yields three byte-identical groups: `004bbba0..004bbcb4` in 1.1.0–1.4.0, `004bbba0..004bbcd5` in 1.5.0–1.5.1, and `004bbba0..004bbce3` in 1.5.2–1.6.1. Between 1.5.1 and 1.5.2 the prefix up to `004bbbeb` is identical. The expanded predicate shifts the remainder by 14 bytes. Comparing the aligned suffixes from `004bbbfb` and `004bbc09` leaves only four unequal bytes, all relative-call displacements. They still resolve to `004b9bc0`, `004bb4c0`, `004b9df0` and `004c9f70` in that order. Within this function, 1.5.2 changes budget-helper admission and retains the 1.5.0 tick and parity logic.
+
 ### Wheel animation changes share the1.5.0 boundary
 
 Both wheel-matrix helpers retain original bytes in1.4.0 and final bytes in1.5.0 (ranges below have exclusive ends):
