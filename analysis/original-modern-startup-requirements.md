@@ -781,11 +781,13 @@ The 4,561 differences form 246 contiguous unequal runs across 45 aligned 4 KiB v
 |---|---:|---|
 | `00410000` | 964 | [Playlist and music loading changes](original-modern-music-selection.md) |
 | `00437000` | 427 | [Relocated Credits rendering arm](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) |
-| `004f1000` | 343 | [Credits resource-loader move](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) |
+| `004f1000` | 343 | Wrapper block shifts after removal of the old timer entry |
 | `004a3000` | 334 | Startup, race session, teardown and frontend x87 transitions (breakdown below) |
 | `00472000` | 327 | Configuration and defaults changes, plus two timer call redirects |
 
 The links identify verified changes within or touching those ranges. They do not account for every byte in each range. In particular, the large runs around `0040ff07..00410221` cross the old Credits arm and the music area, so counting contiguous runs cannot count distinct features or attribute a startup fix.
+
+All 343 differences in `004f1000..004f2000` lie in `004f1ea0..004f1ffc`. The 1.5.2 timer entry at `004f1ea0` ends at `004f1eab`, followed by one byte before the next entry. In 1.5.3 the following wrapper block moves back 12 bytes. Aligning `004f1eac..004f1ffc` in 1.5.2 with `004f1ea0..004f1ff0` in 1.5.3 gives 335 matching bytes out of 336. The sole aligned difference changes the indirect call operand at new VA `004f1fc0` from slot `00534664` to `00534668`. The [Credits resource loader](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) is one unchanged wrapper inside this shifted block. The import-slot substitution requires a separate binding check.
 
 All 327 differences in `00472000..00473000` fall within the following spans.
 
