@@ -431,6 +431,8 @@ The 1.4.0 → 1.5.0 code diff contains 14,890 unequal bytes in 707 runs across 7
 
 The page totals include relocated instructions. Near the end of the last window, the render arena changes from a game-pool allocation to an 8 MiB process-heap request, and the free path switches to the corresponding heap adapter. Those are separately traced behavior changes. The whole-page count does not assign every changed byte to the arena rewrite.
 
+The 541 differences on the `004bb000` page split into 291 within `004bbba0..004bbcd5`, 155 within `004bbcd5..004bbd70`, and 95 within `004bbd80..004bbde0`. The first window contains the 1.5.0 vehicle-render dispatch body. Its six direct calls keep the same targets as in 1.4.0, at shifted call sites. The second is entirely NOPs in 1.5.0, padding the remainder of the old [registry wrapper group](original-modern-registry.md). The 16-byte arena reset between the second and third windows matches. The third contains the rewritten arena allocator and free entries. This separates three mechanisms within the same page.
+
 ### Final release file layout
 
 Modern Patch 1.6.0 → 1.6.1 changes 11 bytes in the first `0x400` file bytes. Four belong to the COFF timestamp, three to the PE checksum, one each to the resource directory and section sizes, and two to the relocation directory size. Both stored checksums match recalculation (`0x1ac6f2` and `0x19eb24`). The resource section accounts for all 512 bytes of file growth. Both builds have contiguous file-backed sections and no overlay.
