@@ -853,7 +853,7 @@ The race-rendering page `004bc000..004bd000` has 96 unequal bytes. Fourteen at `
 
 Two more pages account for 171 differences. The `004cd000` page changes 90 bytes around `004cdc55`, where the old indirect clock call becomes a call to the [shared timer reader](original-modern-clock-source.md), shifting the following instructions one byte earlier. The `00517000` page changes 81 bytes where 1.5.3 installs the [music RNG helpers](original-modern-music-selection.md), including the seed store, state advance and bounded result.
 
-The table covers the other 304 unequal bytes across 28 pages. The table identifies each changed site or group. The comparison threshold at `004d1850` still needs a behavior trace.
+The table covers the other 304 unequal bytes across 28 pages. The table identifies each changed site or group. The localization threshold is tied to the embedded fallback table below.
 
 | Page start | Unequal bytes | Attribution in this inventory |
 |---|---:|---|
@@ -883,7 +883,7 @@ The table covers the other 304 unequal bytes across 28 pages. The table identifi
 | `00445000` | 1 | Call at `00445ea4` follows the shifted wrapper block. |
 | `0044a000` | 1 | Call at `0044a3a0` follows the shifted wrapper block. |
 | `00460000` | 1 | Call at `004601c4` follows the relocated logo animation entry. |
-| `004d1000` | 1 | Comparison at `004d1850` changes its immediate from `0x794` to `0x79a`. Consumer semantics pending. |
+| `004d1000` | 1 | The [language lookup](original-modern-language-table.md#historical-fallback-regression-v150-through-v153) raises its ordinary ID limit from 1940 to 1946. Six IDs move from dynamic lookup to the ordinary table route, and the expanded fallback covers all 19 admitted fallback IDs. |
 | `00533000` | 1 | PlaySoundA thunk follows its relocated IAT slot. |
 
 ### Race teardown drops a no-op and calls the same cleanup directly
