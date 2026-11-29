@@ -508,8 +508,18 @@ The moved routine still calls the 28-byte audio shutdown gate at
 `8866f9a2fa55c5269d9ddbe641a17290df08845f5cdd1b7bfc1904e4754fa74d`).
 The gate calls `004e26b4` if either `0055290c` or `00552910` is nonzero.
 When both are zero it returns without that call. This establishes the
-retained local admission rule. The state at shutdown and effects inside
-the audio backend remain unverified.
+retained local admission rule.
+
+The backend entry and out-of-line branch at `004e26b4..004e2754`
+also match across the pair (160 bytes, SHA-256
+`b98e06e6323e47ebf2fd97e8bb896c9be83de7e94a4f079409554066e598e17d`).
+A zero byte at `00a09af4` returns EAX = −10 without a call. Otherwise
+the routine invokes the nonnull callback slots in order:
+`00a09b34`, `00a09b38`, `00a09b2c`, `00a09b30`, `00a09b28`.
+It then calls `004e9010`, invokes `00a09b24` if nonnull with EAX = −1,
+and calls `004e253c`. It clears the admission byte before calling
+`004eb360` with EAX loaded from `00a09b04`. The callback targets selected
+at runtime and the resulting device state remain unverified.
 
 ### Packaged defaults at the 1.5.3 boundary
 
