@@ -491,22 +491,7 @@ builds use the same 23-byte replacement followed by six NOPs. The
 five-byte call at `004ab10c` stays `e8 45 4c 03 00` throughout.
 This local change therefore predates the 1.5.3 → 1.6.0 removal of
 the broader single-precision switches. The 1.0.0 build also retains the
-original 29-byte body. The decoded caller census across the retained builds
-shows which changes coincide with the helper rewrite.
-
-| Executable | Direct call sites | Caller address changes from preceding group |
-|---|---:|---|
-| Original | 467 | Baseline |
-| 1.0.0–1.3.1 | 459 | 4 added, 12 removed |
-| 1.4.0 | 459 | 4 added, 4 removed |
-| 1.5.0–1.5.2 | 458 | 9 added, 10 removed |
-| 1.5.3 | 446 | 12 removed |
-| 1.6.0–1.6.1 | 436 | 10 removed |
-
-Use `objdump -d -Mintel` and compare the sets of decoded CALL addresses
-targeting `004dfd56`. Builds grouped together have identical sets.
-A site moving between addresses counts as a removal and an addition.
-The 1.4.0 count alone would therefore miss eight changed addresses.
+original 29-byte body.
 
 The drivetrain is one consumer of a shared helper. Running
 `objdump -d -Mintel` on each file pinned in the dependency manifest
@@ -536,14 +521,15 @@ range. An address match inside a replacement is not a call mapping.
 | `004be819`, `004be820`, `004be853`, `004be85a` | [Viewport initialization rewrite](original-modern-viewport-geometry.md). |
 | `004d1453` | The [text measurement wrapper](original-modern-car-alias.md#width-dependency-removes-an-intermediate-integer-conversion) keeps its entry at `004d1430` but returns fractional advance directly starting in 1.5.0. The former call address lies inside the new colour setter. |
 
-The same-address call encoding is already absent in 1.1.0 at the
-eight loading-artwork and four viewport sites. The four remaining
+The same-address call encoding is already absent in 1.0.0 at the
+eight loading-artwork and four viewport sites. The five bytes at each
+of these twelve addresses match 1.1.0. The four remaining
 sites (`0046a5ad`, `00489b95`, `004a4553`, `004d1453`) retain
 the original call through 1.4.0 and lose it in 1.5.0. A comparison
 of the five bytes at each address across all 11 retained archives
 shows no subsequent reappearance. This dates removal at the original
-addresses. The exact 1.0.0 behavior and corresponding operations at
-other addresses in the early Modern builds remain unverified.
+addresses. Corresponding operations at other addresses in the early Modern
+builds remain outside this same-address check.
 
 Checking the five bytes at each of the 15 explicit bypass or NOP sites
 across all 11 retained archives gives three release boundaries:
@@ -568,7 +554,7 @@ address set.
 | Release | Calls | Added addresses | Removed addresses | Addresses absent from original |
 |---|---:|---:|---:|---:|
 | Supplied original | 467 | — | — | 0 |
-| 1.1.0–1.3.1 | 459 | 4 | 12 | 4 |
+| 1.0.0–1.3.1 | 459 | 4 | 12 | 4 |
 | 1.4.0 | 459 | 4 | 4 | 4 |
 | 1.5.0–1.5.2 | 458 | 9 | 10 | 9 |
 | 1.5.3 | 446 | 0 | 12 | 6 |
