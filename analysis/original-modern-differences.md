@@ -591,7 +591,7 @@ The same 13 resource keys appear in 1.6.0 and 1.6.1. Match by type, name or ID, 
 | Resource | Size in 1.6.0 → 1.6.1 | Change |
 |---|---:|---|
 | `ABOUT.QFS` | 47,038 → 47,372 bytes | Changed artwork payload at the same RVA. See the [decoded comparison](original-modern-frontend-page.md#decoded-about-resource-across-retained-builds). |
-| Version resource | 984 → 980 bytes | Updated version metadata. |
+| Version resource | 984 → 980 bytes | The product version advances to 1.6.1, the file version advances to `2016.10.28.0301`, and the product name drops parentheses around Modern Patch. |
 | Application manifest | 603 → 603 bytes | One changed byte, updating the assembly identity from `1.6.0.0` to `1.6.1.0`. |
 
 The raw section grows 512 bytes, from `0x1b600` to `0x1b800`, at the same file offset. Comparing equal positions across the common span gives 49,172 differences, including shifts after the About payload. The keyed comparison identifies the changed content independently of those shifts.
