@@ -120,6 +120,7 @@ The fixed product version in resource `16/1/0` matches the archive's release lab
 
 The supplied original reports fixed file version `2.0.0.0` and fixed product version `1.0.0.1`, with strings `27, 2.0` and `3, 0`, respectively. Read the fixed pairs from `pefile.PE(...).VS_FIXEDFILEINFO` and the strings from `FileInfo` → `StringTable`. A manifest alone cannot distinguish Modern 1.4.0–1.5.3 because those builds share the manifest version. Use executable SHA-256 for exact identity.
 The original and official final version resources use the same `040904b0` string-table key and translation pair. Comparing their decoded fields, the final updates all eight original strings and adds a `Comments` field identifying the original build date. The fixed file-flags mask changes from `0x3f` to zero, and the fixed file-date pair changes from `00000000:35eedad4` to zero. The fixed file flags, OS, file type and subtype match. These values describe the version resource, independently of the PE header timestamp and manifest assembly identity.
+The cleared file-flags mask and date, and the added `Comments` field, are already present in 1.0.0 and persist across the twelve retained releases. The product name reads `Need For Speed III (Widescreen Patch)` in 1.0.0–1.1.0, changes to `Need For Speed III (Modern Patch)` in 1.2.0–1.6.0, and drops the parentheses in 1.6.1.
 
 ### Complete resource comparison for the final three transitions
 
