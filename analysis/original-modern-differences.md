@@ -552,6 +552,8 @@ The 1.6.0 → 1.6.1 executable comparison finds **1,774 unequal bytes** in the e
 
 The counts use equal virtual addresses. A relocated table contributes unequal bytes even when its decoded entries match. Field-level attribution remains open for parts of the three larger windows.
 
+In `0053d000..0053d700`, the separate version banner at `0053d6de` changes from 1.6.0 (2016/09/22) to 1.6.1 (2016/10/28), while the embedded fallback still contains `v1.6.0`. The final build adds a game-root path-length diagnostic at `0053d049`, separates the missing, failed-to-load and failed-to-initialize driver messages at `0053d1a4`, `0053d1c4` and `0053d1e3`, and revises the low-memory warning at `0053d27a`. These are verified text changes. The [startup path](original-modern-startup-paths.md) and [renderer loader](original-modern-renderer-loading.md) comparisons establish the relevant caller conditions.
+
 The 226 differences in `0053f600..0053f900` split into one default-driver byte (`6` → `7` at `0053f62e`), 20 bytes in the driver path fragments at `0053f6f4..0053f70c`, 60 in `0053f730..0053f770`, and 145 in the remaining tail. The separator moves from the start of the INI filename to the front of the driver directory fragment. The 36-byte block from `THRASH` through `FogSupport` matches at the same addresses. The old `DirectDrawLagFix` key gives way to the `DDRAW` section and two compatibility keys. Aligning the subsequent 164-byte block from `DDRAW.DLL` through the screenshot format at its new address (+`0x24`) yields an exact byte match. See the [renderer loader comparison](original-modern-renderer-loading.md) for how the settings are read.
 
 The 11 differences outside the three large windows resolve to these fields:
