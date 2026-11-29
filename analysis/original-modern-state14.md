@@ -31,6 +31,10 @@ These are instruction-derived examples, not executed probes. Arbitrary values re
 
 The scaled helper had its own historical gate. In 1.0.0–1.1.0, `00470b26` tests the same driver-class mask `[007a3a58] & 0x50` as the setter. From 1.2.0 it tests DWORD `007a3a64` for nonzero, matching the supplied original. The rest of the complete 74-byte helper matches across all twelve retained Modern releases, including its scale calculation and state-dispatch call. The separate 40-byte reset helper is identical throughout. Thus from 1.2.0 the scaler and setter have distinct checks, even when 1.6.1 routes the enabled setter through the scaler. Reproduce by comparing `00470b20..00470b6a` and `00470b90..00470bb8` in the [retained releases](captures/modern-differences/upstream/history/).
 
+## Neighboring state 15 gate
+
+The complete 33-byte setter at `00470aa0..00470ac1` uses `[007a3a58] & 0x50` in Modern 1.0.0–1.1.0. From 1.2.0 through 1.6.1, it matches the supplied original byte for byte and checks DWORD `007a3a64` for nonzero. The seven-byte gate at `00470aa4` is the only change. On admission every checked build caches incoming EAX at `00678b44` and calls `00431900` with EAX=15 and EDX equal to the input. The disabled branch skips both. This verifies the state request and ties the cache cleared by the state 14 reset helper to the state 15 setter. Backend behavior and visible effects remain untested.
+
 ## Disabled path can now clear stale cached state
 
 Original returns without a state call or cache reset when `007a3a64==0`. Modern instead checks **`00678b40`**: if it is−1, return; otherwise call reset helper **`00470b90`**. That helper is byte-identical in this pair: it writes−1 to `00678b40`, zero to **`00678b44`**, and invokes `00431900` with EAX14/EDX0.
