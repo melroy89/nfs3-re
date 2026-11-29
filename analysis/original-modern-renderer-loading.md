@@ -428,6 +428,8 @@ The shipped root INIs follow a different sequence. Extract `nfs3.ini` from each 
 | 1.4.0–1.6.0 | `ThrashDriver=nglide` | `dx6` |
 | 1.6.1 | `ThrashDriver=nglide` | `dx7` |
 
+The `nglide` directory already ships in 1.2.0. Comparing its three members with 1.3.0 shows that `thrash.ini` and the configured `nglide.dll` adapter are byte-identical. Only the companion `glide3x.dll` changes, retaining its 1,409,024-byte size. The shipped 1.3.0 selection therefore activates an existing driver layout while also shipping a changed Glide provider. To reproduce, hash the three `drivers/nglide/` members in the two archives. Successful runtime selection remains untested.
+
 These are code-supplied fallbacks, not observed user settings or guaranteed loaded drivers. They establish **MP140-045's live1.3.1→1.4.0 key rename**, rather than relying on README text or a changed string alone. Captured branches have no alternate-key retry; computed/other caller aliases remain outside this inspection. The final directory/configuration mechanism is separately mapped earlier in this chapter.
 
 Early1.1.0's complete151-byte parser`004b57d4..004b586b` accepts ESI pointing to a byte string. For ordinary nonempty inputs it writes path buffer`007a3a74`, prepending`.\` unless the input begins`.\` or`./`, converts`/` to`\` during copying, and terminates the copied filename when it consumes`@`. It appends`.dll` unless the copied path already ends in those four bytes. The preceding settings branch passes through an input-normalization helper; full locale/exception semantics are not requalified here. LoadLibraryA receives this buffer at`004b5775..004b5780`.
