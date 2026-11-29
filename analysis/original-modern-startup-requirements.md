@@ -853,7 +853,7 @@ The race-rendering page `004bc000..004bd000` has 96 unequal bytes. Fourteen at `
 
 Two more pages account for 171 differences. The `004cd000` page changes 90 bytes around `004cdc55`, where the old indirect clock call becomes a call to the [shared timer reader](original-modern-clock-source.md), shifting the following instructions one byte earlier. The `00517000` page changes 81 bytes where 1.5.3 installs the [music RNG helpers](original-modern-music-selection.md), including the seed store, state advance and bounded result.
 
-The table covers the other 304 unequal bytes across 28 pages. The first five rows explain **197 bytes**. The other **107** still need attribution in this inventory.
+The table covers the other 304 unequal bytes across 28 pages. The table identifies each changed site or group. The comparison threshold at `004d1850` still needs a behavior trace.
 
 | Page start | Unequal bytes | Attribution in this inventory |
 |---|---:|---|
@@ -862,29 +862,29 @@ The table covers the other 304 unequal bytes across 28 pages. The first five row
 | `004df000` | 39 | The [rounding helper](original-modern-slider-percentage.md) at `004dfd56` switches to loading literal control word `0x0c3f`, still runs FRNDINT and restores the saved word. The shorter body ends at `004dfd6d`. |
 | `0044b000` | 26 | The [race tune assignment](original-modern-music-selection.md) at `0044bea4..0044bec1` is removed, leaving 26 differences. |
 | `00496000` | 20 | The new 20-byte [movie parameter wrapper](original-modern-movie-volume.md) occupies `004962c2..004962d6`. |
-| `004c4000` | 17 | Pending |
-| `004f2000` | 14 | Pending |
-| `00494000` | 12 | Pending |
-| `0048e000` | 8 | Pending |
-| `004ed000` | 8 | Pending |
-| `0048f000` | 6 | Pending |
-| `00448000` | 4 | Pending |
-| `00473000` | 4 | Pending |
-| `0049f000` | 4 | Pending |
-| `004e3000` | 4 | Pending |
-| `004f6000` | 4 | Pending |
-| `00441000` | 3 | Pending |
-| `0044d000` | 3 | Pending |
-| `004cc000` | 3 | Pending |
-| `00490000` | 2 | Pending |
-| `004bb000` | 2 | Pending |
-| `004db000` | 2 | Pending |
-| `004fb000` | 2 | Pending |
-| `00445000` | 1 | Pending |
-| `0044a000` | 1 | Pending |
-| `00460000` | 1 | Pending |
-| `004d1000` | 1 | Pending |
-| `00533000` | 1 | Pending |
+| `004c4000` | 17 | Three calls follow shifted wrappers. The race loop skips the guard and call to the retired stub at `004bc820`. |
+| `004f2000` | 14 | Shared timer reader switches to timeGetTime and loses its redundant segment prefix. |
+| `00494000` | 12 | Frontend entry retargets its skip branch and calls the shared x87 restore helper. |
+| `0048e000` | 8 | Four timer calls switch to timeGetTime. |
+| `004ed000` | 8 | Four timer calls switch to timeGetTime. |
+| `0048f000` | 6 | Three timer calls switch to timeGetTime. |
+| `00448000` | 4 | Four calls follow the four-byte shift of frontend helpers. |
+| `00473000` | 4 | Two calls switch from the old timer wrapper to `004f2790`. |
+| `0049f000` | 4 | Two timer calls switch to timeGetTime. |
+| `004e3000` | 4 | Three calls follow the shifted wrapper block. |
+| `004f6000` | 4 | Two timer calls switch to timeGetTime. |
+| `00441000` | 3 | Sixth Credits dispatch pointer changes from `0040fed0` to `00437820`. |
+| `0044d000` | 3 | Two calls follow the shifted frontend helpers. |
+| `004cc000` | 3 | Two calls follow the shifted wrapper block. |
+| `00490000` | 2 | Call at `0049013c` switches to `004f2790`. |
+| `004bb000` | 2 | Two arena calls follow the shifted wrapper block. |
+| `004db000` | 2 | Call at `004dbc8c` bypasses two retired wrappers and reaches `00478bb0` directly. |
+| `004fb000` | 2 | Two profile calls follow their relocated IAT slots. |
+| `00445000` | 1 | Call at `00445ea4` follows the shifted wrapper block. |
+| `0044a000` | 1 | Call at `0044a3a0` follows the shifted wrapper block. |
+| `00460000` | 1 | Call at `004601c4` follows the relocated logo animation entry. |
+| `004d1000` | 1 | Comparison at `004d1850` changes its immediate from `0x794` to `0x79a`. Consumer semantics pending. |
+| `00533000` | 1 | PlaySoundA thunk follows its relocated IAT slot. |
 
 ### Race teardown drops a no-op and calls the same cleanup directly
 
