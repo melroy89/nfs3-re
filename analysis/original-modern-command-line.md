@@ -71,7 +71,7 @@ part of the replacement parser, including the call at `004a51b1`
 and jump to the common continuation at `004a51f8`. In 1.4.0–1.6.0
 the last call and jump occupy `004a51ae..004a51b5`; the remaining
 67 bytes are NOPs. The entire range only becomes NOPs in 1.6.1.
-This dates the parser replacement to 1.0.0 → 1.1.0. Compare
+This dates the parser replacement to 1.0.0 → 1.1.0. The renderer initializer changes at the same boundary. In 1.0.0 it reads the INI and then checks the legacy renderer flags at `004b5786..004b584d`. In 1.1.0 it tests bit 0 at `004b573f` and, when set by the prefix parser, jumps over the INI read at `004b5761` to the DLL check at `004b5775`. The old priority block now holds part of that DLL check, its failure dialog and the new driver-string setter. This makes the command-line selection bypass the INI reader instead of overriding an already resolved INI choice. Compare
 `004a5198..004a51f8` in the extracted archived executables.
 
 The 1.6.0 parser first copies the argument into scratch, then
