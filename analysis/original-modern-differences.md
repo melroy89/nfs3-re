@@ -402,22 +402,22 @@ The other 480 unequal bytes fall across the 22 pages below. Each window runs fro
 | `00418000` | 62 | `00418cc2..00418d00` | [ShellExecute wrapper rewrite](original-modern-shell-open.md) |
 | `0041d000` | 55 | `0041db78..0041dbc0` | [Track texture setup](original-modern-texture-limits.md) loads the existing configured limit inline and drops a trampoline. |
 | `004fb000` | 36 | `004fb747..004fb76e` | [INI environment key construction](ini-environment-contract.md#environment-key-construction-by-release) |
-| `00472000` | 27 | `00472158..00472de5` | Pending |
-| `004e2000` | 17 | `004e2ec3..004e2fdd` | Pending |
-| `004e3000` | 13 | `004e3041..004e3215` | Pending |
-| `00489000` | 8 | `00489ade..00489bb2` | Pending |
-| `00441000` | 6 | `00441baa..00441bc1` | Pending |
-| `00490000` | 6 | `004900d1..00490124` | Pending |
-| `004d1000` | 6 | `004d175e..004d187e` | Pending |
-| `00488000` | 5 | `00488a8e..00488a93` | Pending |
-| `0049c000` | 5 | `0049c5c5..0049c5ca` | Pending |
-| `004f1000` | 5 | `004f1e05..004f1ee0` | Pending |
-| `004c4000` | 4 | `004c44a3..004c450f` | Pending |
-| `004a4000` | 3 | `004a4396..004a43a2` | Pending |
-| `004a2000` | 2 | `004a2fc5..004a2fd2` | Pending |
-| `00533000` | 2 | `00533e87..00533e8d` | Pending |
-| `00473000` | 1 | `0047327a..0047327b` | Pending |
-| `004cd000` | 1 | `004cd751..004cd752` | Pending |
+| `00472000` | 27 | `00472158..00472de5` | Pads the old renderer state reset helper and follows two relocated mode helpers. |
+| `004e2000` | 17 | `004e2ec3..004e2fdd` | Updates DLL name, interface-table and function-slot references. |
+| `004e3000` | 13 | `004e3041..004e3215` | Updates interface slots and screenshot filename construction operands. |
+| `00489000` | 8 | `00489ade..00489bb2` | Follows the relocated NUL-copy and type-10 resource helpers. |
+| `00441000` | 6 | `00441baa..00441bc1` | Follows the relocated bounded byte copy at three call sites. |
+| `00490000` | 6 | `004900d1..00490124` | Follows the relocated integer-to-binary32 conversion. |
+| `004d1000` | 6 | `004d175e..004d187e` | Follows the relocated NUL-copy and mode-label helpers. The language lookup tail also changes. |
+| `00488000` | 5 | `00488a8e..00488a93` | Reads the cached renderer descriptor in place of the about call. |
+| `0049c000` | 5 | `0049c5c5..0049c5ca` | Reads the cached renderer descriptor in place of the about call. |
+| `004f1000` | 5 | `004f1e05..004f1ee0` | Updates the diagnostic message pointer and diagnostic call targets. |
+| `004c4000` | 4 | `004c44a3..004c450f` | Updates screenshot path operands. |
+| `004a4000` | 3 | `004a4396..004a43a2` | Two logo loader calls follow the relocated copy helper. |
+| `004a2000` | 2 | `004a2fc5..004a2fd2` | Follows the relocated NUL-copy helper at two call sites. |
+| `00533000` | 2 | `00533e87..00533e8d` | Updates a diagnostic message pointer and its call target. |
+| `00473000` | 1 | `0047327a..0047327b` | Follows the relocated saved-mode selector. |
+| `004cd000` | 1 | `004cd751..004cd752` | Follows the relocated diagnostic helper. |
 
 The links identify mechanisms within each page. Full attribution by instruction or data item remains pending for the final release pair.
 
