@@ -494,14 +494,17 @@ The [PE relocation comparison](original-modern-relocation-index.md) records2205 
 
 Original and official Modern share a 1,257,472-byte code span at VA `00401000`, raw offset `400`. Within that span **41,441 bytes differ**. Section renaming from `AUTO` to `.code`, and `DGROUP` to `.data`, is not itself an algorithm change.
 
-| Original / Modern region | Comparison |
-|---|---|
-| `AUTO` / `.code` | Same VA/raw size; 41,441 differing bytes |
-| `.idata` | Same VA/raw size; 3,517 differing bytes, including reorganized descriptors/names |
-| `DGROUP` / `.data` | Same VA/raw size; 11,576 differing bytes |
-| `.bss` | Uninitialized-data attributes and raw offset 0; declared extent grows by 27,648 bytes. Not treated as on-disk initialized bytes. |
-| `.reloc` | Moves from VA `00a19000` to `00a1f000`; raw size 96,256 → 94,720 |
-| `.rsrc` | Moves from VA `00a31000` to `00a37000`; raw size 2,048 → 112,640 |
+| Original / Modern region | Unequal paired bytes | Original-only tail | Modern-only tail |
+|---|---:|---:|---:|
+| Headers | 54 | 0 | 0 |
+| `AUTO` / `.code` | 41,441 | 0 | 0 |
+| `.idata` | 3,517 | 0 | 0 |
+| `DGROUP` / `.data` | 11,576 | 0 | 0 |
+| `.reloc` | 88,393 | 1,536 | 0 |
+| `.rsrc` | 1,564 | 0 | 110,592 |
+| **Total** | **146,545** | **1,536** | **110,592** |
+
+This compares the two endpoint executables at equal offsets **within each corresponding region**. The relocation and resource sections move to different file offsets or VAs, so pairing the entire file by offset would give a different count. The net growth is 109,056 bytes, matching the difference in file lengths. The uninitialized section grows by 27,648 bytes in its declaration and has no file payload to compare.
 
 The saved Modern Ghidra inventory has **4,133 local entries**, including thunks:
 
