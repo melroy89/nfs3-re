@@ -36,3 +36,9 @@ Modern has two rel32 candidates to reused address `004900b0`, at `004900f4` and 
 This makes **retained legacy code with no identified direct caller** a supported description of the supplied original. Dormancy is an inference, not proven unreachability: these byte searches exclude interior entry points, computed/table-relative aliases, external callers and runtime-generated addresses. They also do not establish instruction boundaries for positive candidates. Therefore removing this block is not evidence of a user-visible browser regression or improvement. Further caller work should require a concrete pointer/control-flow lead rather than assuming that an original code body must have been active.
 
 **Bounded status: done; confidence: verified static bodies, NOP replacement, named imports and strings.** Remaining work is original caller/registration tracing and any specifically authorized runtime validation. No executable, Ghidra database, raw reference export or maintained reconstruction source was modified.
+
+## The browser command strings are cleared in 1.4.0
+
+The 120-byte initialized-data window `0055e358..0055e3d0` contains 79 nonzero bytes in every retained Modern release from 1.0.0 through 1.3.1. They belong to five strings: `WWW_BeginProgress`, `WWW_Alert`, `WWW_MakingProgress`, `WWW_SetProgressRange`, and `WWW_EndProgress`. The entire window is zero from 1.4.0 through 1.6.1.
+
+A whole-file exact ASCII scan finds one copy of each string in every earlier build and zero copies in every later build. Extract the root executable from each archive, read 120 bytes at PE RVA `0x15e358`, and count the five byte strings to reproduce. This dates the string removal to the same boundary as the retired browser code. It covers these literal encodings in the examined executables.
