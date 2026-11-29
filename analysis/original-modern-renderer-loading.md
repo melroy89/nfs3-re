@@ -412,8 +412,10 @@ This is the historical special `[NGLIDE]` implementation in a DLL. The final EXE
 | Version | Captured INI key/default | Selected read branch |
 |---|---|---|
 |1.1.0 |`VideoDriver=dx5` fallback |`004b5748..004b5775`,48-byte buffer |
-|1.3.1 |`VideoDriver=dx6` fallback |Same address range; selected-driver directory mechanism already documented above |
+|1.2.0–1.3.1 |`VideoDriver=dx6` fallback |Same address range; selected-driver directory mechanism already documented above |
 |1.4.0 |`ThrashDriver=dx6` fallback |`004b5a23..004b5a50`,56-byte buffer |
+
+The DX6 fallback persists through 1.6.0, including all four 1.5.x releases. Version 1.2.0 is the first checked release with DX6 instead of DX5, preceding the 1.4.0 key rename. In 1.2.0 and 1.3.0, the reader at `004b5761` supplies the fallback at `0053ee54`. To reproduce the later checks, find calls to `004fb714` whose EBX points to `ThrashDriver`, then resolve their EDX string in the same executable. Version 1.6.1 changes the fallback to DX7 as described above.
 
 These are code-supplied fallbacks, not observed user settings or guaranteed loaded drivers. They establish **MP140-045's live1.3.1→1.4.0 key rename**, rather than relying on README text or a changed string alone. Captured branches have no alternate-key retry; computed/other caller aliases remain outside this inspection. The final directory/configuration mechanism is separately mapped earlier in this chapter.
 
