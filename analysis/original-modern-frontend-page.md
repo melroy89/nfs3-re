@@ -137,6 +137,16 @@ The initializer window `00442865..00442888` in 1.5.2 calls Reset with no model c
 
 This is a text-range change. The initializer still calls Reset on either branch, and the tested write does not alter the scan's nonzero sentinel condition. Reproduce by disassembling the initializer window and reading record74 at `00555bf8` from each EXE. The displayed lines and any later restoration of the start field remain unverified.
 
+The six installed language files match their hashes in the [Credits text inventory](evidence/inventories/installed-credits-text-range.json). Reading the skipped indices from those files identifies the content:
+
+| Skipped IDs | Installed content |
+|---|---|
+| 1130–1131 | Holden Special Vehicles trademark notice in all six languages. |
+| 1132 and 1135 | Blank in all six. |
+| 1133–1134 | Ford Falcon GT licensing notice in English, French, Italian and Swedish. Blank in German and Spanish. |
+
+The shortened range leaves IDs 1136–1141. The text loop starts those rows at positions 20–120 instead of 140–240. These content and position checks use the current installed files and decoded loop. The language selected during play and the visible result remain untested.
+
 ## More button: retained route, changed authored position
 
 The expanded manifest also hash-checks official `credits.mnu` against its pinned archive and records the selected uppercase backup's More button:
