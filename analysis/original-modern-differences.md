@@ -365,6 +365,17 @@ The archived 1.6.0 and official 1.6.1 code sections differ at **7,460 byte posit
 | `00524000` | 231 | [Application entry redirect and retired raster lifecycle code](original-modern-raster-session.md) |
 | `004f9000` | 187 | Reorganized [string and conversion helpers](original-modern-small-conversion-helpers.md) |
 
+The 1,999 unequal bytes on the renderer startup page split at the following 1.6.1 landmarks. These are fixed-VA windows. The 1.6.0 function boundaries can differ.
+
+| Window (end exclusive) | Unequal bytes | 1.6.1 code in the window |
+|---|---:|---|
+| `004b5000..004b570c` | 362 | Startup settings and supporting helpers before the fatal diagnostic entry |
+| `004b570c..004b5844` | 304 | Fatal diagnostic and renderer compatibility helpers before the configuration constructor |
+| `004b5844..004b5a58` | 510 | Renderer configuration constructor and surrounding startup code |
+| `004b5a58..004b6000` | 823 | Renderer configuration/load/init result handling and subsequent setup and cleanup |
+
+The [renderer loading comparison](original-modern-renderer-loading.md) traces the three separate final error paths for configuration, DLL validation and video initialization. The counts locate the changes and include moved instructions. They do not measure the number of behavior changes.
+
 On page `00524000`, two bytes redirect the application call at `005242de` from `004a39f0` to `004a3db0`. The other 229 differences fall in three raster lifecycle ranges: 54 within `00524620..00524661` (retired shutdown callbacks and a shortened early exit), 58 within `0052474d..00524787` (removed callback registration and changed session publication), and 117 within `005247ab..00524820` (retired remote shutdown tail and dimension publisher). The [raster analysis](original-modern-raster-session.md) records the retained active shutdown path. This page inventory concerns the executable's local instructions. Backend session behavior remains untested.
 
 On page `004f9000`, one byte at `004f9194` follows the relocated NUL-copy routine, whose 13-byte body moves unchanged from `004f939c` to `004f93b8`. The other 186 differences lie in `004f9390..004f9451`. Two examples show why these addresses need version-specific labels. The binary32-to-integer conversion at `004f9408` in 1.6.0 becomes a nine-byte PUSH/FLD/FISTP/POP/RET helper at `004f939c` in 1.6.1. Both conversions use the active x87 rounding mode. The terminator scan at `004f9390` in 1.6.0 has a matching nine-byte body at `004f9448` in 1.6.1. The range counts cover the whole page. The [helper comparison](original-modern-small-conversion-helpers.md#helper-correspondence-from-160-to-161) records the remaining bounded copy, case conversion and resource routines.
