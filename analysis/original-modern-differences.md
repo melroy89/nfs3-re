@@ -126,7 +126,7 @@ The [eleven-audit checkpoint](evidence/validation/later-static-mechanisms-checkp
 |[Early mode restrictions](original-modern-display-modes.md#early-modern-already-bypasses-the-budget-gate-and-has-a-broader-depth-test) |1.0.0 bypasses the budget gate and admits signed depth >= 16 |Provider support and actual menu/display operation untested |
 |[Mode refactor dates](original-modern-display-modes.md#depth-narrowing-and-descriptor-caching-occur-in-different-releases) |Depth16/32 helper introduced140→150; descriptor cache use160→161 |Cache/provider side effects and machine-state equivalence remain separate |
 |[Diagnostic dialog](original-modern-startup-policy.md#early-release-already-contains-the-diagnostic-dialog-flag-change) |Early/final handler requests error icon and explicit topmost bit; original buttons/caption retained |Actual focus/appearance and all error boxes not verified |
-|[Driver options](original-modern-renderer-loading.md#early-filename-and-device-suffix-interface-then-driver-key-rename) |Early filename/.dll/@device parser; VideoDriver→ThrashDriver131→140 |1.0.0 aliases, malformed parser domains and successful driver/device selection unverified |
+|[Driver options](original-modern-renderer-loading.md#early-filename-and-device-suffix-interface-then-driver-key-rename) |1.0.0 accepts filename prefixes and reads a separate VideoDeviceId. 1.1.0 uses an @device suffix. VideoDriver becomes ThrashDriver in 1.4.0 |Malformed inputs and successful driver/device selection unverified |
 
 ## Evidence and scope
 
