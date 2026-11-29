@@ -393,8 +393,12 @@ Of the supplied original and twelve retained Modern EXEs, only 1.5.2
 has a decoded direct call to the existing screen-sized window helper
 at `004cdc20`. The call at `004bef53` arrived with the replacement
 mode-application body. It is taken when bit 0 of `00564390` is set.
-The other branch centers the selected mode dimensions. Both branches
-request foreground focus. Version 1.5.3 removes the choice and retains
+The other branch centers the selected mode dimensions. Startup sets
+that bit when `WindowedMode` is zero and clears it for any nonzero
+value. The toggle at `00517d70` can also flip it. A linear 1.5.2
+disassembly finds no direct call to the toggle, so its presence alone
+leaves runtime activation open. See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
+Both branches request foreground focus. Version 1.5.3 removes the choice and retains
 the centring and focus path. Reproduce the direct-call census by
 searching the linear `objdump -d -Mintel` output for calls resolving
 to `004cdc20`. This covers decoded direct calls only. See the
