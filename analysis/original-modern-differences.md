@@ -362,8 +362,10 @@ The archived 1.6.0 and official 1.6.1 code sections differ at **7,460 byte posit
 | `004be000` | 430 | [Display-mode setup and refresh](original-modern-mode-selection.md) |
 | `00448000` | 416 | [Collector and accessors](original-modern-display-modes.md) and [graphics-menu callers](original-modern-graphics-menu-transition.md) |
 | `004a6000` | 340 | [Startup paths](original-modern-startup-paths.md) and [language configuration](original-modern-language-table.md) |
-| `00524000` | 231 | Further code attribution pending |
+| `00524000` | 231 | [Application entry redirect and retired raster lifecycle code](original-modern-raster-session.md) |
 | `004f9000` | 187 | String and file helper region |
+
+On page `00524000`, two bytes redirect the application call at `005242de` from `004a39f0` to `004a3db0`. The other 229 differences fall in three raster lifecycle ranges: 54 within `00524620..00524661` (retired shutdown callbacks and a shortened early exit), 58 within `0052474d..00524787` (removed callback registration and changed session publication), and 117 within `005247ab..00524820` (retired remote shutdown tail and dimension publisher). The [raster analysis](original-modern-raster-session.md) records the retained active shutdown path. This page inventory concerns the executable's local instructions. Backend session behavior remains untested.
 
 The links identify mechanisms within each page. Full attribution by instruction or data item remains pending for the final release pair.
 
