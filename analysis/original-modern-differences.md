@@ -412,6 +412,8 @@ The 1.3.1 → 1.4.0 initialized-data diff contains 2,862 unequal bytes across 52
 
 Separately, the 1,152-byte [HUD preset table](original-modern-hud-layout.md#complete131-to140-preset-table-difference-inventory) accounts for 32 unequal bytes across 26 changed WORD values. These are fixed-address counts and examples of their contents. Further field-level attribution remains open.
 
+Two further clusters account for 277 unequal bytes. At `0055eb34..0055ec3c`, all 66 DWORD pointers move, contributing 198 unequal bytes. Resolving each pointer in its own executable yields the same string in the same slot, so this window adds no new string values to the [command-line tables](original-modern-command-line.md). At `0055e35c..0055e3cf`, 79 bytes differ across five old `WWW_*` strings associated with the retired [browser integration](original-modern-removed-dde.md). These two spans distinguish moved text references from removal of text at its old addresses.
+
 ### Final release file layout
 
 Modern Patch 1.6.0 → 1.6.1 changes 11 bytes in the first `0x400` file bytes. Four belong to the COFF timestamp, three to the PE checksum, one each to the resource directory and section sizes, and two to the relocation directory size. Both stored checksums match recalculation (`0x1ac6f2` and `0x19eb24`). The resource section accounts for all 512 bytes of file growth. Both builds have contiguous file-backed sections and no overlay.
