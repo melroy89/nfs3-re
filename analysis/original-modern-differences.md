@@ -370,6 +370,21 @@ The supplied original and all twelve retained Modern executables share the same 
 
 The 1.4.0 and 1.5.0 transitions have the largest code diffs. These counts help locate work for the historical comparison. They cannot be added to obtain the original-to-final diff, since later releases may edit or restore the same bytes.
 
+### The largest code changes in 1.0.0
+
+The supplied original → 1.0.0 comparison yields 10,541 unequal code bytes in 352 contiguous runs across 54 aligned 4 KiB pages. The eight densest pages contain 5,891 of those bytes. Compare the two file-backed code sections at equal VAs and group unequal positions by `VA & ~0xfff`. Each window runs from its first difference through one byte past its last. The links identify relevant code in or near these windows.
+
+| Window | Unequal bytes | Related analysis |
+|---|---:|---|
+| `004be5eb..004bef35` | 957 | [Viewport geometry](original-modern-viewport-geometry.md) and [mode selection](original-modern-mode-selection.md) |
+| `0048568e..00485a60` | 837 | [Display modes](original-modern-display-modes.md) |
+| `004b5580..004b5fd2` | 778 | [Renderer initialization](original-modern-renderer-initialization.md) |
+| `004b6097..004b65e9` | 750 | [Renderer loading](original-modern-renderer-loading.md) and [startup requirements](original-modern-startup-requirements.md) |
+| `00494be3..00494fa0` | 685 | [Function address index](original-modern-function-index.md) |
+| `004f2000..004f22b0` | 685 | [CPU tier and instruction paths](original-modern-cpu-tier.md) |
+| `00472170..00472ed7` | 608 | [Configuration loading](original-modern-config-loading.md) and [resolution defaults](original-modern-resolution-defaults.md) |
+| `004e3000..004e324f` | 591 | [Function and code-range inventory](original-modern-outside-function-index.md) |
+
 ### The largest 1.4.0 code changes
 
 The 1.3.1 → 1.4.0 code diff contains 16,672 unequal bytes in 724 runs across 74 aligned 4 KiB pages. The eight densest pages are below. Windows are end exclusive and include any unchanged bytes between the first and last differences.
