@@ -18,6 +18,8 @@ The manifest lists every original entry, including renderer choices `-softlin`, 
 
 The original parser's flag-bit calculation and table scanner remain; successful matches OR the corresponding bit in storage beginning `0055eb2c`. The first 32 indices map to bits 0..31 of the first DWORD; index 32 maps to bit 0 of the next DWORD. The x86 variable shift masks its count, including the index-31 path's intermediate -1 count. Do not translate this mechanically into a C shift by a negative count.
 
+The retained 1.0.0 executable still scans the table at `0055eb34`. Resolving all 33 pointers finds only four nonempty slots: 0 (`-softtri`), 3 (`-voodoo2`), 5 (`-d3d`) and 11 (`-nomovie`). The other 29 point to the empty string at `0053d0c7`. Thus the first patch keeps the original renderer override consumer and its priority, while exposing only three of its renderer flags through this named-switch table. The separate numeric D3D route is described below.
+
 Empty table strings are not the same as deleted table slots. Empty-argument matching and other parser routes are outside ordinary named-switch behavior. This chapter does not prove every removed switch is universally ignored or every old flag consumer was deleted.
 
 ## Modern driver prefix route
