@@ -120,6 +120,8 @@ Runtime entry `004f7b7d` immediately pops EDX/EBX/EDI/EBP before interpreting EA
 Final Modern replaces **`004a3ad9..004a3b3d` with100 NOP bytes**, including both SetErrorMode calls, the low-address read, this handler and these local publications. The corresponding first metadata target at`0055e8cf` is changed from`004a3afd` to`004a3f7d`. This proves local removal/retargeting; it does not establish removal of every exception handler, filter call or writer to these globals. Modern's separate error-reporting option is documented above. **Pending:** full original runtime dispatch, global consumers/other writers, intended policy and actual exception delivery. No low-address read or filter was executed.
 
 
+The 1.6.0 executable retains the original first target in the metadata record at `0055e8cd` and passes that record in EDX at `004a3a03` before frame setup. Final 1.6.1 installs the record address in the local frame at `004a3dc8` after setup. Both targets in the record then point to `004a3f7d`, which checks the exception code before calling the filter and the game's diagnostic helper. This accounts for the two changed metadata bytes at the final release boundary. Actual exception delivery remains untested.
+
 ## Contiguous accounting of the974-byte NOP region
 
 The extended [startup policy audit](scripts/audit_startup_policy_difference.py) verifies this partition in [its manifest](evidence/audits/original-modern-startup-policy.json): endpoints are contiguous, lengths sum to974, every final byte is NOP, and original/final hashes are retained for each segment. These are evidence-navigation boundaries, not recovered function boundaries.

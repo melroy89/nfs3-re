@@ -440,7 +440,7 @@ The 11 differences outside the three large windows resolve to these fields:
 |---|---:|---|
 | Projection defaults at `00564424`, `00564428`, `00564434`, `00564438`, `00564450` | 5 | Four nonzero extent and centre values and the final state value become zero. See the [projection comparison](original-modern-projection.md). |
 | About page pointers at `00555c0c` and `00555c10` | 2 | Both move forward `0x24` and still resolve to `ABOUT.QFS` and `cred`. |
-| Pointer at `0055e8cf` | 2 | `004a3afd` → `004a3f7d`. Its containing record still needs a consumer trace. |
+| Startup exception metadata at `0055e8cf` | 2 | First handler target moves from `004a3afd` to `004a3f7d`. The second target already points to `004a3f7d` in 1.6.0. See the [startup exception path](original-modern-startup-policy.md#removed-low-address-read-and-exception-filter-handler). |
 | Icon name pointer at `005612a8` | 1 | `0053f7a4` → `0053f7c8`, still `MAIN.ICO`. |
 | Mode callback pointer at `00567dc8` | 1 | `00517630` → `00517620`, following the [video initialization rewrite](original-modern-renderer-lifecycle.md). |
 
