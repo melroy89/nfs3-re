@@ -411,8 +411,15 @@ keyboard scan index `0x11`: with `[00564850] == 0` and
 table `005649a9`, whose byte at `005649ba` is `0x17`.
 This lookup applies when the queue record has no pretranslated word.
 The adapter at `004f00e0` masks the dequeue result to 16 bits before
-tail-jumping to the dispatcher. The physical input and live activation
-remain unverified. See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
+tail-jumping to the dispatcher. The key-down handler extracts message
+scan bits 16–22 at `004cd04f..004cd055` and writes the indexed
+held-key state at `004cd07a`. The state byte `00564835` is index
+`0x1d` in that array. Under the standard Windows scan mapping,
+`0x1d` corresponds to Ctrl and `0x11` to the physical US-QWERTY W
+position. This supports Ctrl+W on the unremapped queue route when the
+higher-priority state byte is clear. The optional remap and the active
+input route can affect delivery. Live activation remains unverified.
+[Windows scan-code table](https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input#scan-codes) See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
 Both branches request foreground focus. Version 1.5.3 removes the choice and retains
 the centring and focus path. Reproduce the direct-call census by
 searching the linear `objdump -d -Mintel` output for calls resolving
