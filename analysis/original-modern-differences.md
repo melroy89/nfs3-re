@@ -504,6 +504,8 @@ All six unequal bytes on page `004d1000` are in five address operands. Two calls
 
 The four unequal bytes across pages `00473000`, `004cd000` and `00533000` follow moved code or text. The call at `00473279` follows the saved-mode selector from `00448398` to `00448394`. Both calls at `004cd750` and `00533e8b` follow the fatal dialog helper from `004b56f8` to `004b570c`. Its body retains the dialog arguments, import slot and termination call target. The pointer at `00533e86` still resolves to `DDRAW.DLL is not imported.` at its new address.
 
+The four differences on page `004c4000` are the low bytes of four address operands. At `004c44a2`, the screenshot handler still passes `SNAP.WAV` to `004f1fb0`. At `004c44f1`, `004c44ff` and `004c450d`, all three instructions still pass the same relative screenshot directory string to their original targets. Both strings move forward by `0x24` and their bytes match.
+
 The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
 
 | Page start | Unequal bytes | Window (end exclusive) | Mechanism |
@@ -524,7 +526,7 @@ The other 480 unequal bytes fall across the 22 pages below. Each window runs fro
 | `00488000` | 5 | `00488a8e..00488a93` | Reads the cached renderer descriptor in place of the about call. |
 | `0049c000` | 5 | `0049c5c5..0049c5ca` | Reads the cached renderer descriptor in place of the about call. |
 | `004f1000` | 5 | `004f1e05..004f1ee0` | Follows the moved CPU warning, dialog helper and optional SetDllDirectoryA lookup strings. |
-| `004c4000` | 4 | `004c44a3..004c450f` | Updates screenshot path operands. |
+| `004c4000` | 4 | `004c44a3..004c450f` | Follows relocated shutter-sound and screenshot directory strings. |
 | `004a4000` | 3 | `004a4396..004a43a2` | Two logo loader calls follow the relocated copy helper. |
 | `004a2000` | 2 | `004a2fc5..004a2fd2` | Follows the relocated NUL-copy helper at two call sites. |
 | `00533000` | 2 | `00533e87..00533e8d` | Updates a diagnostic message pointer and its call target. |
