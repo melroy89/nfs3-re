@@ -680,6 +680,8 @@ and export records. Actual backend behavior remains untested.
 
 At the 1.5.2 → 1.5.3 boundary, the other existing file-backed sections also match byte for byte: `.idata` at RVA `0x9000`, initialized data at `0xa000`, `.edata` at `0xd000` and `.reloc` at `0xe000`. The six existing section headers match field by field except for the code and initialized-data names (`AUTO` → `.code`, `DGROUP` → `.data`). The `.bss` section has raw pointer zero in both versions and contributes no file-backed payload. The new 1,536-byte `.rsrc` at RVA `0xf000` accounts for the entire file-size increase from 42,496 to 44,032 bytes. Compare only sections with a nonzero raw pointer when reproducing the payload check. This rules out changed code, initialized data or import/relocation payloads in this DLL while leaving the effects of its changed headers unresolved.
 
+A raw comparison of the whole shared 42,496-byte prefix finds exactly 47 unequal byte positions, all in the PE/COFF headers between file offsets `0x86` and `0x290` (exclusive end). The DOS header and stub match. Beyond the scalar and section-header changes above, the differing data directories are Import (same RVA `0x9000`, size `0x574 → 0x50`), Resource (added RVA `0xf000`, size `0x600`) and IAT (added RVA `0x911c`, size `0xcc`). The appended 1,536 bytes are exactly the new resource section. This accounts for all byte differences in the two archived files, while the startup effect of those metadata changes remains unresolved.
+
 The game-side sound loader also retains its code at this boundary.
 The 870-byte window from `004e1dec` has SHA-256
 `45ed0852a4b5b767078e5e660c39870a2b6a3844880f4f823879582b6aedc67e`
