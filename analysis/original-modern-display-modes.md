@@ -80,6 +80,16 @@ In the 1.6.0 → 1.6.1 comparison, the insertion shift at `004482a2` now compute
 
 The shorter collector also moves the following entries four bytes earlier. The initializer moves from `00448324` to `00448320`. It still skips enumeration when the count at `00a18260` is nonzero, and otherwise clears 51 DWORDs at `00a18264` before calling `004bed90` with collector `00448210`. The selected-row accessor moves from `0044834c` to `00448348`. Its complete 32-byte body matches at those two addresses. It still resets an out-of-range selection to zero before returning `00a18330 + index * 0x114`. The two following accessors move with it and read the same record fields at +0x10 and +0. Compare the file bytes of `00448324..00448380` in 1.6.0 with `00448320..0044837c` in 1.6.1. The [mode-selection report](original-modern-mode-selection.md) tracks the separate change inside the enumerator and the conditional zero-row fallback.
 
+The next three entries also move four bytes earlier in 1.6.1. Comparing each at its own entry yields the following:
+
+| Routine | 1.6.0 → 1.6.1 entry | Aligned byte differences |
+|---|---|---|
+| Last-row accessor | `00448380` → `0044837c` | 0 of 22. Returns zero for an empty list and the last row's pointer otherwise. |
+| Saved-mode selector | `00448398` → `00448394` | 2 of 105. Both are in the call displacement to `004bedcc`. The initializer and publisher move with the caller, so those relative operands match. |
+| Mode publisher | `00448404` → `00448400` | 1 of 37. It keeps the call to `00485680` when width or height changes. |
+
+These are local equivalences after resolving call targets. The [mode-selection report](original-modern-mode-selection.md) traces changes inside those callees separately.
+
 ## 4. Count boundary differs from the headline limit
 
 At `00448263..0044826c`, Modern checks `count > 0x64` with unsigned **JA**, rather than `count >= 0x64`. A new unique candidate is admitted when count equals 100 and increments it to **101**. Duplicate/replacement processing occurs before that admission check. Original checks signed `count >= 20` before appending.
