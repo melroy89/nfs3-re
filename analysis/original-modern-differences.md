@@ -580,6 +580,8 @@ The 1.6.0 and 1.6.1 relocation directories cover the same 332 page RVAs in the s
 | Present only in 1.6.1 | 339 | 8 | 347 |
 | Present in both, with a changed stored DWORD | 65 | 5 | 70 |
 
+The retired renderer snapshot bank at `00517170..00517580` loses 142 HIGHLOW sites and gains none. The rewritten loader and padding span `004f8390..004f9000` loses 139 sites and gains 68. Together these windows account for 213 of the net reduction of 223 HIGHLOW entries. The startup window `004a38f0..004a4000` loses 42 and gains 40, illustrating how a rewrite can move many rebasing sites while barely changing their total. Counts use the address of the rebased DWORD, with exclusive range ends.
+
 Reproduce by parsing PE directory 5, then comparing type-3 sites and the DWORDs at those RVAs. Sites that move with an instruction or pointer appear in both exclusive sets at different addresses. The table measures rebasing records and stored operands. It does not measure the number of distinct behavior changes.
 
 ### Final release resource changes
