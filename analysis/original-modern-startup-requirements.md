@@ -773,6 +773,21 @@ Comparing the raw payload of each matching file-backed section at equal offsets 
 
 The two shorter sections also lose 1,536 and 512 raw bytes respectively. Equal-offset counts include downstream shifts when a table or resource record changes length. The semantic relocation and resource comparisons below identify the actual changed records. The 4,561 unequal code-section bytes establish that the EXE changed beyond its loader metadata.
 
+### Where the 1.5.3 data bytes changed
+
+All 407 unequal `.data` bytes fall in these end-exclusive ranges. Reproduce by mapping both raw sections to VAs and comparing bytes at equal addresses.
+
+| Range | Unequal bytes | Observed change |
+|---|---:|---|
+| `00536898..005368bc` | 18 | Clears the old `rock.mus` and `tech.mus` names and two bytes at `005368ba`. |
+| `005376f0..00537704` | 20 | Clears the old 20-byte menu-music choice table. |
+| `0053ae7c..0053ae84` | 8 | Clears the two [slider rounding bias constants](original-modern-slider-percentage.md). |
+| `0053d294..0053d3d9` | 285 | Expands the [embedded localization fallback table](original-modern-language-table.md#historical-fallback-regression-v150-through-v153). |
+| `0053d6b9..0053d6fd` | 20 | Updates the embedded version banner and changes its dates to year/month/day format. |
+| `005525d0..005525ec` | 6 | Clears the nonzero entries in the [circuit volume adjustment table](original-modern-music-start.md). |
+| `0055630e..0055634e` | 47 | Rewrites sound and music label lists. |
+| `00556bd0..00556bf9` | 3 | Changes the low bytes of three descriptor pointers to those lists. |
+
 ### Where the 1.5.3 code bytes changed
 
 The 4,561 differences form 246 contiguous unequal runs across 45 aligned 4 KiB virtual-address ranges. Count unequal bytes after mapping each code-section offset to VA, then group by `VA & ~0xfff` to reproduce this inventory. The five densest ranges contain 2,395 differences.
