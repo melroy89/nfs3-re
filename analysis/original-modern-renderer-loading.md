@@ -672,7 +672,7 @@ The [load-site history audit](evidence/audits/renderer-load-sites-history.json),
 
 Both low-level loader entries still unconditionally reach imported LoadLibraryA at004f839e after their prologue. Neither captured entry contains a preceding nonzero-handle return guard. Their export-binding/failure tails also differ and must not be inferred identical from that shared prefix. A single call site therefore does **not** prove a single load request per process, successful reuse, balanced references or correct cleanup/recovery.
 
-The complete snapshot bodies00517170..00517362 and00517370..0051755e remain byte-identical110/120, despite the disappearance of the selected direct callers. They are removed/NOP-filled by final Modern, as documented in the earlier snapshot comparison. Do not date their physical removal to120 or equate no decoded direct caller with global unreachability.
+The complete snapshot bodies `00517170..00517362` and `00517370..0051755e` (end exclusive) match byte for byte in the original and every retained Modern build through 1.6.0, despite losing the selected direct callers in 1.2.0. Both spans become entirely NOPs at 1.6.0 → 1.6.1. Do not date their physical removal to120 or equate no decoded direct caller with global unreachability.
 
 **MP120-006 advances vendor-only→partial:** the historical pair establishes concrete consolidation of load/switch sites and removal of the inspected snapshot switch wrapper. Whole-process “loaded only once,” actual DLL mapping/unmapping, repeated initialization and every indirect/recovery path remain unverified. The Voodoo provider's separate Glide-handle cache is a different dependency. No DLL, loader, API or target instructions execute; binaries and Ghidra remain unchanged.
 
