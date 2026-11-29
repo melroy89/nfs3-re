@@ -414,6 +414,23 @@ Separately, the 1,152-byte [HUD preset table](original-modern-hud-layout.md#comp
 
 Two further clusters account for 277 unequal bytes. At `0055eb34..0055ec3c`, all 66 DWORD pointers move, contributing 198 unequal bytes. Resolving each pointer in its own executable yields the same string in the same slot, so this window adds no new string values to the [command-line tables](original-modern-command-line.md). At `0055e35c..0055e3cf`, 79 bytes differ across five old `WWW_*` strings associated with the retired [browser integration](original-modern-removed-dde.md). These two spans distinguish moved text references from removal of text at its old addresses.
 
+### The largest 1.5.0 code changes
+
+The 1.4.0 → 1.5.0 code diff contains 14,890 unequal bytes in 707 runs across 71 aligned 4 KiB pages. The eight densest pages contain 8,491 of those bytes. The windows give the first and last changed positions on each page, with exclusive ends.
+
+| Window | Unequal bytes | Mechanisms in or near the window |
+|---|---:|---|
+| `004b5582..004b6000` | 1,937 | [Startup and renderer configuration](original-modern-renderer-loading.md) |
+| `00472155..00473000` | 1,214 | [Configuration defaults](original-modern-config-loading.md) and frontend initialization |
+| `004b6000..004b67b0` | 1,135 | Startup and configuration helper region |
+| `004be5e6..004bef50` | 1,130 | [Viewport geometry](original-modern-viewport-geometry.md) and [mode selection](original-modern-mode-selection.md) |
+| `004ccaa0..004cce80` | 928 | [Key translation](original-modern-window-key.md) and [window callbacks](original-modern-window-handling.md) |
+| `00448000..004487ac` | 911 | [Sorted display modes](original-modern-display-modes.md) and [graphics menu transitions](original-modern-graphics-menu-transition.md) |
+| `004374d8..00437e5c` | 695 | [Race Now policy relocation](original-modern-race-now.md) and [frontend audio](original-modern-frontend-sound.md) |
+| `004bbba0..004bbddf` | 541 | Vehicle rendering and [render arena allocation](original-modern-heap-initialization.md#race-lifecycle-callers-change-in-two-steps) |
+
+The page totals include relocated instructions. Near the end of the last window, the render arena changes from a game-pool allocation to an 8 MiB process-heap request, and the free path switches to the corresponding heap adapter. Those are separately traced behavior changes. The whole-page count does not assign every changed byte to the arena rewrite.
+
 ### Final release file layout
 
 Modern Patch 1.6.0 → 1.6.1 changes 11 bytes in the first `0x400` file bytes. Four belong to the COFF timestamp, three to the PE checksum, one each to the resource directory and section sizes, and two to the relocation directory size. Both stored checksums match recalculation (`0x1ac6f2` and `0x19eb24`). The resource section accounts for all 512 bytes of file growth. Both builds have contiguous file-backed sections and no overlay.
