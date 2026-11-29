@@ -502,7 +502,7 @@ The other 480 unequal bytes fall across the 22 pages below. Each window runs fro
 | `00418000` | 62 | `00418cc2..00418d00` | [ShellExecute wrapper rewrite](original-modern-shell-open.md) |
 | `0041d000` | 55 | `0041db78..0041dbc0` | [Track texture setup](original-modern-texture-limits.md) loads the existing configured limit inline and drops a trampoline. |
 | `004fb000` | 36 | `004fb747..004fb76e` | [INI environment key construction](ini-environment-contract.md#environment-key-construction-by-release) |
-| `00472000` | 27 | `00472158..00472de5` | Pads the old renderer state reset helper and follows two relocated mode helpers. |
+| `00472000` | 27 | `00472158..00472de5` | Replaces the 25-byte [state 14 input gate](original-modern-state14.md#the-intermediate-gate-in-150-through-160) with NOPs and updates two call operands for relocated mode helpers. |
 | `004e2000` | 17 | `004e2ec3..004e2fdd` | Updates DLL name, interface-table and function-slot references. |
 | `004e3000` | 13 | `004e3041..004e3215` | Updates interface slots and screenshot filename construction operands. |
 | `00489000` | 8 | `00489ade..00489bb2` | Follows the relocated NUL-copy and type-10 resource helpers. |
@@ -1033,7 +1033,7 @@ Earlier catalog reconciliation linked mirror admission/track-selector and Num Lo
 
 The [logo loader and animation investigation](original-modern-frontend-page.md#original-loader-counterpart-one-named-image-becomes-metadata-driven-output) now pairs original `logo.qfs` loading with Modern `logos.qfs`, decodes official tables, and traces model filtering, metadata access, draw fields and index initialization. Its conditional last-record fall-through and reload-state boundaries remain static findings requiring further validation.
 
-See also [renderer state14 setter policy](original-modern-state14.md): changed zero-input handling and conditional disabled-state cleanup.
+The [renderer state comparison](original-modern-state14.md) records the gate history for states 14 and 15. Modern 1.5.0–1.6.0 skips enabled state 14 input zero and requests 500 for disabled stale state. Final 1.6.1 requests 500 for enabled input zero and uses the existing reset helper for disabled stale state. The state 15 setter differs from the original only in 1.0.0–1.1.0, when it uses the driver-class mask. These findings establish local cache writes and requests. Backend effects remain untested.
 
 Modern 1.4.0 adds Shift-sensitive Tab routing, calls the four dialog handlers directly, adds cursor and result-3 sound requests, and preserves prefilled IP addresses and player names on the first accepted character. The three inspected edit callers retain their original text limits. The inspected connection notice gains a second line with the Escape instruction in the same release. Live input, sound and cancellation remain untested. [Dialog input evidence](original-modern-dialog-input.md)
 
