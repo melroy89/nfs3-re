@@ -419,7 +419,14 @@ held-key state at `004cd07a`. The state byte `00564835` is index
 position. This supports Ctrl+W on the unremapped queue route when the
 higher-priority state byte is clear. The optional remap and the active
 input route can affect delivery. Live activation remains unverified.
-[Windows scan-code table](https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input#scan-codes) See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
+[Windows scan-code table](https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input#scan-codes)
+
+The supplied original and all twelve retained Modern executables have
+selector byte `0x17` at `005649ba`. They also match over the local
+key-down scan extraction and indexed-state write, the Ctrl table
+selection instructions, and the 15-byte queue dispatch adapter at
+`004f00e0`. The checked mapping is inherited. The 1.5.2 change is in how
+mode application uses the resulting state. See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
 Both branches request foreground focus. Version 1.5.3 removes the choice and retains
 the centring and focus path. Reproduce the direct-call census by
 searching the linear `objdump -d -Mintel` output for calls resolving
