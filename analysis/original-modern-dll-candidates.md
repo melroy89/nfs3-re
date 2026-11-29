@@ -496,6 +496,10 @@ original names. The three package names change at the verified
 1.0.0→1.1.0 boundary. Voodoo2 also changes code at that boundary.
 The queried-record depth change is traced below.
 
+#### The 1.0.0 DX5 driver closely matches the hosted original
+
+The two root `d3da.dll` members in the hosted original and 1.0.0 archives each have a 55,296-byte first PE section at RVA `1000h`. Comparing the raw section payloads gives 283 differing bytes, all inside `600017c7..600018e3` (exclusive end), the mode-enumeration callback rewrite described above. The DLLs also have different resource section sizes. This directly supports the lineage portion of MP100-061 for the hosted original reference. The comparison leaves pristine retail provenance and the claimed glitches with other driver revisions open.
+
 #### Voodoo2 query depth changes at the rename
 
 All 328 differing first-section bytes between the recovered 1.0.0
