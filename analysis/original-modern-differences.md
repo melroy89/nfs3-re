@@ -394,30 +394,30 @@ On page `004f9000`, one byte at `004f9194` follows the relocated NUL-copy routin
 
 The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
 
-| Page start | Unequal bytes | Window (end exclusive) |
-|---|---:|---|
-| `00470000` | 80 | `00470ad0..00470b20` |
-| `004a5000` | 68 | `004a516d..004a5355` |
-| `004d3000` | 68 | `004d37be..004d3f6b` |
-| `00418000` | 62 | `00418cc2..00418d00` |
-| `0041d000` | 55 | `0041db78..0041dbc0` |
-| `004fb000` | 36 | `004fb747..004fb76e` |
-| `00472000` | 27 | `00472158..00472de5` |
-| `004e2000` | 17 | `004e2ec3..004e2fdd` |
-| `004e3000` | 13 | `004e3041..004e3215` |
-| `00489000` | 8 | `00489ade..00489bb2` |
-| `00441000` | 6 | `00441baa..00441bc1` |
-| `00490000` | 6 | `004900d1..00490124` |
-| `004d1000` | 6 | `004d175e..004d187e` |
-| `00488000` | 5 | `00488a8e..00488a93` |
-| `0049c000` | 5 | `0049c5c5..0049c5ca` |
-| `004f1000` | 5 | `004f1e05..004f1ee0` |
-| `004c4000` | 4 | `004c44a3..004c450f` |
-| `004a4000` | 3 | `004a4396..004a43a2` |
-| `004a2000` | 2 | `004a2fc5..004a2fd2` |
-| `00533000` | 2 | `00533e87..00533e8d` |
-| `00473000` | 1 | `0047327a..0047327b` |
-| `004cd000` | 1 | `004cd751..004cd752` |
+| Page start | Unequal bytes | Window (end exclusive) | Mechanism |
+|---|---:|---|---|
+| `00470000` | 80 | `00470ad0..00470b20` | [Renderer state 14 rewrite](original-modern-state14.md) |
+| `004a5000` | 68 | `004a516d..004a5355` | [Command-line parsing](original-modern-command-line.md) |
+| `004d3000` | 68 | `004d37be..004d3f6b` | [Shape conversion](original-modern-shape-conversion.md) and [texture loading](original-modern-texture-loading-followup.md) |
+| `00418000` | 62 | `00418cc2..00418d00` | [ShellExecute wrapper rewrite](original-modern-shell-open.md) |
+| `0041d000` | 55 | `0041db78..0041dbc0` | [Track texture setup](original-modern-texture-limits.md) loads the existing configured limit inline and drops a trampoline. |
+| `004fb000` | 36 | `004fb747..004fb76e` | [INI environment key construction](ini-environment-contract.md#environment-key-construction-by-release) |
+| `00472000` | 27 | `00472158..00472de5` | Pending |
+| `004e2000` | 17 | `004e2ec3..004e2fdd` | Pending |
+| `004e3000` | 13 | `004e3041..004e3215` | Pending |
+| `00489000` | 8 | `00489ade..00489bb2` | Pending |
+| `00441000` | 6 | `00441baa..00441bc1` | Pending |
+| `00490000` | 6 | `004900d1..00490124` | Pending |
+| `004d1000` | 6 | `004d175e..004d187e` | Pending |
+| `00488000` | 5 | `00488a8e..00488a93` | Pending |
+| `0049c000` | 5 | `0049c5c5..0049c5ca` | Pending |
+| `004f1000` | 5 | `004f1e05..004f1ee0` | Pending |
+| `004c4000` | 4 | `004c44a3..004c450f` | Pending |
+| `004a4000` | 3 | `004a4396..004a43a2` | Pending |
+| `004a2000` | 2 | `004a2fc5..004a2fd2` | Pending |
+| `00533000` | 2 | `00533e87..00533e8d` | Pending |
+| `00473000` | 1 | `0047327a..0047327b` | Pending |
+| `004cd000` | 1 | `004cd751..004cd752` | Pending |
 
 The links identify mechanisms within each page. Full attribution by instruction or data item remains pending for the final release pair.
 
