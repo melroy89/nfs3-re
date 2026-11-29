@@ -518,6 +518,8 @@ The 1.0.0 extended query uses the same `grQueryResolutions` thunk with a differe
 
 The 1.0.0 queried path reads separate width and height WORDs at `6000d958..6000d970` and rejects those below 640 or 480 respectively. It compares the pair for deduplication and skips a new insertion at index 46 or later. The resulting dimensions are provider-driven, with no local 4:3 check in that block. This gives MP100-058 partial support for admitting provider-supplied widescreen dimensions. Universal mode coverage, the provider's extension behavior and successful activation remain unverified.
 
+The 1.0.0 activation worker consumes the selected entry through the same table. At `600021dc..600021ec`, it loads the selected DWORD from `600127c0 + 4*index` and returns to the common call setup, which passes it as the second argument to the normal Glide open slot at `6000218a`. The extended query writes packed dimensions into that table starting at index 1, while the fallback copies ordinary resolution identifiers into it starting at index 0. On the separate route that tries literal `0xff` first, a zero open result retries at `600021ad..600021c7` with the selected table DWORD. This connects the catalogue’s packed fields to the mode-open request. It leaves provider interpretation and successful activation unverified.
+
 On the successful query branch, 1.0.0 stores depth 32 at `6000d9a8`.
 It then overrides the depth to 16 at `6000d9b3` when the zero-based
 record index in EDX is zero. In 1.1.0, the corresponding store at
