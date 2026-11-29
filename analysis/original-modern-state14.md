@@ -6,7 +6,7 @@ Paired setter **`00470ad0`**, original ending at exclusive`00470b1e`, Modern at`
 
 ## The intermediate gate in 1.5.0 through 1.6.0
 
-In 1.6.0, `00470ad4` calls the gate at `00472158..00472171`. The gate returns zero when rendering state is disabled and cache `00678b40` is already −1. Otherwise it preserves incoming EAX. The caller then returns on zero, so **input zero makes no cache write or state submission in 1.6.0**, even when the enable flag is set. For nonzero input, a disabled flag with a stale cache still reaches the complement/clamp path and caches the input. In 1.6.1, the setter checks the enable flag directly and resets stale disabled state through `00470b90`. Enabled zero reaches the scaled helper and submits 500.
+In 1.5.0 through 1.6.0, `00470ad4` calls the gate at `00472158..00472171`. With `007a3a64` enabled, it preserves incoming EAX. The caller returns on zero, so an enabled input of zero produces no cache write or state request. With the flag disabled, the gate ignores incoming EAX and returns zero if cache `00678b40` is already −1. Otherwise it returns −1, which the caller caches before requesting state 14 with value 500. This path leaves `00678b44` untouched. In 1.6.1, enabled zero reaches the scaled helper and requests 500, while disabled stale state calls `00470b90` to clear `00678b44` and request value zero.
 
 This intermediate form starts in 1.5.0. The complete 78-byte setter and 25-byte gate match byte for byte in all five retained releases from 1.5.0 through 1.6.0. The preceding 1.4.0 setter instead tests bit 0 of `007a3a54` at `00470ad4`. The [historical inputs](scripts/audit_vehicle_detail_history.py) pin the adjacent 1.4.0 and 1.5.0 executable identities.
 
@@ -154,7 +154,10 @@ rendering feature name.
 | Artifact | Admission at setter entry | Enabled body |
 |---|---|---|
 | Supplied original | `00470ad4 CMP DWORD[007a3a64],0` | Original zero exception and inline complement/clamp/scaling |
-| Modern1.2.0 | `00470ad4 TEST BYTE[007a392c],1` | Byte-identical remainder of original setter |
+| Modern 1.0.0–1.1.0 | `00470ad4 TEST BYTE[007a3a58],0x50` (either bit suffices) | Inline zero exception and scaling |
+| Modern 1.2.0–1.3.1 | `00470ad4 TEST BYTE[007a392c],1` | Byte-identical remainder of original setter |
+| Modern 1.4.0 | `00470ad4 TEST BYTE[007a3a54],1` | Inline zero exception and scaling |
+| Modern 1.5.0–1.6.0 | `00470ad4 CALL 00472158` | Gate can replace the input prior to the inline scaling |
 | Final Modern1.6.1 | `00470ad0 CMP DWORD[007a3a64],0` | Delegates to scaled helper; disabled cache-reset branch |
 
 The original and1.2.0 complete78-byte bodies `00470ad0..00470b1e` differ
