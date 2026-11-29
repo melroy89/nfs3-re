@@ -504,6 +504,10 @@ Both versions already query Glide and use the same legacy fallback
 call and table-copy sequence at `6000d8ff..6000d935`.
 The call to Glide therefore predates the rename.
 
+The 1.0.0 fallback table at RVA `fdd4` already puts the six advertised dimensions in slots 1–6, all with depth 16: 640×480, 800×600, 960×720, 1024×768, 1280×1024 and 1600×1200. These first six populated rows match 1.1.0 in their dimensions and depths. The hosted reference's slots 3–6 instead contain 320×200, 320×240, 400×256 and 512×384, so the patch changes the order and contents of those leading rows. This supports MP100-057's catalog mechanism. It does not imply that the six rows are the complete fallback table or establish Z-buffer operation.
+
+The 1.0.0 queried path reads separate width and height WORDs at `6000d958..6000d970` and rejects those below 640 or 480 respectively. It compares the pair for deduplication and skips a new insertion at index 46 or later. The resulting dimensions are provider-driven, with no local 4:3 check in that block. This gives MP100-058 partial support for admitting provider-supplied widescreen dimensions. Universal mode coverage, the provider's extension behavior and successful activation remain unverified.
+
 On the successful query branch, 1.0.0 stores depth 32 at `6000d9a8`.
 It then overrides the depth to 16 at `6000d9b3` when the zero-based
 record index in EDX is zero. In 1.1.0, the corresponding store at
