@@ -503,6 +503,14 @@ around `004b5cb1`, and the paired cleanup ranges. These changes
 explain a startup and shutdown code delta without identifying
 the affected systems or verifying the reported startup fix.
 
+The moved routine still calls the 28-byte audio shutdown gate at
+`0040feb0..0040fecc`. Its bytes match in both releases (SHA-256
+`8866f9a2fa55c5269d9ddbe641a17290df08845f5cdd1b7bfc1904e4754fa74d`).
+The gate calls `004e26b4` if either `0055290c` or `00552910` is nonzero.
+When both are zero it returns without that call. This establishes the
+retained local admission rule. The state at shutdown and effects inside
+the audio backend remain unverified.
+
 ### Packaged defaults at the 1.5.3 boundary
 
 The 1.5.2 and 1.5.3 archives contain identical `nfs3.ini`
@@ -784,8 +792,8 @@ The 334 differences in `004a3000..004a4000` split across five non-overlapping ra
 
 | Range (end exclusive) | Unequal bytes | Observed change |
 |---|---:|---|
-| `004a3000..004a3400` | 1 | Call at `004a33a8` retargets from `004b5cf0` to `004b5cfc`. |
-| `004a3400..004a3690` | 49 | Call at `004a34a4` switches from `00477fd0` to `0040fefc`. Two timer calls retarget to `004f2790`. The tail drops the call to `00478000` and calls `00478c80` in place of `004782d0`. |
+| `004a3000..004a3400` | 1 | Call at `004a33a8` follows the [relocated cleanup routine](#music-initialization-and-cleanup-relocation-in-153) from `004b5cf0` to `004b5cfc`. |
+| `004a3400..004a3690` | 49 | The [race music call](original-modern-music-selection.md) at `004a34a4` switches from `00477fd0` to `0040fefc`. Two timer calls retarget to `004f2790`. The tail drops the call to `00478000` and calls `00478c80` in place of `004782d0`. |
 | `004a3690..004a38bc` | 27 | The [race-session setup branch](original-modern-music-selection.md) bypasses the test and boolean conversion at `004a36c6`. |
 | `004a38bc..004a3e34` | 123 | The [startup RNG seed](#first-observed-change-on-the-153-startup-path) adds two calls at `004a3a3e`, shifting subsequent instructions within the range. |
 | `004a3e34..004a4000` | 134 | Two frontend routes replace inline x87 state changes with calls to `004955c8` and `004955d4`. See the [historical x87 comparison](og-modern-x87-precision.md). |
