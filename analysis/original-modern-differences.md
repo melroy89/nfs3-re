@@ -498,6 +498,8 @@ The adjacent screenshot page `004e3000` has 13 unequal bytes across nine operand
 
 Across pages `00489000`, `00441000` and `00490000`, all 20 unequal bytes are in 13 direct call operands. The six calls on `00489000` follow three reorganized helpers, including the binary32-to-integer call at `00489b39`. Three calls on `00441000` follow bounded byte copy from `004f93ac` to `004f93ec`. Four on `00490000` follow signed integer-to-binary32 conversion from `004f93f4` to `004f9390`. The [helper comparison](original-modern-small-conversion-helpers.md#helper-correspondence-from-160-to-161) explains the callee changes, including the retained x87 rounding dependence.
 
+All five unequal bytes on page `004f1000` are in four operands. At `004f1e04`, the CPU warning points to identical text at its new address. The call at `004f1e09` follows the dialog helper from `004b5714` to `004b5728`. Its 30-byte body changes only the displacement of the call that still targets `004f2a7d` when the dialog returns 2. At `004f1ed9` and `004f1ede`, the pointers still identify `KERNEL32.DLL` and `SetDllDirectoryA`. This accounts for the page as relocation of code and text references.
+
 The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
 
 | Page start | Unequal bytes | Window (end exclusive) | Mechanism |
@@ -517,7 +519,7 @@ The other 480 unequal bytes fall across the 22 pages below. Each window runs fro
 | `004d1000` | 6 | `004d175e..004d187e` | Follows the relocated NUL-copy and mode-label helpers. The language lookup tail also changes. |
 | `00488000` | 5 | `00488a8e..00488a93` | Reads the cached renderer descriptor in place of the about call. |
 | `0049c000` | 5 | `0049c5c5..0049c5ca` | Reads the cached renderer descriptor in place of the about call. |
-| `004f1000` | 5 | `004f1e05..004f1ee0` | Updates the diagnostic message pointer and diagnostic call targets. |
+| `004f1000` | 5 | `004f1e05..004f1ee0` | Follows the moved CPU warning, dialog helper and optional SetDllDirectoryA lookup strings. |
 | `004c4000` | 4 | `004c44a3..004c450f` | Updates screenshot path operands. |
 | `004a4000` | 3 | `004a4396..004a43a2` | Two logo loader calls follow the relocated copy helper. |
 | `004a2000` | 2 | `004a2fc5..004a2fd2` | Follows the relocated NUL-copy helper at two call sites. |
