@@ -582,6 +582,8 @@ Comparing scalar COFF and PE optional-header fields in the seven changed executa
 
 This comparison excludes data directories and section headers from the scalar field test. The shared import-directory edit is documented separately above. The other six members retain their scalar OS, subsystem and allocation fields. These differences narrow the sound DLL's packaging changes without identifying which system failed to start or which change resolved it. MP153-014 remains vendor-claimed.
 
+This is the only complete-file transition for root `eacsnd.dll` across the hosted original and twelve retained Modern archives. The original and 1.0.0–1.5.2 members share SHA-256 `30288653eb2e0b59a3173530433a4adb8ea0dc66cdbc46aadf742dc53ab62b46`. Versions 1.5.3–1.6.1 share SHA-256 `63f3d1bff4e6526753524423be47146e82416d1b170cd7b2e0133699587b01b3`. Extracting the exact root member from each archive and comparing its bytes reproduces both groups. This dates the metadata changes to 1.5.3 and confirms their retention through the final release.
+
 ### Import directory history through 1.6.1
 
 Across the hosted original and all twelve retained Modern executables,
