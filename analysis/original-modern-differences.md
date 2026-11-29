@@ -421,6 +421,19 @@ The other 480 unequal bytes fall across the 22 pages below. Each window runs fro
 
 The links identify mechanisms within each page. Full attribution by instruction or data item remains pending for the final release pair.
 
+### Final release initialized-data changes
+
+The 1.6.0 → 1.6.1 executable comparison finds **1,774 unequal bytes** in the equal-sized initialized-data sections. The 5,632-byte import sections match byte for byte. The three largest data windows below contain 1,763 differences.
+
+| Window (end exclusive) | Unequal bytes | Evidence in the window |
+|---|---:|---|
+| `0053d000..0053d700` | 1,131 | Startup diagnostics, [embedded language fallback](original-modern-language-table.md), and version text. The fallback moves from `0053d294` to `0053d310`, with all 27 decoded strings preserved. |
+| `0053f600..0053f900` | 226 | [Startup paths](original-modern-startup-paths.md) and [screenshot strings](original-modern-screenshots.md). |
+| `0054d300..0054d900` | 406 | Renderer and screenshot interface data, including names and slot tables. |
+| Other initialized data | 11 | Five at `00564400..00564500`, two each on the `00555c00` and `0055e800` pages, and one each on the `00561200` and `00567d00` pages. These are 256-byte windows. |
+
+The counts use equal virtual addresses. A relocated table contributes unequal bytes even when its decoded entries match. Field-level attribution remains open for the smaller windows and parts of the larger ones.
+
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
 The [initialized-data address index](original-modern-initialized-data-index.md) separately records all11,576 differing `DGROUP`/`.data` bytes in605 contiguous runs, with original/Modern bytes and relocation-operand annotations. It covers file-backed data only; types, object correspondence and initialization lifetimes still require explicit tracing.
