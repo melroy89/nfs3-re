@@ -88,6 +88,8 @@ The next three entries also move four bytes earlier in 1.6.1. Comparing each at 
 | Saved-mode selector | `00448398` → `00448394` | 2 of 105. Both are in the call displacement to `004bedcc`. The initializer and publisher move with the caller, so those relative operands match. |
 | Mode publisher | `00448404` → `00448400` | 1 of 37. It keeps the call to `00485680` when width or height changes. |
 
+The 17-byte dynamic label accessor moves from `0044842c` to `00448428` with identical bytes. Its caller at `004d17c2` follows the move and still admits IDs `0x866..0x8ca` inclusive. The accessor subtracts the lower ID, applies the `0x114` stride and returns the row's label pointer at +`0x14`. The next graphics-menu routine stays at `00448440`. Four additional NOP bytes after the moved accessor absorb the shift before that entry.
+
 These are local equivalences after resolving call targets. The [mode-selection report](original-modern-mode-selection.md) traces changes inside those callees separately.
 
 ## 4. Count boundary differs from the headline limit
