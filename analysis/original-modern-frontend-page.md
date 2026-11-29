@@ -131,6 +131,12 @@ Retained 1.0.0 already removes both navigation checks. Next has the jump and pad
 
 Original initializer `00442850` explicitly writes page index `00555c28=0` and cached page `00555c34=0`, clears state and stores speed63. Modern's corresponding prefix calls reset `00442428`, which scans to and selects last index75 with the inspected table. The following `next`/`previous` callback assignments remain at the same locations. Thus, with unchanged table data and ordinary admitted initialization, the initial selected record changes from page0 to Modern's About record75. This is a selection producer; later mutations, animation state, resource loading and actual displayed pixels remain unobserved.
 
+### Credits text start depends on model presence from 1.5.3
+
+The initializer window `00442865..00442888` in 1.5.2 calls Reset with no model check. In 1.5.3, it first calls `00439ce0` to look up key `0x25`. A failed lookup writes `0x470` to `00555bfc` before Reset. That cell is record74's text-start field at +4. Its file-backed value is `0x46a` in both builds, and its end field stays `0x475`. The write therefore skips six text indices within the same record. A successful lookup skips the write, so this branch does not restore the file-backed value on a later successful call. Final 1.6.1 retains the write and uses the two-key predicate at `00439d00` instead.
+
+This is a text-range change. The initializer still calls Reset on either branch, and the tested write does not alter the scan's nonzero sentinel condition. Reproduce by disassembling the initializer window and reading record74 at `00555bf8` from each EXE. The displayed lines and any later restoration of the start field remain unverified.
+
 ## More button: retained route, changed authored position
 
 The expanded manifest also hash-checks official `credits.mnu` against its pinned archive and records the selected uppercase backup's More button:
