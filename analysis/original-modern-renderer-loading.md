@@ -576,6 +576,8 @@ The expanded [package audit](evidence/audits/nglide-driver-config-history.json) 
 
 The new INI selects File=voodoo2a.dll, Type=voodoo, FogSupport=1 and LightBeams=1. Its ENV section contains only **FX_GLIDE_NO_SPLASH=1**. There is **no `glide3x.dll` in this directory**. This is a package fact, not proof of which installed/system provider would resolve successfully or of the full loader search order.
 
+The 1.4.0 and 1.6.1 adapters in `drivers/glide3x` both try an adapter-relative provider first at `60001074`, then retry `glide3x.dll` by bare name at `6000108b` if loading failed. The validation is stricter than the checked 1.2.0 adapter's initial `_grQueryResolutions@8` gate. In both later adapters, the loop at `60001097..600010bf` requires each of the 56 names in the table at `60001120`, including `_grQueryResolutions@8`. The first missing export takes the cleanup path rather than publishing the handle at `600010bf`. The adapter does not retry another provider after this validation failure. This check follows the two selected archive endpoints and leaves hardware compatibility and the DLL resolved by the OS unverified.
+
 **MP140-044 gains partial support:** a separate named Glide3x driver configuration is added in this exact historical pair. The advertised use on real3dfx hardware, required provider installation, device/API compatibility and rendered results remain untested. “Separate driver” here means separately selectable directory/configuration; the three checked140 THRASH DLL copies are byte-identical. No DLL/provider or environment API was executed and no game/database bytes changed.
 
 
