@@ -338,6 +338,17 @@ Reproduce by parsing the PE optional headers and comparing the first 1,024 bytes
 
 The stack, heap, OS and subsystem declarations shown for final Modern are already present in 1.0.0 and match in all twelve retained Modern releases. The stored checksum is zero in 1.0.0 and 1.1.0. It is populated from 1.2.0 onward and matches recalculation in all ten later releases. To reproduce, extract the root `nfs3.exe` from each retained archive and compare those named optional-header fields. This dates the header changes separately from later startup and allocator changes.
 
+The uninitialized section starts at RVA `0x16e000` throughout. Its header has zero raw pointer and zero VirtualSize, with the length recorded in SizeOfRawData. Read the latter as a section declaration here. There are no file bytes for the section.
+
+| Baseline | Declared uninitialized length | Relocation RVA | Resource RVA | SizeOfImage |
+|---|---:|---:|---:|---:|
+| Supplied original | `0x4aa400` | `0x619000` | `0x631000` | `0x632000` |
+| 1.0.0–1.1.0 | `0x4ada00` | `0x61c000` | `0x634000` | `0x650000` |
+| 1.2.0–1.3.1 and 1.5.0–1.6.1 | `0x4b1000` | `0x61f000` | `0x637000` | `0x653000` |
+| 1.4.0 | `0x4b1000` | `0x61f000` | `0x637000` | `0x654000` |
+
+The 1.4.0 image grows one page alongside a larger resource section. The uninitialized declaration and later section RVAs already match their final values in 1.2.0. This geometry does not identify the objects that occupy the added space.
+
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
 The [initialized-data address index](original-modern-initialized-data-index.md) separately records all11,576 differing `DGROUP`/`.data` bytes in605 contiguous runs, with original/Modern bytes and relocation-operand annotations. It covers file-backed data only; types, object correspondence and initialization lifetimes still require explicit tracing.
