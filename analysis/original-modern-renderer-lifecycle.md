@@ -559,3 +559,16 @@ Reproduce by filtering `objdump -d -Mintel` for direct calls ending at `0x4f8a50
 Across the full 251-byte wrapper window `004f8a50..004f8b4b`, only the three call-displacement bytes at `004f8a74..004f8a77` change between 1.4.0 and 1.5.0. The window then matches through 1.5.3. In 1.6.0 the continuation instead restores ECX, EDI, EDX and EBX and returns at `004f8b26`. Padding replaces the former tail from `004f8b27`. That tail supplied the current dimensions and constants 30 and 20 to `004fd3f0`, then called `004fd280` with EAX and EDX zero. The [projection comparison](original-modern-projection.md) covers the old helpers and their later replacements separately.
 
 In 1.6.1 the entire window is NOPs. Compare 251 bytes at PE RVA `0xf8a50` across the retained release members and disassemble the two tails from `004f8b22` to reproduce the change. The removed calls establish a change in this wrapper's continuation. They leave projection initialization through other routes outside this comparison.
+
+#### Renderer type dispatch groups survive the final rewrite
+
+The seven-entry table moves from `004b59d4` in 1.6.0 to `004b5a3c` in 1.6.1. Both dispatchers use BSF on `007a3a58` and send indices above six to the common exit. Reading the table DWORDs gives the same grouping of bit indices across the two builds.
+
+| Lowest set bit | 1.6.0 target | 1.6.1 target |
+|---|---|---|
+| 0, 5 | `004b5b75` | `004b5bfb` |
+| 1, 2 | `004b5a5c` | `004b5acd` |
+| 3, 4 | `004b5b16` | `004b5b78` |
+| 6 | `004b5a9e` | `004b5b0f` |
+
+The grouping accounts for how the normal type masks choose their branches. The target bodies can still differ, including the result-loop change documented above. Actual driver behavior remains untested.
