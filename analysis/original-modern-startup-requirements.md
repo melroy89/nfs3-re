@@ -851,6 +851,41 @@ The startup page `004b5000..004b6000` has 105 unequal bytes. Of those, 97 fall i
 
 The race-rendering page `004bc000..004bd000` has 96 unequal bytes. Fourteen at `004bc691..004bc69f` cover the entry's replacement of inline x87 restoration with a call to `004955c8`. The other 82 at `004bc7de..004bc830` cover the return transition to `004955d4`, an earlier epilogue and removal of the adjacent five-byte frame-and-return stub at `004bc820`. Both transitions still test `007a3a70` and skip the x87 operation when it is nonzero. The [x87 comparison](og-modern-x87-precision.md) records the helper instructions and the subsequent 1.6.0 change. The counts here localize the 1.5.3 refactor within the race renderer.
 
+Two more pages account for 171 differences. The `004cd000` page changes 90 bytes around `004cdc55`, where the old indirect clock call becomes a call to the [shared timer reader](original-modern-clock-source.md), shifting the following instructions one byte earlier. The `00517000` page changes 81 bytes where 1.5.3 installs the [music RNG helpers](original-modern-music-selection.md), including the seed store, state advance and bounded result.
+
+After the 17 pages above, **304 unequal bytes across 28 pages** remain in this page-by-page inventory. The table locates them for follow-up. It does not indicate whether a change is already explained elsewhere in the comparison.
+
+| Page start | Unequal bytes |
+|---|---:|
+| `00478000` | 64 |
+| `00477000` | 48 |
+| `004df000` | 39 |
+| `0044b000` | 26 |
+| `00496000` | 20 |
+| `004c4000` | 17 |
+| `004f2000` | 14 |
+| `00494000` | 12 |
+| `0048e000` | 8 |
+| `004ed000` | 8 |
+| `0048f000` | 6 |
+| `00448000` | 4 |
+| `00473000` | 4 |
+| `0049f000` | 4 |
+| `004e3000` | 4 |
+| `004f6000` | 4 |
+| `00441000` | 3 |
+| `0044d000` | 3 |
+| `004cc000` | 3 |
+| `00490000` | 2 |
+| `004bb000` | 2 |
+| `004db000` | 2 |
+| `004fb000` | 2 |
+| `00445000` | 1 |
+| `0044a000` | 1 |
+| `00460000` | 1 |
+| `004d1000` | 1 |
+| `00533000` | 1 |
+
 ### Race teardown drops a no-op and calls the same cleanup directly
 
 In 1.5.2, the call at `004a366a` reaches the five-byte frame-and-return stub at `00478000`. The call at `004a3674` reaches the ten-byte wrapper at `004782d0`, whose only nested call is to `00478c80`. In 1.5.3 both old entries are NOP-filled, and `004a366b` calls `00478c80` directly after `004c4830`.
