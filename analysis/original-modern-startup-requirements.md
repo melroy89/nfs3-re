@@ -927,6 +927,8 @@ and size. The comparison identifies the changed payloads.
 The [decoded About comparison](original-modern-frontend-page.md#decoded-about-resource-across-retained-builds)
 confirms changed image data. Startup causality remains open.
 
+Before the `ABOUT.QFS` payload at RVA `0x645ad0`, 67 bytes differ. The 19 resource-directory headers account for 57 of them. Each updates three bytes of the timestamp to match its executable's COFF timestamp. The ten other bytes lie at offsets `0x190`, `0x1c4`, `0x1cc`, `0x1f4` and `0x224` from the resource root. They encode the smaller About size and the directory or data-entry offsets for the three resources that follow it. The preceding icon payloads retain their bytes and RVAs.
+
 The three payloads following `ABOUT.QFS` move earlier by `0x170` bytes. They are `SNAP.WAV`, the version resource, and the application manifest. Aligning `00650fe0..006522db` in 1.5.2 with the corresponding shifted 1.5.3 bytes leaves 25 differences. Two belong to the RVA in the version resource's data entry, and 23 to the version payload. The payload changes its fixed and string versions from file `2016.04.10.0241` / product `1.5.2` to file `2016.05.03.0262` / product `1.5.3`. The Comments field changes the original build-date spelling from `03/09/1998` to `1998/09/03`. The sound and manifest payloads match. That alignment separates the resource changes from the much larger fixed-offset byte count above.
 
 The relocation directory itself shrinks by 164 bytes
