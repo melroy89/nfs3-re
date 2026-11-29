@@ -405,8 +405,14 @@ ranges `00517d70..00517d9a` (SHA-256
 `00517de0..00517e48` (SHA-256
 `a8097249e85c601ccdc1bed049df345892a58a9853553150e37e6bdce8376850`).
 The [selector dispatcher](detailed-analysis-notes.md#encoded-selector-callback-registration-and-guarded-dispatch)
-can invoke it indirectly. The input or event that supplies this selector
-in a live session remains unverified. See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
+can invoke it indirectly. One static source in 1.5.2 is queued
+keyboard scan index `0x11`: with `[00564850] == 0` and
+`[00564835] != 0`, the translator at `004f0010` selects
+table `005649a9`, whose byte at `005649ba` is `0x17`.
+This lookup applies when the queue record has no pretranslated word.
+The adapter at `004f00e0` masks the dequeue result to 16 bits before
+tail-jumping to the dispatcher. The physical input and live activation
+remain unverified. See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
 Both branches request foreground focus. Version 1.5.3 removes the choice and retains
 the centring and focus path. Reproduce the direct-call census by
 searching the linear `objdump -d -Mintel` output for calls resolving
