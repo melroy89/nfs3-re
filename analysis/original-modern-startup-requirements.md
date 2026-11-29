@@ -743,6 +743,18 @@ headers. The executable's file layout changed without moving
 its mapped section addresses. This comparison leaves open
 the loader's behavior on the affected systems.
 
+Comparing the raw payload of each matching file-backed section at equal offsets within that section gives the following inventory.
+
+| Section | 1.5.2 bytes | 1.5.3 bytes | Unequal paired bytes |
+|---|---:|---:|---:|
+| `.code` | 1,257,472 | 1,257,472 | 4,561 |
+| `.idata` | 5,632 | 5,632 | 1,025 |
+| `.data` | 226,816 | 226,816 | 407 |
+| `.reloc` | 96,256 | 94,720 | 90,607 |
+| `.rsrc` | 111,616 | 111,104 | 48,842 |
+
+The two shorter sections also lose 1,536 and 512 raw bytes respectively. Equal-offset counts include downstream shifts when a table or resource record changes length. The semantic relocation and resource comparisons below identify the actual changed records. The 4,561 unequal code-section bytes establish that the EXE changed beyond its loader metadata.
+
 Comparing resource payloads by type, name or ID, and language
 accounts for the contents of the smaller resource section.
 The 13 resource keys match in 1.5.2 and 1.5.3. Eleven payloads
