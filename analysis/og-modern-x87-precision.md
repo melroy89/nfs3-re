@@ -560,6 +560,8 @@ address set.
 | 1.5.3 | 446 | 0 | 12 | 6 |
 | 1.6.0–1.6.1 | 436 | 0 | 10 | 0 |
 
+All four call addresses added in 1.0.0 are in the rewritten viewport initializer. The original pairs `004be819/004be820` and `004be853/004be85a` correspond to `004be73d/004be744` and `004be777/004be77e`, respectively. In each pair the same FXCH register surrounds the second truncation call and the first following FISTP stores to the same local offset (`[EBP-0x18]` or `[EBP-0x14]`). The pairs still call the shared helper. This maps the conversions within the rewritten viewport code without assuming identical inputs or local arithmetic before the calls.
+
 The four 1.4.0 substitutions are all inside the
 [viewport initializer](original-modern-viewport-geometry.md).
 The 126-byte span at `004be70d..004be78b` in 1.3.1 moves five
