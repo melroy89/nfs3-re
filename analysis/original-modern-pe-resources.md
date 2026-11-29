@@ -18,6 +18,7 @@ The 613 bytes outside payloads break down into 356 more bytes before the first p
 ## Original icon survives under changed identifiers
 
 Original icon payload `3/1/0` is exactly the same744 bytes as Modern `3/200/0`, SHA-256 `d571a0094014104eb8e7c4c80558f4836c9137c59506c46fa6f1a8ef3340d207`. Original icon group `14/32512/0` has one entry for that icon. Modern `14/ORIG.ICO/0` has the same group bytes except its final referenced icon ID changes from1 to200. The referenced payload size, dimensions, planes, colour count and bit depth remain equal. This is verified resource correspondence, not inference from the name `ORIG.ICO`.
+The final EXE has one decoded direct call through the `LoadIconA` import slot `00534760`, at `004cd718`. The preceding push at `004cd711` reads the file-backed argument at `005612a8`, which initially points to `MAIN.ICO`. See the [window initializer history](original-modern-window-handling.md) for the earlier numeric argument. A case-insensitive byte scan of the final file finds no ASCII `ORIG.ICO` and one UTF-16LE occurrence at file offset `0x19197a`, the resource name. This establishes the inspected window-class selection and the preserved icon resource. Shell selection, computed lookups and other indirect consumers remain unverified.
 
 Modern additionally has group `14/MAIN.ICO/0` with six entries:
 
