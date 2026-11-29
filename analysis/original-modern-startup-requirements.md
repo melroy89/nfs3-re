@@ -823,6 +823,20 @@ The 334 differences in `004a3000..004a4000` split across five non-overlapping ra
 | `004a38bc..004a3e34` | 123 | The [startup RNG seed](#first-observed-change-on-the-153-startup-path) adds two calls at `004a3a3e`, shifting subsequent instructions within the range. |
 | `004a3e34..004a4000` | 134 | Two frontend routes replace inline x87 state changes with calls to `004955c8` and `004955d4`. See the [historical x87 comparison](og-modern-x87-precision.md). |
 
+The next three pages contain another 790 unequal bytes. The ranges below partition the changes on those pages at equal VAs.
+
+| Range (end exclusive) | Unequal bytes | Evidence and interpretation |
+|---|---:|---|
+| `0040fed0..0040fefc` | 40 | Former Credits arm prefix. The new race selector starts at the end of this window. |
+| `0040fefc..0040ff80` | 131 | The new [race track and style selector](original-modern-music-selection.md) overlaps the former Credits arm and old selector region. |
+| `0040ff80..00410000` | 127 | Neighboring music initialization and old selector region. This finishes the `0040f000` page count of 298. |
+| `004a4390..004a4450` | 154 | Logo resource loader region. The entry at `004a4390` remains in use through 1.5.3. |
+| `004a4450..004a5000` | 129 | Logo draw region. One byte changes at `004a4521`, followed by 128 differences around the [centring conversion](original-modern-frontend-page.md#position-dependent-logo-fade-replaces-hard-admission-cutoffs) and shifted instructions through `004a45c5`. |
+| `00438136..004381be` | 131 | [Audio exit callback](original-modern-music-start.md#follow-up-raceexit-suppress-an-extra-audio-exit-restart) adds the Race/Exit predicate and rearranges the surrounding path. |
+| `004382ec..00438340` | 78 | [Music setting-change callback](original-modern-music-start.md#setting-change-requests-publish-the-pending-flag-earlier-and-on-both-branches) moves publication of the pending flag before the request and adds it to the second setting branch. |
+
+The page counts locate the edited mechanisms. The detailed reports give the narrower instruction and behavior boundaries.
+
 ### Race teardown drops a no-op and calls the same cleanup directly
 
 In 1.5.2, the call at `004a366a` reaches the five-byte frame-and-return stub at `00478000`. The call at `004a3674` reaches the ten-byte wrapper at `004782d0`, whose only nested call is to `00478c80`. In 1.5.3 both old entries are NOP-filled, and `004a366b` calls `00478c80` directly after `004c4830`.
