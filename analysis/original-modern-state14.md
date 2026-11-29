@@ -4,6 +4,12 @@
 
 Paired setter **`00470ad0`**, original ending at exclusive`00470b1e`, Modern at`00470afa`; retained helpers **`00470b20..00470b6a`** and **`00470b90..00470bb8`**. Reproduce with `python3 analysis/scripts/audit_state14_difference.py`; the [manifest](evidence/audits/original-modern-state14.json) binds both executable identities, complete bodies and helper equality. See the [baseline](original-modern-differences.md). No target instructions, driver calls or Ghidra writes.
 
+## The 1.6.0 intermediate gate
+
+In 1.6.0, `00470ad4` calls the gate at `00472158..00472171`. The gate returns zero when rendering state is disabled and cache `00678b40` is already −1. Otherwise it preserves incoming EAX. The caller then returns on zero, so **input zero makes no cache write or state submission in 1.6.0**, even when the enable flag is set. For nonzero input, a disabled flag with a stale cache still reaches the complement/clamp path and caches the input. In 1.6.1, the setter checks the enable flag directly and resets stale disabled state through `00470b90`. Enabled zero reaches the scaled helper and submits 500.
+
+Disassemble `00470ad0..00470b20` and `00472158..00472171` in both executables to reproduce. A direct-call search finds the old gate’s sole direct call at `00470ad4` in 1.6.0 and none in 1.6.1, where the complete gate span is NOPs. Backend state effects remain untested.
+
 ## Enabled input zero changes meaning
 
 Both use DWORD **`007a3a64`** as an admission flag and cache the incoming EAX at **`00678b40`** when enabled. Original treats input0 specially: it passes EDX0 with EAX14 to state setter `00431900`. For nonzero input it forms signed32-bit `100-input`, clamps that signed result to1..100 and multiplies by5 before passing it in EDX.
