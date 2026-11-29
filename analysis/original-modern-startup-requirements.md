@@ -779,7 +779,7 @@ All 407 unequal `.data` bytes fall in these end-exclusive ranges. Reproduce by m
 
 | Range | Unequal bytes | Observed change |
 |---|---:|---|
-| `00536898..005368bc` | 18 | Clears the old `rock.mus` and `tech.mus` names and two bytes at `005368ba`. |
+| `00536898..005368bc` | 18 | Clears the old `rock.mus` and `tech.mus` names and the old copy-progress multiplier at `005368b4`. Only its upper two bytes differ. |
 | `005376f0..00537704` | 20 | Clears the old 20-byte menu-music choice table. |
 | `0053ae7c..0053ae84` | 8 | Clears the two [slider rounding bias constants](original-modern-slider-percentage.md). |
 | `0053d294..0053d3d9` | 285 | Expands the [embedded localization fallback table](original-modern-language-table.md#historical-fallback-regression-v150-through-v153). |
@@ -787,6 +787,8 @@ All 407 unequal `.data` bytes fall in these end-exclusive ranges. Reproduce by m
 | `005525d0..005525ec` | 6 | Clears the nonzero entries in the [circuit volume adjustment table](original-modern-music-start.md). |
 | `0055630e..0055634e` | 47 | Rewrites sound and music label lists. |
 | `00556bd0..00556bf9` | 3 | Changes the low bytes of three descriptor pointers to those lists. |
+
+The multiplier at `005368b4` is binary64 10.0 in 1.5.2 and zero in 1.5.3. The supplied original EXE (SHA-256 `b390be67925b2ad0857fc67dd6431ce68be597253eaa47c30789dc885a19d51b`) multiplies the running copy count by this constant at `004102c8`, then divides by the total loaded from EDI and adds a separate constant before passing a binary32 value to `00495230`. The [copy-loop history](original-modern-music-selection.md) shows that Modern bypassed this loop before 1.5.3. The constant's former role explains the cleared data beside the old filenames. No direct operand for the multiplier appears in the 1.5.2 code scan, and indirect accesses remain outside the check.
 
 ### Where the 1.5.3 code bytes changed
 
