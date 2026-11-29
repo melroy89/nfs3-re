@@ -594,6 +594,8 @@ The same 13 resource keys appear in 1.6.0 and 1.6.1. Match by type, name or ID, 
 | Version resource | 984 → 980 bytes | The product version advances to 1.6.1, the file version advances to `2016.10.28.0301`, and the product name drops parentheses around Modern Patch. |
 | Application manifest | 603 → 603 bytes | One changed byte, updating the assembly identity from `1.6.0.0` to `1.6.1.0`. |
 
+The resource section grows by 512 bytes. The end of the last payload advances by 328 bytes (RVA `006525af` to `006526f7`), and the zero-filled file padding after it grows from 81 to 265 bytes. `ABOUT.QFS` grows by 334 bytes, but its four-byte alignment padding falls from two bytes to zero, shifting `SNAP.WAV` and the version resource by 332 bytes. The version resource shrinks by four bytes, so the manifest shifts by 328. All 13 language IDs, code pages and reserved fields stay zero. The directory prefix changes in its timestamps and five data-entry fields (two sizes and three payload RVAs).
+
 The raw section grows 512 bytes, from `0x1b600` to `0x1b800`, at the same file offset. Comparing equal positions across the common span gives 49,172 differences, including shifts after the About payload. The keyed comparison identifies the changed content independently of those shifts.
 
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
