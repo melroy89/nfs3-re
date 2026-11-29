@@ -274,3 +274,8 @@ Actual control availability still depends on active menu state.
 The 1.4.0 callbacks at `004487a8` and `0044d45d` both call the token comparator `004429c0`. In 1.5.0 both call the fog-aware wrapper at `00437790`. It restores the separate fog/rear-view shadow pair on a matching token, and on a nonmatch restores only fog when the renderer support flag is zero. The same policy is present at the relocated final wrapper described above.
 
 The callbacks then apply different matching-token snapshots. The ordinary graphics Cancel copies 64 bytes to `006fbc10..006fbc50`, which leaves both shadow-restored selectors intact. Player Settings Graphics Cancel copies `0x176c` bytes to `006fbb4c..006fd2b8`, which includes both selectors. On that route the broad snapshot supplies their final values when the copy completes. This distinction is verified in the shipped 1.5.0 code and matters when preserving Cancel behavior in C. It does not establish disk persistence or a visible menu result.
+
+
+## The 1.6.1 mode-helper relocation leaves menu entries in place
+
+The 304-byte window `00448440..00448570` differs at five bytes between 1.6.0 and 1.6.1. Each is the low byte of a relative CALL displacement. The calls at `0044844a` and `004484f9` follow the saved-mode selector from `00448398` to `00448394`. The calls at `00448508`, `0044850f` and `0044854a` follow the selected-row accessor, last-row accessor and mode publisher four bytes earlier. No other instructions or padding in this menu window change. The [display-mode comparison](original-modern-display-modes.md#3-menu-list-append-becomes-sorted-insertiondeduplication) traces those moved bodies. Identical local instructions after resolving the calls do not establish equal driver behavior.
