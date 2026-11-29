@@ -28,6 +28,8 @@ The inner loop calls `004f2cb0` to obtain per-tile data, then `004d4080` to prep
 
 Both create a 640×480 staging raster: EDX is set to 480 at `00494d55`, retained across color-conversion helper `004ef760` and fill helper `004ef1b0`, then paired with EAX=640 at allocator call `00494d76`. `004ef760` converts an RGB value and saves/restores EDX; it does not set a raster height. The callsites/preservation establish requested dimensions, not allocation success or final screen size. Both paths fill/select staging storage, draw the source into it and later dispose of temporary objects; complete failure/ownership behavior remains separate.
 
+The 1.0.0 disassembly locates these four direct integer stores at `00494e1c`, `00494e30`, `00494e44` and `00494e58`, immediately after the two floor and two ceiling calls. All four call-and-store pairs remain at those addresses in 1.6.1. The separate progress/text rewrite also already uses direct FISTP at `00494ecc` and `00494ee7` in 1.0.0. Together these account for two distinct parts of the first-release loading-screen rewrite: tile bounds keep explicit floor/ceiling before the store, while the new progress/text expressions store directly using the active rounding mode. The original’s earlier truncation addresses `00494c71` and `00494c7c` fall within the new label-formatting helper at `00494c60` in 1.0.0. They have no paired conversion at those addresses.
+
 ## Progress and text bounds
 
 The progress setup differs after raster cleanup:
