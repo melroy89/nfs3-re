@@ -786,7 +786,12 @@ and the null branch at `004f83ae` goes directly to `004f86ee`.
 Both failure routes clear descriptor signature flag `00564410`
 and return EAX=0 through the same epilogue because EBX was cleared
 at `004f83a5`. Neither local route reaches the export resolution
-or descriptor calls. This identifies the preserved failure result
+or descriptor calls. Every retained executable from 1.2.0 through
+1.6.0 keeps the zero-result store and direct failure branch at
+`004f83a7..004f83b4`, with matching decoded epilogue instructions
+at `004f86ee..004f8712`. Thus removal of the alternate filename
+retry in 1.2.0 and preservation of the prior handle on an initial
+load failure in 1.6.1 are distinct release changes. This identifies the preserved failure result
 and removed retry without assuming anything about export slots
 left over from earlier loads or actions by the caller.
 
