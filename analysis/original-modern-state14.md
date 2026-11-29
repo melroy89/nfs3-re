@@ -160,6 +160,8 @@ rendering feature name.
 | Modern 1.5.0–1.6.0 | `00470ad4 CALL 00472158` | Gate can replace the input prior to the inline scaling |
 | Final Modern1.6.1 | `00470ad0 CMP DWORD[007a3a64],0` | Delegates to scaled helper; disabled cache-reset branch |
 
+In 1.0.0 and 1.1.0, the shared startup sequence at `004b6074..004b608b` calls the [early driver classifier](original-modern-renderer-loading.md), reads its result from `007a3a54`, and stores `1 << (class & 31)` at `007a3a58`. For the classified basename prefixes d/v/s/other (6/4/1/0), the generated masks are `0x40/0x10/0x02/0x01`. The setter’s `0x50` test therefore admits the d and v classes on this initialization path. From 1.2.0 the setter instead consults the normalized LightBeams setting. These are static admission rules. Driver output remains untested.
+
 The original and1.2.0 complete78-byte bodies `00470ad0..00470b1e` differ
 only within the seven-byte gate instruction. The historical reader normalizes
 `[THRASH] LightBeams` to0/1 at `007a392c`, so its configured result controls
