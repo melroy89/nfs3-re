@@ -849,6 +849,8 @@ The `00495000..00496000` page has 112 unequal bytes. The [x87 transition refacto
 
 The startup page `004b5000..004b6000` has 105 unequal bytes. Of those, 97 fall in `004b5cb1..004b5d29`, covering the [two new music seed calls and cleanup relocation](#music-initialization-and-cleanup-relocation-in-153). The other eight are one-byte operand changes. Five track the relocated profile API imports at call sites `004b58c1`, `004b5909`, `004b592c`, `004b594f` and `004b599f`. Three track the 12-byte shift of the wrapper block described above: calls at `004b55a0` and `004b57c8` move from `004f1ec8` to `004f1ebc`, and the call at `004b59b4` moves from `004f1ee0` to `004f1ed4`. These eight operands continue to reach the same APIs or corresponding wrapper bodies.
 
+The race-rendering page `004bc000..004bd000` has 96 unequal bytes. Fourteen at `004bc691..004bc69f` cover the entry's replacement of inline x87 restoration with a call to `004955c8`. The other 82 at `004bc7de..004bc830` cover the return transition to `004955d4`, an earlier epilogue and removal of the adjacent five-byte frame-and-return stub at `004bc820`. Both transitions still test `007a3a70` and skip the x87 operation when it is nonzero. The [x87 comparison](og-modern-x87-precision.md) records the helper instructions and the subsequent 1.6.0 change. The counts here localize the 1.5.3 refactor within the race renderer.
+
 ### Race teardown drops a no-op and calls the same cleanup directly
 
 In 1.5.2, the call at `004a366a` reaches the five-byte frame-and-return stub at `00478000`. The call at `004a3674` reaches the ten-byte wrapper at `004782d0`, whose only nested call is to `00478c80`. In 1.5.3 both old entries are NOP-filled, and `004a366b` calls `00478c80` directly after `004c4830`.
