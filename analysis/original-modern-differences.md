@@ -858,27 +858,16 @@ The [existing-window startup warning comparison](original-modern-startup-require
 
 The [window-key translator comparison](original-modern-window-key.md) identifies a branch-tree-to-table rewrite, toggle-gated keypad mappings and an added raw6ch mapping. Complete bodies and data tables are retained; EDX reuse across GetKeyState is an explicit provider dependency, and runtime key delivery remains untested.
 
+MP150-028 still needs a pinned Motor City Online driver to verify the claimed DX7 lineage. MP140-060 needs controlled loading measurements tied to a specific mechanism. The observed loading-budget changes alone leave the speed claim unresolved.
+
 <!-- BEGIN GENERATED MODERN CHANGE LIST -->
 ## Complete release-note change list
 
-Current catalog labels: **31 Claimed, 60 Static, 199 Partial, 0 Unresolved**. These are evidence labels, not a completion percentage.
+Current catalog labels: **20 Claimed, 60 Static, 210 Partial, 0 Unresolved**. These are evidence labels, not a completion percentage.
 
 This first-reference index includes all **290 release-note entries across 12 releases**, grouped newest first. Descriptions below reproduce the full source bullets, including vendor claims; they are not all independently verified differences between the supplied original and final Modern executables. Historical fixes, reversals, DLLs, assets and configuration changes are included. This is a release-history inventory, not an exhaustive inventory of undocumented binary changes.
 
 Use the stable IDs when choosing original or Modern behaviour for a reconstructed C module. An executable comparison can guide reconstruction of original behaviour; it does not supply the original source code. The [detailed catalog](modern-patch-change-catalog.md) retains source line numbers, categories, evidence links and qualifications. **Static** means bounded static support, **Partial** means only part of the claim is supported, **Unresolved** includes historical claims needing other releases, and **Claimed** means vendor-only. None of these labels establishes runtime equivalence.
-
-The current table contains **290 unique release-note IDs**: 60 Static,
-205 Partial and 25 Claimed. The count comes from the status column below.
-A row can bundle multiple changes, and the executable inventory includes
-differences outside the release notes. Function-navigation coverage and
-catalog status therefore measure different things.
-
-The [packaged menu comparison](original-modern-common-menu-buttons.md#graphics-controls-move-in-modern-130)
-verifies the placement change in MP130-005. Other Claimed rows need
-different kinds of evidence. MP150-028 needs a pinned upstream driver to test
-the claimed lineage. MP140-060 needs a controlled loading measurement
-and evidence tying the result to a specific mechanism. The known loading
-budget changes alone do not establish that speed claim.
 
 Generated from the hash-pinned English README and the catalog by `python3 analysis/scripts/update_change_list_appendix.py`. Refresh after catalog status changes; do not edit this generated section manually.
 
@@ -966,7 +955,7 @@ Generated from the hash-pinned English README and the catalog by `python3 analys
 | MP150-004 | “Rear View Mirror” detail setting. Low is equivalent to the original; Medium is for better track 3D model and view distance; High is for the best track 3D model, clouds, lightnings, and light from the car headlights and cop flashers rendering. | Partial |
 | MP150-005 | Better proportions of the objects in the rear view mirror. | Partial |
 | MP150-006 | Fixed direction of the camera of the rear view mirror. The horizon is on the middle of the mirror now (for a better view). | Partial |
-| MP150-007 | [Fixed a small horizon glitch at the edge of a screen when the wide view angle is enabled.](original-modern-environment-grid.md#150-reduces-an-offset-used-to-build-the-projected-strips) | Claimed |
+| MP150-007 | Fixed a small horizon glitch at the edge of a screen when the wide view angle is enabled. | Partial |
 | MP150-008 | An ability to enable or disable the fog effect directly from the graphics settings menu. | Partial |
 | MP150-009 | An ability to set volume of menu sounds separately from the volume of the ingame special effects. | Static |
 | MP150-010 | No more "Render_GetTm() raM out of raN" error for high poly cars. Corresponding buffer is increased from 0.8 MiB to 8 MiB. | Partial |
