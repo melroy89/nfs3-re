@@ -397,8 +397,13 @@ The other branch centers the selected mode dimensions. Startup sets
 that bit when `WindowedMode` is zero and clears it for any nonzero
 value. The toggle at `00517d70` can also flip it. At `00517e37..00517e46`,
 the default callback initializer passes that address in EDX and encoded
-selector `0x17` in EAX to the registrar at `0050c5d4`. The same
-registration sequence is present in the original, 1.5.1–1.5.3 and 1.6.1.
+selector `0x17` in EAX to the registrar at `0050c5d4`. Both the toggle and
+the full default registration routine match byte for byte in the original
+and all twelve retained Modern releases. Compare end-exclusive PE VA
+ranges `00517d70..00517d9a` (SHA-256
+`31b46afc3464f5d267791deb44ae6a326657e732cfed3247f0d8b31f34f8c2a1`) and
+`00517de0..00517e48` (SHA-256
+`a8097249e85c601ccdc1bed049df345892a58a9853553150e37e6bdce8376850`).
 The [selector dispatcher](detailed-analysis-notes.md#encoded-selector-callback-registration-and-guarded-dispatch)
 can invoke it indirectly. The input or event that supplies this selector
 in a live session remains unverified. See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
