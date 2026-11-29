@@ -837,6 +837,8 @@ The next three pages contain another 790 unequal bytes. The ranges below partiti
 
 The page counts locate the edited mechanisms. The detailed reports give the narrower instruction and behavior boundaries.
 
+The next page, `0046a000..0046b000`, has 166 unequal bytes, all within `0046a52b..0046a5d3`. They belong to the [slider percentage rendering tail](original-modern-slider-percentage.md). The two early exits shorten from near to short branches as the tail shrinks. The scale operations remain, while the sign-dependent bias and explicit truncation call disappear. The direct FISTP at `0046a55b` uses the active rounding mode. The formatting and draw calls keep their targets but move earlier with the shortened tail. The return moves 36 bytes earlier, from `0046a5d2` to `0046a5ae`, leaving NOP padding. The rendered percentage still depends on the input and x87 control word at the call site.
+
 ### Race teardown drops a no-op and calls the same cleanup directly
 
 In 1.5.2, the call at `004a366a` reaches the five-byte frame-and-return stub at `00478000`. The call at `004a3674` reaches the ten-byte wrapper at `004782d0`, whose only nested call is to `00478c80`. In 1.5.3 both old entries are NOP-filled, and `004a366b` calls `00478c80` directly after `004c4830`.
