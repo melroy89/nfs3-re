@@ -765,9 +765,20 @@ The 4,561 differences form 246 contiguous unequal runs across 45 aligned 4 KiB v
 | `00437000` | 427 | [Relocated Credits rendering arm](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) |
 | `004f1000` | 343 | [Credits resource-loader move](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) |
 | `004a3000` | 334 | [Frontend x87 control changes](og-modern-x87-precision.md) |
-| `00472000` | 327 | Further instruction-level attribution pending |
+| `00472000` | 327 | Configuration and defaults changes, plus two timer call redirects |
 
 The links identify verified changes within or touching those ranges. They do not account for every byte in each range. In particular, the large runs around `0040ff07..00410221` cross the old Credits arm and the music area, so counting contiguous runs cannot count distinct features or attribute a startup fix.
+
+All 327 differences in `00472000..00473000` fall within the following spans.
+
+| Span (end exclusive) | Unequal bytes | Observed role |
+|---|---:|---|
+| `00472230..004722c7` | 137 | [Audio normalizer and grouped defaults](original-modern-config-loading.md#accepted-config-audio-mode-normalization-in-153) |
+| `00472561..0047262b` | 75 | Configuration defaults block |
+| `00472a04..00472b48` | 110 | Configuration loading and accepted-version path |
+| `0047242a..0047242d` and `00472fe3..00472fe5` | 5 | Relative call operands change from target `004f1ea0` to `004f2790` |
+
+The last two instructions start at `00472429` and `00472fe2` and call the [release-specific timer](original-modern-clock-source.md). The first three rows localize the changes to configuration routines. Individual setting semantics are established only where the configuration audit traces them. This accounts for the range by code ownership without attributing it to the reported startup repair.
 
 Comparing resource payloads by type, name or ID, and language
 accounts for the contents of the smaller resource section.
