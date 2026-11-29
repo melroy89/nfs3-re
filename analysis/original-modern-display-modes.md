@@ -175,6 +175,8 @@ For initialized counts starting at0 and ordinary serialized calls, the historica
 
 The initializer `004482c0..004482e8` in both historical versions resets count to0, clears the label bank with an extra WORD beyond the admitted entries, and calls enumerator`004bed90` with callback`00448210`. This supports a terminating zero after a maximally appended list under the stated non-aliasing/lifetime assumptions; it does not imply that the record bank is file-backed or that runtime mapping was observed.
 
+The first expansion from 20 to 51 entries is already present in retained 1.0.0. Comparing 1.0.0 with 1.1.0 gives byte-identical collector (169 bytes at `00448210`), initializer (40 bytes at `004482c0`), dynamic-label accessor (35 bytes at `00448400`) and `winsize` descriptor (20 bytes at `005566b8`). Extract each root executable and map those spans through its PE section table to reproduce. The known producer and label-consumer changes therefore date to the supplied-original → 1.0.0 boundary. The next capacity increase to 101 occurs in 1.2.0.
+
 ### Menu consumer expands with the producer
 
 The historical20-byte descriptor at`005566b8` binds key`winsize`, the version’s label WORD bank and selected-index storage`006fbc14`. Each appended record publishes ID`0866+index` into that bank. The dynamic-string router at`004d17b0..004d17ca` admits that **inclusive** ID range and calls`00448400`. Its complete35-byte accessor subtracts`0866`, multiplies by114h, adds the matching record base and returns record+14h, the formatted label. It has no separate count check.
