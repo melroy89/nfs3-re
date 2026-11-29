@@ -323,6 +323,19 @@ This cross-check covers the listed code and data. The [local menu inventory](ori
 
 ## 2. Whole-section and function-range inventory
 
+The supplied original and official 1.6.1 differ at 54 byte positions in their first `0x400` file bytes. Both have contiguous file-backed sections through EOF and no overlay. Exclude `.bss` when checking file coverage because its raw pointer is zero.
+
+| PE field | Supplied original | Official 1.6.1 |
+|---|---:|---:|
+| Stack reserve / commit | `0x7d00` / `0x7d00` | `0x100000` / `0x10000` |
+| Heap reserve / commit | `0x2000` / `0x1000` | `0x100000` / `0x10000` |
+| OS version fields / subsystem version fields | 1.11 / 3.10 | 4.0 / 4.0 |
+| Size of image | `0x632000` | `0x653000` |
+| Size of uninitialized data | `0x4aa400` | `0x4b1000` |
+| Stored PE checksum | Zero | `0x19eb24` (matches recalculation) |
+
+Reproduce by parsing the PE optional headers and comparing the first 1,024 bytes of the hash-pinned files. The stack and heap values are loader declarations. They do not measure runtime memory use or the separate game-pool allocations.
+
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
 The [initialized-data address index](original-modern-initialized-data-index.md) separately records all11,576 differing `DGROUP`/`.data` bytes in605 contiguous runs, with original/Modern bytes and relocation-operand annotations. It covers file-backed data only; types, object correspondence and initialization lifetimes still require explicit tracing.
