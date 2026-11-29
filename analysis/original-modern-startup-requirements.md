@@ -761,6 +761,8 @@ headers. The executable's file layout changed without moving
 its mapped section addresses. This comparison leaves open
 the loader's behavior on the affected systems.
 
+The first `0x400` file bytes differ at 18 positions. Three encode the COFF timestamp, two the PE checksum, ten the import/resource/relocation/IAT directory fields, and three the relocation and resource section headers. Recomputing the PE checksum yields the stored value in both releases (`0x1a07c5` and `0x1acaae`). The file-backed sections follow the headers contiguously and end exactly at EOF in each release. Exclude `.bss` from that check because its raw pointer is zero. This accounts for the header differences and the file coverage alongside the section inventory below.
+
 Comparing the raw payload of each matching file-backed section at equal offsets within that section gives the following inventory.
 
 | Section | 1.5.2 bytes | 1.5.3 bytes | Unequal paired bytes |
