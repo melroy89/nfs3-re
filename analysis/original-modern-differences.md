@@ -347,7 +347,7 @@ The uninitialized section starts at RVA `0x16e000` throughout. Its header has ze
 | 1.2.0–1.3.1 and 1.5.0–1.6.1 | `0x4b1000` | `0x61f000` | `0x637000` | `0x653000` |
 | 1.4.0 | `0x4b1000` | `0x61f000` | `0x637000` | `0x654000` |
 
-The 1.4.0 image grows one page alongside a larger resource section. The uninitialized declaration and later section RVAs already match their final values in 1.2.0. This geometry does not identify the objects that occupy the added space.
+The 1.4.0 image grows one page alongside a larger resource section. The uninitialized declaration and later section RVAs already match their final values in 1.2.0. The [display-mode comparison](original-modern-display-modes.md) identifies one consumer of the added address space. In 1.0.0 and 1.1.0, seven HIGHLOW operands point to `00a18400`, the record-bank base and the end of the original declared uninitialized range. From 1.2.0, the bank starts below that boundary at `00a18320`, and code reaches later records by adding a `0x114` stride per index. A scan of all HIGHLOW operands finds no direct value inside the added range in 1.2.0–1.6.1. The indexed bank illustrates why this scan alone cannot establish which storage is used. Reproduce by reading each type-3 relocation's file-backed DWORD and filtering values between the original end VA and the inspected build's declared uninitialized end.
 
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
