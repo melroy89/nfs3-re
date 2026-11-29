@@ -363,9 +363,11 @@ The archived 1.6.0 and official 1.6.1 code sections differ at **7,460 byte posit
 | `00448000` | 416 | [Collector and accessors](original-modern-display-modes.md) and [graphics-menu callers](original-modern-graphics-menu-transition.md) |
 | `004a6000` | 340 | [Startup paths](original-modern-startup-paths.md) and [language configuration](original-modern-language-table.md) |
 | `00524000` | 231 | [Application entry redirect and retired raster lifecycle code](original-modern-raster-session.md) |
-| `004f9000` | 187 | String and file helper region |
+| `004f9000` | 187 | Reorganized [string and conversion helpers](original-modern-small-conversion-helpers.md) |
 
 On page `00524000`, two bytes redirect the application call at `005242de` from `004a39f0` to `004a3db0`. The other 229 differences fall in three raster lifecycle ranges: 54 within `00524620..00524661` (retired shutdown callbacks and a shortened early exit), 58 within `0052474d..00524787` (removed callback registration and changed session publication), and 117 within `005247ab..00524820` (retired remote shutdown tail and dimension publisher). The [raster analysis](original-modern-raster-session.md) records the retained active shutdown path. This page inventory concerns the executable's local instructions. Backend session behavior remains untested.
+
+On page `004f9000`, one byte at `004f9194` follows the relocated NUL-copy routine, whose 13-byte body moves unchanged from `004f939c` to `004f93b8`. The other 186 differences lie in `004f9390..004f9451`. Two examples show why these addresses need version-specific labels. The binary32-to-integer conversion at `004f9408` in 1.6.0 becomes a nine-byte PUSH/FLD/FISTP/POP/RET helper at `004f939c` in 1.6.1. Both conversions use the active x87 rounding mode. The terminator scan at `004f9390` in 1.6.0 has a matching nine-byte body at `004f9448` in 1.6.1. The range counts cover the whole page. Exact correspondence for every other helper in the reorganized block remains open.
 
 The links identify mechanisms within each page. Full attribution by instruction or data item remains pending for the final release pair.
 
