@@ -506,6 +506,10 @@ The four unequal bytes across pages `00473000`, `004cd000` and `00533000` follow
 
 The four differences on page `004c4000` are the low bytes of four address operands. At `004c44a2`, the screenshot handler still passes `SNAP.WAV` to `004f1fb0`. At `004c44f1`, `004c44ff` and `004c450d`, all three instructions still pass the same relative screenshot directory string to their original targets. Both strings move forward by `0x24` and their bytes match.
 
+The five unequal bytes across pages `004a4000` and `004a2000` belong to four calls at `004a4395`, `004a439f`, `004a2fc4` and `004a2fd0`. All four follow the byte-identical NUL-copy helper from `004f939c` to `004f93b8`. The subsequent calls to `004f91ec` retain their target.
+
+The changes on pages `00488000` and `0049c000` are different in kind. Each replaces the six-byte indirect call through `009ef980` with one NOP and a five-byte load from cached descriptor cell `007a3a5c`. The first path retains that pointer in ESI. The second immediately follows descriptor offset `+0x30` and tests the low bit at offsets `+0x0c` and `+0x1c` of the resulting structure. See the [loader trace](original-modern-renderer-loading.md) for descriptor initialization and refresh. Runtime equivalence depends on what the old export would have returned at each call.
+
 The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
 
 | Page start | Unequal bytes | Window (end exclusive) | Mechanism |
