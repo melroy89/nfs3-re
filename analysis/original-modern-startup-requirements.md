@@ -764,7 +764,7 @@ The 4,561 differences form 246 contiguous unequal runs across 45 aligned 4 KiB v
 | `00410000` | 964 | [Playlist and music loading changes](original-modern-music-selection.md) |
 | `00437000` | 427 | [Relocated Credits rendering arm](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) |
 | `004f1000` | 343 | [Credits resource-loader move](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) |
-| `004a3000` | 334 | [Frontend x87 control changes](og-modern-x87-precision.md) |
+| `004a3000` | 334 | Startup, race session, teardown and frontend x87 transitions (breakdown below) |
 | `00472000` | 327 | Configuration and defaults changes, plus two timer call redirects |
 
 The links identify verified changes within or touching those ranges. They do not account for every byte in each range. In particular, the large runs around `0040ff07..00410221` cross the old Credits arm and the music area, so counting contiguous runs cannot count distinct features or attribute a startup fix.
@@ -779,6 +779,18 @@ All 327 differences in `00472000..00473000` fall within the following spans.
 | `0047242a..0047242d` and `00472fe3..00472fe5` | 5 | Relative call operands change from target `004f1ea0` to `004f2790` |
 
 The last two instructions start at `00472429` and `00472fe2` and call the [release-specific timer](original-modern-clock-source.md). The first three rows localize the changes to configuration routines. Individual setting semantics are established only where the configuration audit traces them. This accounts for the range by code ownership without attributing it to the reported startup repair.
+
+The 334 differences in `004a3000..004a4000` split across five non-overlapping ranges. Extract the root `nfs3.exe` from both archived releases, map the ranges through the PE section table, and count unequal bytes at paired offsets. Use `objdump -D -Mintel` with the range bounds to inspect the changed instructions.
+
+| Range (end exclusive) | Unequal bytes | Observed change |
+|---|---:|---|
+| `004a3000..004a3400` | 1 | Call at `004a33a8` retargets from `004b5cf0` to `004b5cfc`. |
+| `004a3400..004a3690` | 49 | Call at `004a34a4` switches from `00477fd0` to `0040fefc`. Two timer calls retarget to `004f2790`. The tail drops the call to `00478000` and calls `00478c80` in place of `004782d0`. |
+| `004a3690..004a38bc` | 27 | The [race-session setup branch](original-modern-music-selection.md) bypasses the test and boolean conversion at `004a36c6`. |
+| `004a38bc..004a3e34` | 123 | The [startup RNG seed](#first-observed-change-on-the-153-startup-path) adds two calls at `004a3a3e`, shifting subsequent instructions within the range. |
+| `004a3e34..004a4000` | 134 | Two frontend routes replace inline x87 state changes with calls to `004955c8` and `004955d4`. See the [historical x87 comparison](og-modern-x87-precision.md). |
+
+The teardown row establishes the local call sequence. The effect of the changed route on available resources and the reported startup issue remains unverified.
 
 Comparing resource payloads by type, name or ID, and language
 accounts for the contents of the smaller resource section.
