@@ -572,3 +572,5 @@ The seven-entry table moves from `004b59d4` in 1.6.0 to `004b5a3c` in 1.6.1. Bot
 | 6 | `004b5a9e` | `004b5b0f` |
 
 The grouping accounts for how the normal type masks choose their branches. The target bodies can still differ, including the result-loop change documented above. Actual driver behavior remains untested.
+
+The software branch retains the requests `(10,2), (3,0)`, the call through slot `009ef970`, then `(4,0), (6,0), (2,0)` and the call to `00431c50`. Its 66-byte body differs only in the direct call displacement and the jump into the later shared setup. The Glide branch's 56-byte prefix is identical at `004b5b16..004b5b4e` and `004b5b78..004b5bb0`. It sets the two state DWORDs to one and retains `(10,2)`, the call through `009ef970`, then `(4,1), (2,0)`. Both branches reach the version-specific shared setup afterward. The retained requests establish local correspondence even though that shared setup changes.
