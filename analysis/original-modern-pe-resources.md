@@ -12,6 +12,8 @@ The [resource audit](scripts/audit_pe_resource_payloads.py) independently verifi
 
 Payload-size sums exclude resource-directory metadata, names, alignment and other bytes outside the current payloads. Leaf counts are not feature counts. All enumerated leaves have language ID0; that metadata does not establish all displayed game text is language-neutral.
 
+The official resource section grows by **110,592 bytes**. The six new icon images account for 58,478 bytes and their group for 90. The new About and shutter payloads account for 47,372 and 3,240 bytes respectively, and the manifest adds 603. The version payload grows by 196 bytes. The retained original icon and its group keep their lengths. Together these changes account for 109,979 bytes of payload growth. The other 613 bytes are the net increase outside the payloads, including directory structures and padding. This reconciles the growth in the [whole-file inventory](original-modern-differences.md#2-whole-section-and-function-range-inventory).
+
 ## Original icon survives under changed identifiers
 
 Original icon payload `3/1/0` is exactly the same744 bytes as Modern `3/200/0`, SHA-256 `d571a0094014104eb8e7c4c80558f4836c9137c59506c46fa6f1a8ef3340d207`. Original icon group `14/32512/0` has one entry for that icon. Modern `14/ORIG.ICO/0` has the same group bytes except its final referenced icon ID changes from1 to200. The referenced payload size, dimensions, planes, colour count and bit depth remain equal. This is verified resource correspondence, not inference from the name `ORIG.ICO`.
