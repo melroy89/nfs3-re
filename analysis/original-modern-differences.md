@@ -492,6 +492,8 @@ On page `00524000`, two bytes redirect the application call at `005242de` from `
 
 On page `004f9000`, one byte at `004f9194` follows the relocated NUL-copy routine, whose 13-byte body moves unchanged from `004f939c` to `004f93b8`. The other 186 differences lie in `004f9390..004f9451`. Two examples show why these addresses need version-specific labels. The binary32-to-integer conversion at `004f9408` in 1.6.0 becomes a nine-byte PUSH/FLD/FISTP/POP/RET helper at `004f939c` in 1.6.1. Both conversions use the active x87 rounding mode. The terminator scan at `004f9390` in 1.6.0 has a matching nine-byte body at `004f9448` in 1.6.1. The range counts cover the whole page. The [helper comparison](original-modern-small-conversion-helpers.md#helper-correspondence-from-160-to-161) records the remaining bounded copy, case conversion and resource routines.
 
+On page `004e2000`, all 17 unequal bytes occur in address operands. Resolving them in each executable yields the same `GDIPLUS.DLL` name, the same ordered seven export names from `GdiplusStartup` through `GdiplusShutdown`, and the same PNG/JPEG MIME strings. The export table and slots, startup structure and two 16-byte encoder ID destinations move back by `0x80`. The DLL name and MIME strings move back by `0x84`. The startup structure and initial encoder IDs match byte for byte. This accounts for the page’s changes as data relocation. Screenshot behavior still depends on the surrounding code and the loaded GDI+ implementation.
+
 The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
 
 | Page start | Unequal bytes | Window (end exclusive) | Mechanism |
@@ -503,7 +505,7 @@ The other 480 unequal bytes fall across the 22 pages below. Each window runs fro
 | `0041d000` | 55 | `0041db78..0041dbc0` | [Track texture setup](original-modern-texture-limits.md) loads the existing configured limit inline and drops a trampoline. |
 | `004fb000` | 36 | `004fb747..004fb76e` | [INI environment key construction](ini-environment-contract.md#environment-key-construction-by-release) |
 | `00472000` | 27 | `00472158..00472de5` | Replaces the 25-byte [state 14 input gate](original-modern-state14.md#the-intermediate-gate-in-150-through-160) with NOPs and updates two call operands for relocated mode helpers. |
-| `004e2000` | 17 | `004e2ec3..004e2fdd` | Updates DLL name, interface-table and function-slot references. |
+| `004e2000` | 17 | `004e2ec3..004e2fdd` | Follows relocated GDI+ loader data and encoder storage. |
 | `004e3000` | 13 | `004e3041..004e3215` | Updates interface slots and screenshot filename construction operands. |
 | `00489000` | 8 | `00489ade..00489bb2` | Follows the relocated NUL-copy and type-10 resource helpers. |
 | `00441000` | 6 | `00441baa..00441bc1` | Follows the relocated bounded byte copy at three call sites. |
