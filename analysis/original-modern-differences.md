@@ -837,7 +837,7 @@ Reproduce by extracting each archive to a separate temporary directory and hashi
 
 | Build or transition | Verified preset change |
 |---|---|
-| Original → 1.1.0 | The locale-specific `.POS` reader gives way to six embedded HUD profiles and aspect calculations. The exact 1.0.0 implementation remains unverified. |
+| Original → 1.0.0 | The locale-specific `.POS` reader gives way to six embedded HUD profiles and aspect calculations. The preset table and converter match 1.1.0. |
 | 1.1.0 → 1.2.0 | All 144 embedded rectangles match. The converter moves to a new address with identical instructions. |
 | 1.2.0 → 1.3.0 | 55 rectangles change. The selected scaling code changes its arithmetic and dimension sources. |
 | 1.3.0 → 1.3.1 | All 144 rectangles match. The mode publisher switches from comparing width × height + colour depth to comparing width and height separately. A depth-only change updates the stored mode without rebuilding the HUD. |
