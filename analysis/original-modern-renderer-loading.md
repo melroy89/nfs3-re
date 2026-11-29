@@ -429,6 +429,7 @@ The shipped root INIs follow a different sequence. Extract `nfs3.ini` from each 
 | 1.6.1 | `ThrashDriver=nglide` | `dx7` |
 
 The `nglide` directory already ships in 1.2.0. Comparing its three members with 1.3.0 shows that `thrash.ini` and the configured `nglide.dll` adapter are byte-identical. Only the companion `glide3x.dll` changes, retaining its 1,409,024-byte size. The shipped 1.3.0 selection therefore activates an existing driver layout while also shipping a changed Glide provider. To reproduce, hash the three `drivers/nglide/` members in the two archives. Successful runtime selection remains untested.
+The replacement provider identifies itself as nGlide 1.04.3 in the version resource, up from 1.04.2. All 129 PE exports retain their name, ordinal, RVA and forwarding status. The DLL’s section sizes match, but 624,952 paired byte positions in `.text` differ. These measurements establish a provider build change with a stable export table. They leave individual implementation changes and runtime compatibility open.
 
 These are code-supplied fallbacks, not observed user settings or guaranteed loaded drivers. They establish **MP140-045's live1.3.1→1.4.0 key rename**, rather than relying on README text or a changed string alone. Captured branches have no alternate-key retry; computed/other caller aliases remain outside this inspection. The final directory/configuration mechanism is separately mapped earlier in this chapter.
 
