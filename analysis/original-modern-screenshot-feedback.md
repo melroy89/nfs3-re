@@ -37,6 +37,8 @@ Consumer `004c4480` calls sound wrapper `004f1fb0` with string `SNAP.WAV` only a
 
 The official PE contains **RCDATA / SNAP.WAV / language 0**, 3,240 bytes, with RIFF/WAVE signatures. Its exact RVA and SHA-256 are retained in the manifest. This is an embedded resource, not proof that a disk file named SNAP.WAV is loaded. These call and resource witnesses statically support **MP140-056**. The original synchronous capture span does not contain this new resource-playback chain; this is not an assertion that original has no audio elsewhere.
 
+The retained 1.4.0 executable already has both launch checks at `004c4490..004c44a0`, then loads the `SNAP.WAV` name at `004c44a2` and calls `004f1f5c`. That wrapper calls the type-10 resource loader at `004f1f04`, then submits the locked pointer to `PlaySoundA` with flags 7. The corresponding 1.3.1 capture span still builds the older synchronous capture path and its resource tree lacks the named WAV. This dates the embedded shutter resource and its launch-gated request to 1.4.0. See the [resource history](original-modern-pe-resources.md) for payload continuity and the [historical screenshot inputs](evidence/audits/screenshot-counter-history.json) for the two EXE hashes. Audible playback remains untested.
+
 ## Remaining questions
 
 Actual held-key timing, file success/completion ordering, cross-launch numbering persistence and audible output require separate evidence. Historical introduction dates require prior patch releases. All statements here distinguish observed instructions/resources from runtime behavior.
