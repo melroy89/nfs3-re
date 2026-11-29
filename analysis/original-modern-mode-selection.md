@@ -389,6 +389,18 @@ to the old entry in 1.5.1. It finds neither direct calls nor direct
 jumps to that address in 1.5.2. This establishes retirement of the
 old entry at that address. Computed references are outside the scan.
 
+Of the supplied original and twelve retained Modern EXEs, only 1.5.2
+has a decoded direct call to the existing screen-sized window helper
+at `004cdc20`. The call at `004bef53` arrived with the replacement
+mode-application body. It is taken when bit 0 of `00564390` is set.
+The other branch centers the selected mode dimensions. Both branches
+request foreground focus. Version 1.5.3 removes the choice and retains
+the centring and focus path. Reproduce the direct-call census by
+searching the linear `objdump -d -Mintel` output for calls resolving
+to `004cdc20`. This covers decoded direct calls only. See the
+[window handling comparison](original-modern-window-handling.md#direct-foreground-requests-across-builds)
+for the conditions on reaching the focus call.
+
 ### Replacement body fingerprints
 
 All three implementations start at `004beeb0`. Extract the root
