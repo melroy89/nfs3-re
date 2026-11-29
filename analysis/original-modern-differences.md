@@ -380,10 +380,12 @@ The supplied original → 1.0.0 comparison yields 10,541 unequal code bytes in 3
 | `0048568e..00485a60` | 837 | [Display modes](original-modern-display-modes.md) |
 | `004b5580..004b5fd2` | 778 | [Renderer initialization](original-modern-renderer-initialization.md) |
 | `004b6097..004b65e9` | 750 | [Renderer loading](original-modern-renderer-loading.md) and [startup requirements](original-modern-startup-requirements.md) |
-| `00494be3..00494fa0` | 685 | [Function address index](original-modern-function-index.md) |
+| `00494be3..00494fa0` | 685 | [Pending overlay](original-modern-pending-overlay.md) and [loading artwork](original-modern-loading-artwork.md) |
 | `004f2000..004f22b0` | 685 | [CPU tier and instruction paths](original-modern-cpu-tier.md) |
 | `00472170..00472ed7` | 608 | [Configuration loading](original-modern-config-loading.md) and [resolution defaults](original-modern-resolution-defaults.md) |
 | `004e3000..004e324f` | 591 | [Function and code-range inventory](original-modern-outside-function-index.md) |
+
+On page `00494000`, the 685 differences split into 123 in the rewritten overlay body through its new return (`00494bd0..00494c60`), 79 in the space reused for the label formatter and padding (`00494c60..00494cb0`), and 483 in the tiled loading artwork routine (`00494cb0..00494fa0`). The new overlay omits the original two calls to `004dfd56` and keeps its final drawing and renderer calls at earlier addresses. This locates the first-patch changes separately from the later abort-presentation timing change.
 
 ### The largest 1.4.0 code changes
 
