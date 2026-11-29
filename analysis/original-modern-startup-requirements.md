@@ -941,6 +941,8 @@ HIGHLOW entries in `.data`. Comparing the set of target RVAs
 finds 268 sites exclusive to 1.5.2 and 183 exclusive to 1.5.3.
 These site counts include relocation of existing instructions.
 
+The 332 blocks cover the same page RVAs in the same order. Only 23 blocks change their entry sequences, and only 15 change their lengths. The directory loses 85 HIGHLOW entries and gains three ABSOLUTE padding entries. At two bytes per entry and with the same number of block headers, that accounts for the full 164-byte directory reduction. The bytes beyond the declared directory are all zero in both releases, falling from 1,596 to 224. This accounts for the raw section shrink and explains why comparing unaligned record positions exaggerates the number of meaningful relocation changes.
+
 To reproduce, read optional-header directory 5 and its section's
 raw size, then enumerate each relocation block. Sum block sizes
 and compare the type-3 target RVAs. The counts describe the
