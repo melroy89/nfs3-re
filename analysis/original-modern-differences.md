@@ -414,6 +414,13 @@ The three rendering rows at `0055fdf4` each contain four binary32 thresholds. Bo
 
 For the playback-pose reader, the compared value comes from the call at `004b9f9d` to `004965b0`, with XYZ triples at `[ebp+0x5a]` and `[edi+0x8]`. The caller stores the x87 result as binary32 at `[ebp+0x76]` before applying a separate lower-bound test and then the detail thresholds. The supplied original and all twelve retained Modern builds match byte for byte over the producer window `004b9f97..004b9fb9` (SHA-256 `90be0a50ab91d5af5a7b13b569c6afe0522a85957e8f473b810aef527cc584cb`) and the complete helper `004965b0..0049668c` (SHA-256 `c7a1c68714fad2dae3de3d3388af9e09f04ed2fd464f95500e16dd4bb4f18325`). Its file-backed binary32 weight at `0053bedc` is 0.25 in every build (bytes `00 00 80 3e`). This comparison establishes the retained implementation and initial weight. It leaves the incoming x87 environment and coordinate provenance outside its scope. The [distance helper analysis](spike-strip-runtime.md) describes the finite-input metric: combine absolute X and Y differences as the larger plus one quarter of the smaller, store as binary32, then combine with the absolute Z difference the same way. The thresholds in this path therefore apply to that approximation. Physical units and visible transitions remain unresolved.
 
+The playback-pose path initializes the selector to zero at `004b9e2d`. With the other admission checks satisfied, the row-0 intervals below follow from the decoded comparisons for finite inputs. Each right endpoint is inclusive. For example, a metric of 80 selects band 2 in the original and band 0 in Modern.
+
+| Row 0 | Band 0 | Band 1 | Band 2 | Band 3 | Early return |
+|---|---|---|---|---|---|
+| Original | ≤30 | (30, 60] | (60, 120] | (120, 300] | >300 |
+| Modern | ≤100 | (100, 175] | (175, 250] | (250, 300] | >300 |
+
 ### The largest 1.4.0 code changes
 
 The 1.3.1 → 1.4.0 code diff contains 16,672 unequal bytes in 724 runs across 74 aligned 4 KiB pages. The eight densest pages are below. Windows are end exclusive and include any unchanged bytes between the first and last differences.
