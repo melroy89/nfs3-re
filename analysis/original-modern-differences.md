@@ -356,7 +356,7 @@ The archived 1.6.0 and official 1.6.1 code sections differ at **7,460 byte posit
 | Page start | Unequal bytes | Evidence in or near the page |
 |---|---:|---|
 | `004b5000` | 1,999 | [Renderer startup checks](original-modern-renderer-loading.md) |
-| `00517000` | 1,170 | [Retired renderer snapshots](original-modern-renderer-loading.md) and [mode and RNG helpers](original-modern-mode-selection.md) |
+| `00517000` | 1,170 | [Retired renderer snapshots](original-modern-renderer-loading.md) and [video initialization](original-modern-renderer-lifecycle.md) |
 | `004f8000` | 1,164 | [Renderer load and cleanup](original-modern-renderer-loading.md) |
 | `004a3000` | 1,043 | Application startup and dispatch |
 | `004be000` | 430 | [Display-mode setup and refresh](original-modern-mode-selection.md) |
@@ -375,6 +375,8 @@ The 1,999 unequal bytes on the renderer startup page split at the following 1.6.
 | `004b5a58..004b6000` | 823 | Renderer configuration/load/init result handling and subsequent setup and cleanup |
 
 The [renderer loading comparison](original-modern-renderer-loading.md) traces the three separate final error paths for configuration, DLL validation and video initialization. The counts locate the changes and include moved instructions. They do not measure the number of behavior changes.
+
+The `00517000` page splits into two groups. Of its 1,170 unequal bytes, 1,038 fall in the former [renderer snapshot bank](original-modern-renderer-loading.md) at `00517170..00517580`. The entire 1,040-byte final bank is NOP padding. The other 132 differences fall in `00517620..005176a9`, at the start of the [video initialization routine](original-modern-renderer-lifecycle.md). The page has no differences in the later mode and RNG helper regions at this release boundary. Those regions still differ when comparing the supplied original with final Modern.
 
 On page `00524000`, two bytes redirect the application call at `005242de` from `004a39f0` to `004a3db0`. The other 229 differences fall in three raster lifecycle ranges: 54 within `00524620..00524661` (retired shutdown callbacks and a shortened early exit), 58 within `0052474d..00524787` (removed callback registration and changed session publication), and 117 within `005247ab..00524820` (retired remote shutdown tail and dimension publisher). The [raster analysis](original-modern-raster-session.md) records the retained active shutdown path. This page inventory concerns the executable's local instructions. Backend session behavior remains untested.
 
