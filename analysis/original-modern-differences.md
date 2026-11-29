@@ -444,6 +444,18 @@ The 11 differences outside the three large windows resolve to these fields:
 | Icon name pointer at `005612a8` | 1 | `0053f7a4` → `0053f7c8`, still `MAIN.ICO`. |
 | Mode callback pointer at `00567dc8` | 1 | `00517630` → `00517620`, following the [video initialization rewrite](original-modern-renderer-lifecycle.md). |
 
+### Final release resource changes
+
+The same 13 resource keys appear in 1.6.0 and 1.6.1. Match by type, name or ID, and language, then compare the bytes at each data entry's RVA. Ten payloads match, including `SNAP.WAV`, whose RVA moves from `0x6512b4` to `0x651400`. Three payloads differ:
+
+| Resource | Size in 1.6.0 → 1.6.1 | Change |
+|---|---:|---|
+| `ABOUT.QFS` | 47,038 → 47,372 bytes | Changed artwork payload at the same RVA. See the [decoded comparison](original-modern-frontend-page.md#decoded-about-resource-across-retained-builds). |
+| Version resource | 984 → 980 bytes | Updated version metadata. |
+| Application manifest | 603 → 603 bytes | One changed byte, updating the assembly identity from `1.6.0.0` to `1.6.1.0`. |
+
+The raw section grows 512 bytes, from `0x1b600` to `0x1b800`, at the same file offset. Comparing equal positions across the common span gives 49,172 differences, including shifts after the About payload. The keyed comparison identifies the changed content independently of those shifts.
+
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
 The [initialized-data address index](original-modern-initialized-data-index.md) separately records all11,576 differing `DGROUP`/`.data` bytes in605 contiguous runs, with original/Modern bytes and relocation-operand annotations. It covers file-backed data only; types, object correspondence and initialization lifetimes still require explicit tracing.
