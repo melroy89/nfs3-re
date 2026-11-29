@@ -853,38 +853,38 @@ The race-rendering page `004bc000..004bd000` has 96 unequal bytes. Fourteen at `
 
 Two more pages account for 171 differences. The `004cd000` page changes 90 bytes around `004cdc55`, where the old indirect clock call becomes a call to the [shared timer reader](original-modern-clock-source.md), shifting the following instructions one byte earlier. The `00517000` page changes 81 bytes where 1.5.3 installs the [music RNG helpers](original-modern-music-selection.md), including the seed store, state advance and bounded result.
 
-After the 17 pages above, **304 unequal bytes across 28 pages** remain in this page-by-page inventory. The table locates them for follow-up. It does not indicate whether a change is already explained elsewhere in the comparison.
+The table covers the other 304 unequal bytes across 28 pages. The first five rows explain **197 bytes**. The other **107** still need attribution in this inventory.
 
-| Page start | Unequal bytes |
-|---|---:|
-| `00478000` | 64 |
-| `00477000` | 48 |
-| `004df000` | 39 |
-| `0044b000` | 26 |
-| `00496000` | 20 |
-| `004c4000` | 17 |
-| `004f2000` | 14 |
-| `00494000` | 12 |
-| `0048e000` | 8 |
-| `004ed000` | 8 |
-| `0048f000` | 6 |
-| `00448000` | 4 |
-| `00473000` | 4 |
-| `0049f000` | 4 |
-| `004e3000` | 4 |
-| `004f6000` | 4 |
-| `00441000` | 3 |
-| `0044d000` | 3 |
-| `004cc000` | 3 |
-| `00490000` | 2 |
-| `004bb000` | 2 |
-| `004db000` | 2 |
-| `004fb000` | 2 |
-| `00445000` | 1 |
-| `0044a000` | 1 |
-| `00460000` | 1 |
-| `004d1000` | 1 |
-| `00533000` | 1 |
+| Page start | Unequal bytes | Attribution in this inventory |
+|---|---:|---|
+| `00478000` | 64 | No-op and wrapper removal. Sixteen bytes at `00478000`, 32 at `004782c0` and 16 at `00478c70` become NOPs. Cleanup entry `00478c80` remains. |
+| `00477000` | 48 | The 48 bytes at `00477fd0..00478000` become NOPs, retiring the [race-music loading wrapper](original-modern-music-selection.md). |
+| `004df000` | 39 | The [rounding helper](original-modern-slider-percentage.md) at `004dfd56` switches to loading literal control word `0x0c3f`, still runs FRNDINT and restores the saved word. The shorter body ends at `004dfd6d`. |
+| `0044b000` | 26 | The [race tune assignment](original-modern-music-selection.md) at `0044bea4..0044bec1` is removed, leaving 26 differences. |
+| `00496000` | 20 | The new 20-byte [movie parameter wrapper](original-modern-movie-volume.md) occupies `004962c2..004962d6`. |
+| `004c4000` | 17 | Pending |
+| `004f2000` | 14 | Pending |
+| `00494000` | 12 | Pending |
+| `0048e000` | 8 | Pending |
+| `004ed000` | 8 | Pending |
+| `0048f000` | 6 | Pending |
+| `00448000` | 4 | Pending |
+| `00473000` | 4 | Pending |
+| `0049f000` | 4 | Pending |
+| `004e3000` | 4 | Pending |
+| `004f6000` | 4 | Pending |
+| `00441000` | 3 | Pending |
+| `0044d000` | 3 | Pending |
+| `004cc000` | 3 | Pending |
+| `00490000` | 2 | Pending |
+| `004bb000` | 2 | Pending |
+| `004db000` | 2 | Pending |
+| `004fb000` | 2 | Pending |
+| `00445000` | 1 | Pending |
+| `0044a000` | 1 | Pending |
+| `00460000` | 1 | Pending |
+| `004d1000` | 1 | Pending |
+| `00533000` | 1 | Pending |
 
 ### Race teardown drops a no-op and calls the same cleanup directly
 
