@@ -274,6 +274,8 @@ feature, or historical-package evidence into original-retail provenance.
 | [Driver export and descriptor validation](original-modern-renderer-loading.md#the-descriptor-check-changes-in-161) | 1.6.0 → 1.6.1 | The loader now requires all 34 exports and a nonnull descriptor with `+8 == 0x68`. A failed check calls cleanup, and startup tests the loader return instead of checking only the about-export slot. | Actual DLL unload and driver-specific behavior |
 | [Rejected startup video mode](original-modern-renderer-lifecycle.md#the-startup-mode-result-gate-appears-in-161) | 1.6.0 → 1.6.1 | Startup checks the mode request result before publishing renderer state. This is separate from the earlier check of driver initialization. | Live driver failure and exit behavior |
 
+The 1.5.2 → 1.5.3 comparison locates **4,561 changed code bytes across 45 pages** and **407 changed data bytes**. It identifies changes to the clock source, x87 transitions, playlists, Credits, localization and display-mode setup. The counts compare bytes at fixed virtual addresses, so relocated instructions contribute to the totals. The reported startup repair still lacks a confirmed cause. [Code inventory](original-modern-startup-requirements.md#where-the-153-code-bytes-changed) · [Data inventory](original-modern-startup-requirements.md#where-the-153-data-bytes-changed)
+
 ### Startup findings added after the14-audit checkpoint
 
 These later investigations have their own reproducible static audits; the earlier14-audit checkpoint does not cover them.
@@ -685,6 +687,8 @@ This is reproducible static coverage, not a count of fully explained vendor chan
 ## Ordinary Credits navigation and initial selection
 
 [The Credits page follow-up](original-modern-frontend-page.md#ordinary-credits-nextprevious-removed-conditional-text-page-skip) verifies removal of the original conditional text-page skip and page0-to-last-page initialization change. Both navigation callbacks drop the Ford Falcon GT presence check by 1.0.0. The official More button is repositioned while retaining `credits1` routing. Visual effect and runtime selection remain untested.
+
+Version 1.5.3 introduces a separate check during Credits initialization. A failed model lookup skips six text indices on page 74, including the Holden notice and, where present, the Ford notice. Final 1.6.1 requires both model keys to keep the full range. This changes the text within the selected record. [Credits text evidence](original-modern-frontend-page.md#credits-text-start-depends-on-model-presence-from-153)
 
 The [car-selection background comparison](original-modern-frontend-page.md#shared-presence-consumer-background-resource-substitution) traces a separate use of the same lookup. On selector 3, the original requests `opp4.qfs` when the Ford Falcon GT is registered. Starting with Modern 1.6.0, the HSV VT GTS must also be registered. Otherwise that path requests `opp3.qfs`. Both files decode to distinct assets and each matches its local backup. Actual registry membership and rendering remain untested.
 
