@@ -370,6 +370,23 @@ The supplied original and all twelve retained Modern executables share the same 
 
 The 1.4.0 and 1.5.0 transitions have the largest code diffs. These counts help locate work for the historical comparison. They cannot be added to obtain the original-to-final diff, since later releases may edit or restore the same bytes.
 
+### The largest 1.4.0 code changes
+
+The 1.3.1 → 1.4.0 code diff contains 16,672 unequal bytes in 724 runs across 74 aligned 4 KiB pages. The eight densest pages are below. Windows are end exclusive and include any unchanged bytes between the first and last differences.
+
+| Window | Unequal bytes |
+|---|---:|
+| `004b5580..004b5ff0` | 2,145 |
+| `004900b0..00490430` | 890 |
+| `004cd475..004cdcd0` | 837 |
+| `004be5e0..004bea2c` | 708 |
+| `004e3000..004e342f` | 637 |
+| `004856ab..00485a14` | 625 |
+| `004a3477..004a3ac1` | 589 |
+| `004374d0..00437e5f` | 551 |
+
+The `00490000` page illustrates two changes in one address range. Of its 890 differences, 271 fall in `004900b0..004901c3`, where overlay rendering and loading-progress code reuse former browser code addresses. The other 619 fall in the retired DDE tail at `004901c3..00490430`. The remaining two bytes in that tail are already NOPs in 1.3.1. [Browser code comparison](original-modern-removed-dde.md) · [Overlay comparison](original-modern-view-overlay.md)
+
 ### Final release file layout
 
 Modern Patch 1.6.0 → 1.6.1 changes 11 bytes in the first `0x400` file bytes. Four belong to the COFF timestamp, three to the PE checksum, one each to the resource directory and section sizes, and two to the relocation directory size. Both stored checksums match recalculation (`0x1ac6f2` and `0x19eb24`). The resource section accounts for all 512 bytes of file growth. Both builds have contiguous file-backed sections and no overlay.
