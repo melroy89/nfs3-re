@@ -383,9 +383,11 @@ The supplied original → 1.0.0 comparison yields 10,541 unequal code bytes in 3
 | `00494be3..00494fa0` | 685 | [Pending overlay](original-modern-pending-overlay.md) and [loading artwork](original-modern-loading-artwork.md) |
 | `004f2000..004f22b0` | 685 | [CPU tier and instruction paths](original-modern-cpu-tier.md) |
 | `00472170..00472ed7` | 608 | [Configuration loading](original-modern-config-loading.md) and [resolution defaults](original-modern-resolution-defaults.md) |
-| `004e3000..004e324f` | 591 | [Function and code-range inventory](original-modern-outside-function-index.md) |
+| `004e3000..004e324f` | 591 | Original file/resource helper regions become NOP padding |
 
 On page `00494000`, the 685 differences split into 123 in the rewritten overlay body through its new return (`00494bd0..00494c60`), 79 in the space reused for the label formatter and padding (`00494c60..00494cb0`), and 483 in the tiled loading artwork routine (`00494cb0..00494fa0`). The new overlay omits the original two calls to `004dfd56` and keeps its final drawing and renderer calls at earlier addresses. This locates the first-patch changes separately from the later abort-presentation timing change.
+
+All 591 bytes at `004e3000..004e324f` become NOPs in 1.0.0 and remain NOPs through 1.3.1. The original window includes file and resource helpers, with calls through the `FindResourceA` and `LoadResource` import slots. The 1.4.0 screenshot rewrite later reuses these addresses for the [GDI+ and screenshot routines](original-modern-screenshot-gdiplus.md). The first-release page diff is therefore removal of the original bytes. The later screenshot implementation must be attributed to its own release boundary.
 
 ### The largest 1.4.0 code changes
 
