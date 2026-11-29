@@ -787,6 +787,17 @@ The 4,561 differences form 246 contiguous unequal runs across 45 aligned 4 KiB v
 
 The links identify verified changes within or touching those ranges. They do not account for every byte in each range. In particular, the large runs around `0040ff07..00410221` cross the old Credits arm and the music area, so counting contiguous runs cannot count distinct features or attribute a startup fix.
 
+The densest page, `00410000..00411000`, contains 964 unequal bytes. Counting at equal VAs gives the following partition. The windows include intervening bytes that match.
+
+| Range (end exclusive) | Unequal bytes | What changed |
+|---|---:|---|
+| `00410000..00410030` | 48 | Tail of the old music-selector region is replaced with padding. |
+| `00410030..00410329` | 484 | The [old music loader](original-modern-music-selection.md) becomes a 761-byte NOP span. Only the bytes that were different from NOP count here. |
+| `00410329..00410460` | 184 | The race music update handler at `004103a0` is rewritten. The preceding stream allocation area is byte-identical. |
+| `00410460..004104f0` | 2 | The two menu music wrappers change their exceptional setting ordinal from 6 to 8. |
+| `004104f0..004107c0` | 108 | The [first music-start path](original-modern-music-start.md) changes track selection and stream setup. |
+| `004107c0..00411000` | 138 | All changes lie before `004109d0`, in and around the [second music-start path](original-modern-music-start.md), including the suffix decision and stream-start level. |
+
 The 427 differences in `00437000..00438000` include 149 unequal bytes in the 150-byte destination of the relocated Credits arm (`00437820..004378b6`). Another 33 bytes change at `004378b6..004378d9`, which contains the new [Race Now or Exit Program predicate](original-modern-music-start.md). The preceding `0043774e..00437820` contains 205 differences, including the changed [menu volume conversion](original-modern-frontend-sound.md) and the resulting four-byte shift of subsequent instructions. Five differences precede those spans, and 35 follow them. The latter fall in seven five-byte call replacements, part of the [historical x87 conversion changes](og-modern-x87-precision.md). These counts are at the same VAs in both EXEs. They separate the relocated arm from its neighbors without treating every shifted byte as a new operation.
 
 All 343 differences in `004f1000..004f2000` lie in `004f1ea0..004f1ffc`. The 1.5.2 timer entry at `004f1ea0` ends at `004f1eab`, followed by one byte before the next entry. In 1.5.3 the following wrapper block moves back 12 bytes. Aligning `004f1eac..004f1ffc` in 1.5.2 with `004f1ea0..004f1ff0` in 1.5.3 gives 335 matching bytes out of 336. The sole aligned difference changes the indirect call operand at new VA `004f1fc0` from slot `00534664` to `00534668`. The [Credits resource loader](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) is one unchanged wrapper inside this shifted block. Both slots resolve to WINMM.PlaySoundA in their respective executables, as shown in the import comparison above.
