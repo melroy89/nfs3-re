@@ -401,6 +401,17 @@ The `00437000` frontend page has 551 differences. Calls to the new [Race Now and
 
 The largest 1.4.0 page, `004b5000..004b6000`, contains 2,145 unequal bytes. Using the 1.4.0 fatal diagnostic entry and the two releases' renderer load sites as landmarks gives 283 changes in `004b5580..004b5720`, 379 in `004b5720..004b58aa`, 686 in `004b58aa..004b5c18`, and 797 in `004b5c18..004b5ff0`. These are fixed-address windows across startup settings, diagnostics and renderer setup. In particular, the load call moves from `004b58af` in 1.3.1 to `004b5c18` in 1.4.0 and still reaches `004f8390`. The subsequent about-slot check remains, but its error path uses a fixed message and the new one-argument diagnostic interface. See the [renderer startup comparison](original-modern-renderer-loading.md) for that control flow. Full attribution within these large windows remains open.
 
+The 1.3.1 → 1.4.0 initialized-data diff contains 2,862 unequal bytes across 52 aligned 256-byte windows. Four disjoint regions account for 1,871 of them:
+
+| Window (end exclusive) | Unequal bytes | Examples from the paired data |
+|---|---:|---|
+| `0053c900..0053cb00` | 488 | Revised required-files and invalid-driver diagnostics. |
+| `0053eb00..0053ef00` | 868 | Language and startup path storage, including the change from `GameData/Tracks` to lowercase `gamedata/tracks` in the stored Windows path. |
+| `0053fd00..0053ff00` | 232 | Earlier Glide environment strings give way to screenshot-related desktop-folder strings in part of the window. |
+| `0054d700..0054d900` | 283 | Renderer and screenshot data, including the former `THRASH_DRIVERNAME` string location. |
+
+Separately, the 1,152-byte [HUD preset table](original-modern-hud-layout.md#complete131-to140-preset-table-difference-inventory) accounts for 32 unequal bytes across 26 changed WORD values. These are fixed-address counts and examples of their contents. Further field-level attribution remains open.
+
 ### Final release file layout
 
 Modern Patch 1.6.0 → 1.6.1 changes 11 bytes in the first `0x400` file bytes. Four belong to the COFF timestamp, three to the PE checksum, one each to the resource directory and section sizes, and two to the relocation directory size. Both stored checksums match recalculation (`0x1ac6f2` and `0x19eb24`). The resource section accounts for all 512 bytes of file growth. Both builds have contiguous file-backed sections and no overlay.
