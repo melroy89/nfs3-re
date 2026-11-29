@@ -50,3 +50,16 @@ For ordinary representable finite values, the integer conversion follows active 
 **Work status: Modern local contracts done; original functional counterpart mapping pending. Confidence: verified static instructions, not runtime validation.** These helpers can support ABI/data reconstruction once their callers' pointer, count, direction-flag and rounding-state assumptions are qualified. The changed address index can link this evidence without implying that the original containing code has been fully explained.
 
 Required follow-up is original counterpart/removed-region classification, complete caller contracts and effects on specific game features. Runtime string/API/x87 comparisons require a separately scoped phase. Executables, Ghidra state and maintained reconstruction sources remain unchanged.
+
+## Helper correspondence from 1.6.0 to 1.6.1
+
+| 1.6.0 | 1.6.1 | Local change |
+|---|---|---|
+| `004f93ac` | `004f93ec` | Bounded byte copy retains its count and terminator rules, using JECXZ in place of TEST/JE. |
+| `004f93c0` | `004f9418` | Register-preserving wrapper now calls bounded lowercase copy instead of plain copy. |
+| `004f93cc` | `004f93dc` | In-place lowercase is split into a wrapper and a shared copy routine. The pointer input changes from EDI to EAX and the new copy routine preserves EAX. |
+| `004f93e0` | `004f9424`, `004f943c` | The old unbounded in-place uppercase routine gives way in this block to a bounded source/destination copy and a register-preserving wrapper. Caller correspondence requires a separate trace. |
+| `004f93f4` | `004f9390` | Signed integer to binary32 conversion keeps FILD/FSTP and replaces explicit stack-slot setup with PUSH/POP. |
+| `004f941c` | `004f93a8` | Type-10 resource wrapper moves. It still supplies EBX=10 and calls `0051e0ec`. |
+
+These comparisons use disassembly of the archived executables at their respective entry addresses. The uppercase row describes the functions present in the changed block. It leaves open whether every former consumer switched to the new interface.
