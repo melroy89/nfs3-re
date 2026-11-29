@@ -392,6 +392,33 @@ On page `00524000`, two bytes redirect the application call at `005242de` from `
 
 On page `004f9000`, one byte at `004f9194` follows the relocated NUL-copy routine, whose 13-byte body moves unchanged from `004f939c` to `004f93b8`. The other 186 differences lie in `004f9390..004f9451`. Two examples show why these addresses need version-specific labels. The binary32-to-integer conversion at `004f9408` in 1.6.0 becomes a nine-byte PUSH/FLD/FISTP/POP/RET helper at `004f939c` in 1.6.1. Both conversions use the active x87 rounding mode. The terminator scan at `004f9390` in 1.6.0 has a matching nine-byte body at `004f9448` in 1.6.1. The range counts cover the whole page. The [helper comparison](original-modern-small-conversion-helpers.md#helper-correspondence-from-160-to-161) records the remaining bounded copy, case conversion and resource routines.
 
+The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
+
+| Page start | Unequal bytes | Window (end exclusive) |
+|---|---:|---|
+| `00470000` | 80 | `00470ad0..00470b20` |
+| `004a5000` | 68 | `004a516d..004a5355` |
+| `004d3000` | 68 | `004d37be..004d3f6b` |
+| `00418000` | 62 | `00418cc2..00418d00` |
+| `0041d000` | 55 | `0041db78..0041dbc0` |
+| `004fb000` | 36 | `004fb747..004fb76e` |
+| `00472000` | 27 | `00472158..00472de5` |
+| `004e2000` | 17 | `004e2ec3..004e2fdd` |
+| `004e3000` | 13 | `004e3041..004e3215` |
+| `00489000` | 8 | `00489ade..00489bb2` |
+| `00441000` | 6 | `00441baa..00441bc1` |
+| `00490000` | 6 | `004900d1..00490124` |
+| `004d1000` | 6 | `004d175e..004d187e` |
+| `00488000` | 5 | `00488a8e..00488a93` |
+| `0049c000` | 5 | `0049c5c5..0049c5ca` |
+| `004f1000` | 5 | `004f1e05..004f1ee0` |
+| `004c4000` | 4 | `004c44a3..004c450f` |
+| `004a4000` | 3 | `004a4396..004a43a2` |
+| `004a2000` | 2 | `004a2fc5..004a2fd2` |
+| `00533000` | 2 | `00533e87..00533e8d` |
+| `00473000` | 1 | `0047327a..0047327b` |
+| `004cd000` | 1 | `004cd751..004cd752` |
+
 The links identify mechanisms within each page. Full attribution by instruction or data item remains pending for the final release pair.
 
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
