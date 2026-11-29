@@ -838,6 +838,7 @@ Reproduce by extracting each archive to a separate temporary directory and hashi
 | Build or transition | Verified preset change |
 |---|---|
 | Original → 1.0.0 | The locale-specific `.POS` reader gives way to six embedded HUD profiles and aspect calculations. The preset table and converter match 1.1.0. |
+| 1.0.0 → 1.1.0 | All 144 embedded rectangles match. Both initializer calls use the same converter body at its new address. |
 | 1.1.0 → 1.2.0 | All 144 embedded rectangles match. The converter moves to a new address with identical instructions. |
 | 1.2.0 → 1.3.0 | 55 rectangles change. The selected scaling code changes its arithmetic and dimension sources. |
 | 1.3.0 → 1.3.1 | All 144 rectangles match. The mode publisher switches from comparing width × height + colour depth to comparing width and height separately. A depth-only change updates the stored mode without rebuilding the HUD. |
@@ -847,6 +848,8 @@ Reproduce by extracting each archive to a separate temporary directory and hashi
 | 1.6.0 → 1.6.1 | The full table, initializer and scaling constants match. The reviewed dimension-driven refresh rule is retained. |
 
 The [HUD comparison](original-modern-hud-layout.md) gives the addresses, exact counts, and input assumptions. The timeline covers the preset tables and selected callers. On-screen output remains untested.
+
+The original English initialization selects mph for the digital speed display. The other five recognized languages already select km/h. Every retained Modern release initializes all six HUD profiles to the digital km/h selector. This covers the default before saved preferences and later profile changes. See the [speed-unit instruction trace](original-modern-hud-layout.md#default-speed-units-header-selector-reaches-the-digital-kph-path).
 
 The [HUD initializer comparison](original-modern-hud-layout.md) traces original locale-selected `*def.pos` parsing versus Modern embedded coordinate data and x87 aspect adjustment, plus exact six-profile header defaults. The [loading-artwork comparison](original-modern-loading-artwork.md) traces 300 small-tile iterations versus six larger/overlapping tiles, reference-rectangle placement and changed progress calculations. Both retain the original floor/ceil helper bodies; this is not a new floor/ceil algorithm. Original asset-to-preset correspondence, full progress meaning and rendered output remain pending.
 
