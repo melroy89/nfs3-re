@@ -790,7 +790,11 @@ The 334 differences in `004a3000..004a4000` split across five non-overlapping ra
 | `004a38bc..004a3e34` | 123 | The [startup RNG seed](#first-observed-change-on-the-153-startup-path) adds two calls at `004a3a3e`, shifting subsequent instructions within the range. |
 | `004a3e34..004a4000` | 134 | Two frontend routes replace inline x87 state changes with calls to `004955c8` and `004955d4`. See the [historical x87 comparison](og-modern-x87-precision.md). |
 
-The teardown row establishes the local call sequence. The effect of the changed route on available resources and the reported startup issue remains unverified.
+### Race teardown drops a no-op and calls the same cleanup directly
+
+In 1.5.2, the call at `004a366a` reaches the five-byte frame-and-return stub at `00478000`. The call at `004a3674` reaches the ten-byte wrapper at `004782d0`, whose only nested call is to `00478c80`. In 1.5.3 both old entries are NOP-filled, and `004a366b` calls `00478c80` directly after `004c4830`.
+
+The complete cleanup body `00478c80..00478cae` has SHA-256 `2c8b8f5ac7192f51b2a531a1cc8112dd48650c1b836dfa5a06b9d72b8a9cf0f9` in both archived releases. It tests pointer slot `0055d278`, calls the [pool release helper](original-modern-heap-initialization.md#race-lifecycle-callers-change-in-two-steps) if nonzero, then writes ECX to the slot after having zeroed ECX before the call. Both paths call `00431900` with EAX=`0x15` and EDX=0. This preserves the cleanup entry and its order relative to `004c4830`. Register and stack effects of the removed wrapper and any connection to the reported startup issue remain unverified.
 
 Comparing resource payloads by type, name or ID, and language
 accounts for the contents of the smaller resource section.
