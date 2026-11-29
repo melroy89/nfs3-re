@@ -755,6 +755,20 @@ Comparing the raw payload of each matching file-backed section at equal offsets 
 
 The two shorter sections also lose 1,536 and 512 raw bytes respectively. Equal-offset counts include downstream shifts when a table or resource record changes length. The semantic relocation and resource comparisons below identify the actual changed records. The 4,561 unequal code-section bytes establish that the EXE changed beyond its loader metadata.
 
+### Where the 1.5.3 code bytes changed
+
+The 4,561 differences form 246 contiguous unequal runs across 45 aligned 4 KiB virtual-address ranges. Count unequal bytes after mapping each code-section offset to VA, then group by `VA & ~0xfff` to reproduce this inventory. The five densest ranges contain 2,395 differences.
+
+| Range start | Unequal bytes | Existing evidence in or near the range |
+|---|---:|---|
+| `00410000` | 964 | [Playlist and music loading changes](original-modern-music-selection.md) |
+| `00437000` | 427 | [Relocated Credits rendering arm](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) |
+| `004f1000` | 343 | [Credits resource-loader move](original-modern-frontend-page.md#153-relocates-the-type-5-rendering-arm) |
+| `004a3000` | 334 | [Frontend x87 control changes](og-modern-x87-precision.md) |
+| `00472000` | 327 | Further instruction-level attribution pending |
+
+The links identify verified changes within or touching those ranges. They do not account for every byte in each range. In particular, the large runs around `0040ff07..00410221` cross the old Credits arm and the music area, so counting contiguous runs cannot count distinct features or attribute a startup fix.
+
 Comparing resource payloads by type, name or ID, and language
 accounts for the contents of the smaller resource section.
 The 13 resource keys match in 1.5.2 and 1.5.3. Eleven payloads
