@@ -181,10 +181,12 @@ opened through the target, and no game/API/instruction probe was executed.
 | Settings stage | Language source | Remote/media gate source |
 |---|---|---|
 |Supplied original |First nonempty processed`install.win` record |Second record's six-byte`remote` prefix classification; published to`006fbb54` |
-|Modern1.1.0 |`[NFS3] Language`, default`english`, capacity8, profile-string API |`[NFS3] RemoteOnly`, integer default0, normalized nonzero→1; published to`006fbb54` |
+|Early Modern (1.0.0 and 1.1.0 checked) |`[NFS3] Language`, default`english`, capacity8, profile-string API |`[NFS3] RemoteOnly`, integer default0, normalized nonzero→1; published to`006fbb54` |
 |Official final1.6.1 |INI language selector, already mapped above |Config-tail literal0 store; early RemoteOnly helper span replaced by NOPs |
 
 Early complete33-byte helper`004b62a0..004b62c1` sets EBP to section`NFS3`, EBX to key`RemoteOnly`, EDX0 and calls`004fb6f0`. That complete19-byte wrapper passes the filename buffer`007a263c` to imported GetPrivateProfileIntA. The result is tested:0 remains0, any nonzero becomes1. Config tail`00472b38` calls this helper and`00472b43` publishes EAX to`006fbb54`, retaining the original caller's destination while changing the source.
+
+The original decoder at `004b62a0..004b6311` is already gone in 1.0.0. The 33-byte INI helper occupies its entry, and the rest of the old code range is reused by two adjacent INI readers. The reader at `004b62c4` uses `VideoDriver` with default `d3d`. The one at `004b62f0` uses `VideoName` with a null default pointer. The original encoded prefix storage at `0055fdc0` holds the `RAM` pool label in this build. See the [renderer-loading analysis](original-modern-renderer-loading.md) and the [early data inventory](original-modern-differences.md#the-largest-code-changes-in-100).
 
 Early language selector`004a6eb0..004a6f0a` supplies key`Language`, default`english`, destination`007a2634` and capacity8 to`004fb704`. That complete21-byte wrapper calls GetPrivateProfileStringA using the same filename buffer. The selector then normalizes/compares language names and publishes the selected index; full string/failure behavior remains governed by the linked language analysis. Filename-buffer initialization is a separate startup-path requirement; a static buffer address is not an observed valid filename.
 
