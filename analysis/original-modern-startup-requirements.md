@@ -773,6 +773,8 @@ Comparing the raw payload of each matching file-backed section at equal offsets 
 
 The two shorter sections also lose 1,536 and 512 raw bytes respectively. Equal-offset counts include downstream shifts when a table or resource record changes length. The semantic relocation and resource comparisons below identify the actual changed records. The 4,561 unequal code-section bytes establish that the EXE changed beyond its loader metadata.
 
+The `.idata` comparison counts 1,025 unequal bytes at fixed VAs. Two lie in the import descriptors, 65 in the lookup thunk span `005340f0..00534458`, 65 in the IAT span `00534458..005347c0`, and 893 from `005347c0` to the end of the raw section. Parsing the import descriptors gives 206 entries in 1.5.2 and 207 in 1.5.3. Of the 181 retained named entries, 126 keep the same hint/name RVA and 55 move forward 14 bytes, the size of the inserted `timeGetTime` hint/name record including its terminator. This explains how one new binding and four moved IAT slots can produce a much larger raw diff across the thunk and string storage.
+
 ### Where the 1.5.3 data bytes changed
 
 All 407 unequal `.data` bytes fall in these end-exclusive ranges. Reproduce by mapping both raw sections to VAs and comparing bytes at equal addresses.
