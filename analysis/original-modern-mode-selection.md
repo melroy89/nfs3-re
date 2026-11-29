@@ -395,9 +395,13 @@ at `004cdc20`. The call at `004bef53` arrived with the replacement
 mode-application body. It is taken when bit 0 of `00564390` is set.
 The other branch centers the selected mode dimensions. Startup sets
 that bit when `WindowedMode` is zero and clears it for any nonzero
-value. The toggle at `00517d70` can also flip it. A linear 1.5.2
-disassembly finds no direct call to the toggle, so its presence alone
-leaves runtime activation open. See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
+value. The toggle at `00517d70` can also flip it. At `00517e37..00517e46`,
+the default callback initializer passes that address in EDX and encoded
+selector `0x17` in EAX to the registrar at `0050c5d4`. The same
+registration sequence is present in the original, 1.5.1–1.5.3 and 1.6.1.
+The [selector dispatcher](detailed-analysis-notes.md#encoded-selector-callback-registration-and-guarded-dispatch)
+can invoke it indirectly. The input or event that supplies this selector
+in a live session remains unverified. See the [flag producer analysis](original-modern-nglide-window-history.md#sizing-flag-producer-later-toggle-and-mode-request-order).
 Both branches request foreground focus. Version 1.5.3 removes the choice and retains
 the centring and focus path. Reproduce the direct-call census by
 searching the linear `objdump -d -Mintel` output for calls resolving
