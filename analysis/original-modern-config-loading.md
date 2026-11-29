@@ -672,6 +672,12 @@ the audio backend, so indirect effects and actual device
 availability remain outside this static check.
 
 
+### Early audio defaults are removed from the broader initializer in 1.5.3
+
+In 1.5.2, `00472561..00472573` seeds registers and jumps to `004725f2`. That local block stores 1 to `006fbbe0` and `006fbbd8`, 2 to the race-music ordinal `006fbbe4`, and 0 to `006fbbec` and `006fbbdc`. It also calls `0040faf0` and stores audio mode 3 or 0 based on the result. In 1.5.3, the entry at `00472561` jumps directly to `0047262b`, and the 57-byte block at `004725f2..0047262b` becomes NOPs.
+
+The separate grouped-reset helper at `00472248` retains the local audio-mode choice, sets `006fbbe0` to 1 and clears `006fbbec` and `006fbbdc`. It also clears the race-music ordinal to 0 and contains no direct write to `006fbbd8`. These observations explain the 75 differing bytes in the broader initializer at this release boundary. They leave the final value of `006fbbd8` dependent on other initialization writes and on the load path taken.
+
 ### The capability mask test also accepts certain DLL error results
 
 The bundled sound DLL's capability export at RVA `0x1428`
