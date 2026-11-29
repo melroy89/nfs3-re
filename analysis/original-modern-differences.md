@@ -502,6 +502,8 @@ All five unequal bytes on page `004f1000` are in four operands. At `004f1e04`, t
 
 All six unequal bytes on page `004d1000` are in five address operands. Two calls follow the unchanged NUL-copy helper. The call at `004d17c2` follows the 17-byte mode-label accessor from `0044842c` to `00448428`, with identical instructions. The two data pointers follow the version label and fallback language table, both shifted by `0x7c`. The complete 461-byte table matches, including its 27 offsets and the embedded `v1.6.0` string. That string describes this lookup path only.
 
+The four unequal bytes across pages `00473000`, `004cd000` and `00533000` follow moved code or text. The call at `00473279` follows the saved-mode selector from `00448398` to `00448394`. Both calls at `004cd750` and `00533e8b` follow the fatal dialog helper from `004b56f8` to `004b570c`. Its body retains the dialog arguments, import slot and termination call target. The pointer at `00533e86` still resolves to `DDRAW.DLL is not imported.` at its new address.
+
 The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
 
 | Page start | Unequal bytes | Window (end exclusive) | Mechanism |
