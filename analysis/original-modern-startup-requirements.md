@@ -576,6 +576,12 @@ header edit to the six changed DLLs and the executable within
 this archive pair. It also leaves the source of the reported
 startup fix unresolved.
 
+### The 1.5.3 sound DLL also changes PE version and allocation fields
+
+Comparing scalar COFF and PE optional-header fields in the seven changed executable members shared by the 1.5.2 and 1.5.3 archives identifies `eacsnd.dll` as the only one with changes beyond timestamp and checksum. Its OS version fields change from 1.11 to 4.0, subsystem version from 3.10 to 4.0, stack reserve from 64 KiB to 1 MiB, heap reserve from 8 KiB to 1 MiB, heap commit from 4 KiB to 64 KiB, and image size from 60 KiB to 64 KiB. Its COFF section count also increases for the resource described below. Entry-point RVA stays zero.
+
+This comparison excludes data directories and section headers from the scalar field test. The shared import-directory edit is documented separately above. The other six members retain their scalar OS, subsystem and allocation fields. These differences narrow the sound DLL's packaging changes without identifying which system failed to start or which change resolved it. MP153-014 remains vendor-claimed.
+
 ### Import directory history through 1.6.1
 
 Across the hosted original and all twelve retained Modern executables,
