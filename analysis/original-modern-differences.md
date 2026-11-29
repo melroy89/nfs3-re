@@ -336,6 +336,8 @@ The supplied original and official 1.6.1 differ at 54 byte positions in their fi
 
 Reproduce by parsing the PE optional headers and comparing the first 1,024 bytes of the hash-pinned files. The stack and heap values are loader declarations. They do not measure runtime memory use or the separate game-pool allocations.
 
+The stack, heap, OS and subsystem declarations shown for final Modern are already present in 1.0.0 and match in all twelve retained Modern releases. The stored checksum is zero in 1.0.0 and 1.1.0. It is populated from 1.2.0 onward and matches recalculation in all ten later releases. To reproduce, extract the root `nfs3.exe` from each retained archive and compare those named optional-header fields. This dates the header changes separately from later startup and allocator changes.
+
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
 The [initialized-data address index](original-modern-initialized-data-index.md) separately records all11,576 differing `DGROUP`/`.data` bytes in605 contiguous runs, with original/Modern bytes and relocation-operand annotations. It covers file-backed data only; types, object correspondence and initialization lifetimes still require explicit tracing.
