@@ -100,3 +100,5 @@ the shipped setup asset changes to Options. Reproduce
 with `objdump -d -Mintel` and search for `0x537494`.
 This census covers those explicit operands. Active contexts
 and visibility of a matching item remain untested.
+
+At the 1.3.1 → 1.4.0 package boundary, the executable's website binding at `00453051..00453068` and complete callback at `00452e60..00452f16` match byte for byte. The same spans match official 1.6.1. Thus the fifth button's change from Credits to Options is an authored menu change. Separately, 1.4.0 retires the old DDE code and retains the direct call to the shell-open helper at `004a4048`. These are three distinct pieces of evidence. The static comparison does not establish a live website callback path from the shipped setup menu. [DDE comparison](original-modern-removed-dde.md) · [Shell-open comparison](original-modern-shell-open.md)
