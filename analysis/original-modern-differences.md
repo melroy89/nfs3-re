@@ -500,6 +500,8 @@ Across pages `00489000`, `00441000` and `00490000`, all 20 unequal bytes are in 
 
 All five unequal bytes on page `004f1000` are in four operands. At `004f1e04`, the CPU warning points to identical text at its new address. The call at `004f1e09` follows the dialog helper from `004b5714` to `004b5728`. Its 30-byte body changes only the displacement of the call that still targets `004f2a7d` when the dialog returns 2. At `004f1ed9` and `004f1ede`, the pointers still identify `KERNEL32.DLL` and `SetDllDirectoryA`. This accounts for the page as relocation of code and text references.
 
+All six unequal bytes on page `004d1000` are in five address operands. Two calls follow the unchanged NUL-copy helper. The call at `004d17c2` follows the 17-byte mode-label accessor from `0044842c` to `00448428`, with identical instructions. The two data pointers follow the version label and fallback language table, both shifted by `0x7c`. The complete 461-byte table matches, including its 27 offsets and the embedded `v1.6.0` string. That string describes this lookup path only.
+
 The other 480 unequal bytes fall across the 22 pages below. Each window runs from the first difference through one byte past the last and may contain matching bytes. For example, `00470000` contains the [state 14 rewrite](original-modern-state14.md), while `004fb000` contains the [INI environment key rewrite](ini-environment-contract.md#environment-key-construction-by-release).
 
 | Page start | Unequal bytes | Window (end exclusive) | Mechanism |
@@ -516,7 +518,7 @@ The other 480 unequal bytes fall across the 22 pages below. Each window runs fro
 | `00489000` | 8 | `00489ade..00489bb2` | Six calls follow the NUL-copy (three), type-10 resource (two) and binary32-to-integer (one) helpers. |
 | `00441000` | 6 | `00441baa..00441bc1` | Follows the relocated bounded byte copy at three call sites. |
 | `00490000` | 6 | `004900d1..00490124` | Follows the relocated integer-to-binary32 conversion. |
-| `004d1000` | 6 | `004d175e..004d187e` | Follows the relocated NUL-copy and mode-label helpers. The language lookup tail also changes. |
+| `004d1000` | 6 | `004d175e..004d187e` | Follows relocated NUL-copy and mode-label helpers, version label and fallback table. |
 | `00488000` | 5 | `00488a8e..00488a93` | Reads the cached renderer descriptor in place of the about call. |
 | `0049c000` | 5 | `0049c5c5..0049c5ca` | Reads the cached renderer descriptor in place of the about call. |
 | `004f1000` | 5 | `004f1e05..004f1ee0` | Follows the moved CPU warning, dialog helper and optional SetDllDirectoryA lookup strings. |
