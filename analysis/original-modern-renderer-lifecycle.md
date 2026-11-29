@@ -141,6 +141,8 @@ in 1.6.0, but the startup mode request did not branch on the driver's
 return. The two checks should not be treated as equivalent. No live
 failure path was exercised.
 
+Three renderer startup DWORDs (`007a3a68`, `007a3a60`, `007a3a6c`) are cleared on both paths, but at different points. In 1.6.0 the stores at `004b59f3..004b5a02` precede the compatibility request and DLL load. In 1.6.1 the stores at `004b5a94..004b5aa3` follow the successful loader return and precede the direct video initializer. The final loader thus calls the DLL’s set-state and about exports before these clears. The inspected startup instructions establish the ordering. Whether a DLL observes any of the three values at that point remains unverified.
+
 ### The old startup state check could pass after a rejected mode
 
 In both 1.6.0 and 1.6.1, the common tail sets EAX to 1 at
