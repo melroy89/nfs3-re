@@ -423,6 +423,8 @@ The playback-pose path initializes the selector to zero at `004b9e2d`. With the 
 
 The selected band indexes the four DWORD targets at `004b9ddc`: `004ba0ba`, `004ba18c`, `004ba25e` and `004ba27e`. The corresponding cases pass geometry selectors 0–4, 5–9, 10 and 11 respectively to `0049de20`. Thus the row-0 example at 80 changes the requested geometry from selector 10 to the band that uses selectors 0–4. The table and dispatch window `004ba0a5..004ba2a6` match byte for byte across the original and all twelve retained Modern builds (SHA-256 `1b61c2d57c7bc111f584bbfe62a7c7a533dc224320a842dabc2709c78fc51571` and `a160141834e31d41f36a38737954633218c7234f6ed342e1a4c74a3cb51a49ba`, respectively). The model assets and actual draw results were outside this check.
 
+The receiver `0049de20` uses the selector as an FCE part index. It checks the index against the model part count at `model+0xf8`, then reads the selected part’s entries at `model+0x3fc+4*index` and `model+0x4fc+4*index` before projecting and queuing geometry. The complete receiver `0049de20..0049e058` disassembles identically in the supplied original, 1.0.0 and 1.6.1. This ties the changed thresholds to part selection for the same model input. It leaves the contents of each model’s parts and downstream renderer behavior outside the comparison. See [FCE part projection and queue orchestration](detailed-analysis-notes.md#fce-part-projection-and-queue-orchestration).
+
 ### The largest 1.4.0 code changes
 
 The 1.3.1 → 1.4.0 code diff contains 16,672 unequal bytes in 724 runs across 74 aligned 4 KiB pages. The eight densest pages are below. Windows are end exclusive and include any unchanged bytes between the first and last differences.
