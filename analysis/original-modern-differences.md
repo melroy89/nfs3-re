@@ -387,6 +387,8 @@ The 1.3.1 → 1.4.0 code diff contains 16,672 unequal bytes in 724 runs across 7
 
 The `00490000` page illustrates two changes in one address range. Of its 890 differences, 271 fall in `004900b0..004901c3`, where overlay rendering and loading-progress code reuse former browser code addresses. The other 619 fall in the retired DDE tail at `004901c3..00490430`. The remaining two bytes in that tail are already NOPs in 1.3.1. [Browser code comparison](original-modern-removed-dde.md) · [Overlay comparison](original-modern-view-overlay.md)
 
+The `004e3000` page's 637 differences split at `004e3250` and `004e3410`. The first 591 replace padding with the [image-save wrapper and asynchronous screenshot worker](original-modern-screenshots.md). The worker ends with `RET 4` at `004e324d`. The intervening file-helper instructions at `004e3250..004e3401` match, and 15 alignment bytes at `004e3401..004e3410` become NOPs. The last 31 differences pad the old file-record table query and its alignment at `004e3410..004e3430`. This page combines new capture code with nearby runtime-file cleanup. [Outside-function index](original-modern-outside-function-index.md)
+
 ### Final release file layout
 
 Modern Patch 1.6.0 → 1.6.1 changes 11 bytes in the first `0x400` file bytes. Four belong to the COFF timestamp, three to the PE checksum, one each to the resource directory and section sizes, and two to the relocation directory size. Both stored checksums match recalculation (`0x1ac6f2` and `0x19eb24`). The resource section accounts for all 512 bytes of file growth. Both builds have contiguous file-backed sections and no overlay.
