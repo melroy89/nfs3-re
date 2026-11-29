@@ -406,3 +406,7 @@ therefore remains byte-identical in 1.6.0 at this entry. The next
 local changes are the [1.6.1 refresh and setup ordering](#161-changes-the-ordering-of-descriptor-refresh-and-mode-setup).
 The matching 1.5.3 and 1.6.0 bodies can still invoke different
 renderer DLL code or receive different mode records.
+
+### First-release startup request changes units
+
+The original and 1.0.0 startup callers both load `0055fecc` at `004b6102` and pass it in EAX to `004bee80`. The original asks for width 640. It filters on `3 * width == 4 * height` and depth 15 or 16, then minimizes the signed absolute width difference. Version 1.0.0 instead asks for score `307216` and compares it with the low-32-bit value of `width * height + depth`. For ordinary positive dimensions, its new filter accepts integer `100 * width / height` results from 124 through 178 inclusive and depths of at least 16. Both keep the bit-0-required and bit-1-clear check on the mode flags byte at record offset `+0x10`, keep the earlier candidate on a tie, and return index 1 when none qualifies. Thus the same startup storage and call target carry different request units. Selected modes depend on the driver's records.
