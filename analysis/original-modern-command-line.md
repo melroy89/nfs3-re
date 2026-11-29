@@ -20,6 +20,16 @@ The original parser's flag-bit calculation and table scanner remain; successful 
 
 The retained 1.0.0 executable still scans the table at `0055eb34`. Resolving all 33 pointers finds only four nonempty slots: 0 (`-softtri`), 3 (`-voodoo2`), 5 (`-d3d`) and 11 (`-nomovie`). The other 29 point to the empty string at `0053d0c7`. Thus the first patch keeps the original renderer override consumer and its priority, while exposing only three of its renderer flags through this named-switch table. The separate numeric D3D route is described below.
 
+Reading the 33 file-backed pointers at `0055eb34` and resolving each string gives the following history across all twelve retained Modern EXEs. Slots omitted in the table resolve to empty strings.
+
+| Release | Nonempty switch slots |
+|---|---|
+| 1.0.0 | 0: `-softtri`, 3: `-voodoo2`, 5: `-d3d`, 11: `-nomovie` |
+| 1.1.0–1.5.1 | 0: `-driver=`, 11: `-nomovie` |
+| 1.5.2–1.6.1 | 0: `-driver=`, 11: `-nomovies` |
+
+The renderer names disappear from the ordinary switch table in 1.1.0, when the prefix route below arrives. The movie switch becomes plural independently in 1.5.2. See the [movie flag consumer history](original-modern-idle-movie.md#historical-movie-option-spelling-and-the-early-title-gate).
+
 Empty table strings are not the same as deleted table slots. Empty-argument matching and other parser routes are outside ordinary named-switch behavior. This chapter does not prove every removed switch is universally ignored or every old flag consumer was deleted.
 
 ## Modern driver prefix route
