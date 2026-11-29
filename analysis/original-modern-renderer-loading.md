@@ -795,6 +795,23 @@ load failure in 1.6.1 are distinct release changes. This identifies the preserve
 and removed retry without assuming anything about export slots
 left over from earlier loads or actions by the caller.
 
+### Direct loader calls across releases
+
+A linear `objdump -d -Mintel` scan for direct calls and jumps to `004f87e0`, `004f8390` and `004f84a8` finds the same early wrapper callers and two loader edges in the original, 1.0.0 and 1.1.0. From 1.2.0 onward the scan finds one direct startup edge per EXE, with no decoded direct edge to the old wrapper. The final build targets the rewritten binder.
+
+| Retained releases | Direct startup call | Loader target |
+|---|---|---|
+| 1.2.0–1.3.0 | `004b58aa` | `004f8390` |
+| 1.3.1 | `004b58af` | `004f8390` |
+| 1.4.0 | `004b5c18` | `004f8390` |
+| 1.5.0 | `004b59e6` | `004f8390` |
+| 1.5.1 | `004b5a0a` | `004f8390` |
+| 1.5.2–1.5.3 | `004b5a1a` | `004f8390` |
+| 1.6.0 | `004b5a15` | `004f8390` |
+| 1.6.1 | `004b5a7f` | `004f84a8` |
+
+This census covers direct executable edges only. It does not establish the total number of runtime load attempts, which also depends on internal retries, caller reachability and indirect paths.
+
 ### Early startup checks the about export after the load
 
 The inspected 1.1.0 setup branch calls the switch wrapper at
