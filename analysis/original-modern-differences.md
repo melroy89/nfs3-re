@@ -554,6 +554,17 @@ The `VERSION.dll` descriptor is already absent in retained 1.0.0. The `DDRAW.dll
 
 The sole import found in an intermediate retained release and absent at both endpoints is `KERNEL32.dll!WritePrivateProfileStringA`. It is present in every retained release from 1.0.0 through 1.3.1 and disappears in 1.4.0. In 1.0.0, the decoded thunk at `00533e8c` already jumps through its slot at `0053467c`. In 1.3.1, thunk `00533e8c` jumps through its slot at `0053467c`, the same thunk address used by original `VerQueryValueA`. A raw relative-CALL/JMP scan found no branch encoding targeting that thunk in the four inspected 1.1.0–1.3.1 executables. An additional scan of sections with a nonzero file offset found no literal address of the thunk and only one literal reference to IAT slot `0053467c` in each executable, the thunk operand at `00533e8e`. The uninitialized section has a zero raw-data pointer, so reading it as file bytes would count the same operand twice. Computed or indirect references and actual INI writes remain unverified. Every import shared by the original and 1.6.1 is present in every retained intermediate release.
 
+The full adjacent-release scan finds only four transitions that change the import set or any retained IAT address. Compare DLL names case-insensitively, preserving symbol spelling and ordinal values.
+
+| Transition | Added / removed bindings | Retained bindings that move |
+|---|---:|---|
+| Supplied original → 1.0.0 | 12 / 12 | None |
+| 1.3.1 → 1.4.0 | 2 / 2 | `DirectDrawCreate` |
+| 1.4.0 → 1.5.0 | 0 / 1 | `GetPrivateProfileIntA`, `GetPrivateProfileSectionA`, `GetPrivateProfileStringA` |
+| 1.5.2 → 1.5.3 | 1 / 0 | The same three profile functions and `PlaySoundA` |
+
+All other adjacent pairs retain the same binding-to-slot map. In particular, `1.5.3`, `1.6.0` and `1.6.1` share the final map. This comparison covers static imports.
+
 These are verified dependency-table changes, not yet complete proofs of behavior at every use. Removed static DirectDraw imports do not prove DirectDraw support was removed: dynamic loading and renderer interfaces must be traced. Added INI/heap/resource imports provide concrete anchors for the corresponding code chapters rather than establishing all of their semantics on their own.
 
 Original PE resources contain icon `3/1/0`, group `14/32512/0`, version `16/1/0`. Official Modern includes icon payloads `3/100..105/0` and `3/200/0`, groups `14/MAIN.ICO/0` and `14/ORIG.ICO/0`, RCDATA `10/ABOUT.QFS/0` and `10/SNAP.WAV/0`, version `16/1/0`, and manifest `24/1/0`. The exact RVAs, sizes and payload hashes are retained in the JSON inventory. The [resource payload comparison](original-modern-pe-resources.md) verifies icon-group references, retained original icon bytes, new image dimensions and manifest declarations. Existing screenshot/About chapters trace selected uses; runtime success remains separate. The local variant changes version and manifest payloads and adds the separately redirected About text.
