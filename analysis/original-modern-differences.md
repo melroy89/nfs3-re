@@ -444,6 +444,18 @@ The 11 differences outside the three large windows resolve to these fields:
 | Icon name pointer at `005612a8` | 1 | `0053f7a4` → `0053f7c8`, still `MAIN.ICO`. |
 | Mode callback pointer at `00567dc8` | 1 | `00517630` → `00517620`, following the [video initialization rewrite](original-modern-renderer-lifecycle.md). |
 
+### Final release relocation changes
+
+The 1.6.0 and 1.6.1 relocation directories cover the same 332 page RVAs in the same order. The declared directory falls from 94,160 to 93,708 bytes, while the raw section stays at 94,720 bytes. The 452-byte reduction consists of 223 fewer HIGHLOW records and three fewer ABSOLUTE padding records, each two bytes wide.
+
+| HIGHLOW comparison by target RVA | Code | Initialized data | Total |
+|---|---:|---:|---:|
+| Present only in 1.6.0 | 562 | 8 | 570 |
+| Present only in 1.6.1 | 339 | 8 | 347 |
+| Present in both, with a changed stored DWORD | 65 | 5 | 70 |
+
+Reproduce by parsing PE directory 5, then comparing type-3 sites and the DWORDs at those RVAs. Sites that move with an instruction or pointer appear in both exclusive sets at different addresses. The table measures rebasing records and stored operands. It does not measure the number of distinct behavior changes.
+
 ### Final release resource changes
 
 The same 13 resource keys appear in 1.6.0 and 1.6.1. Match by type, name or ID, and language, then compare the bytes at each data entry's RVA. Ten payloads match, including `SNAP.WAV`, whose RVA moves from `0x6512b4` to `0x651400`. Three payloads differ:
