@@ -44,6 +44,18 @@ In the hosted original, selector 5 sets `007a3a6c=1` at `004b5bfa` before invoki
 
 The entire 135-byte arm at `004b5bef..004b5c76` matches in the hosted original and 1.0.0. In 1.1.0 the arm changes its name-loading setup but retains the identical request and store tail at `004b5c1d..004b5c76`. In 1.2.0 through 1.3.1 the arm skips the local loader call at `004b5c00` and the clear at `004b5c62`, while preserving the requests and 2 MiB store. These later instructions remain outside the ordinary startup selector's output range. Compare those file-backed spans in the archived EXEs, then disassemble the changed arm from `004b5bef`. This records the original setup recipe and dates which parts remain in the executable. Actual device state and whether another setup path issues equivalent requests are separate questions.
 
+### The Rage setup flag controls three pixel conversion branches
+
+The original selector-5 store at `004b5bfa` enables three local behaviours through DWORD `007a3a6c`.
+
+| Read | Effect when set to 1 |
+|---|---|
+| `0049ce6c` | Replaces a just-written WORD of exactly `0x8000` with `0x8001`. This site tests bit 0. |
+| `004d1edb` | Selects the WORD resampling path that remaps `0x8000` to `0x8001`. That path bypasses the zero-mode flag update for samples with bit 15 clear. |
+| `004d28a3` | Enables a 4444 conversion adjustment that can set bit 0 when the high nibble is nonzero and the lower three nibbles are zero. |
+
+The reader windows at `0049ce59..0049ce79`, `004d1edb..004d1f13` and `004d28a3..004d28bc` match byte for byte in all 13 retained EXEs. The selector-5 store survives through 1.3.1, after ordinary startup stops selecting that arm in 1.1.0. From 1.4.0 through 1.6.1 the decoded direct stores only clear the cell. Reproduce by comparing those half-open PE VA spans and filtering `objdump -d -Mintel` output for `0x7a3a6c`. This links the original producer to surviving conversion code. Indirect writers and visible pixel effects remain unverified. [Resampler contracts](detailed-analysis-notes.md#conditional-word-resampling-remap-004d1e60)
+
 ## Modern: load configured driver, then dispatch by type
 
 Modern `004b5a58` first invokes configuration `004b5844`, optional DirectDraw compatibility dispatch, and loader `004f84a8`, then clears `007a3a68`, `007a3a60` and `007a3a6c`, and calls `00517620`. Failures route through diagnostic helper `004b570c`; this audit does not assume that helper returns or terminates in every context.
