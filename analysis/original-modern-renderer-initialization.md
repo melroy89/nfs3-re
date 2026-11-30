@@ -24,6 +24,20 @@ Branch 3/4 invokes `004f8b50` with `SST_SLIDETECT="0"` before loading. After loa
 
 Branch 6 calls GetDesktopWindow, GetWindowDC and GetDeviceCaps with property index 12, then takes its diagnostic path when the result is signed-less-than 8 (`004b5c76..004b5c92`). These API identities were read from the original import table. It then performs additional renderer calls before the shared-looking state sequence. These operations are absent from Modern's smaller type-dispatch body, but may have counterparts elsewhere or in the DLLs.
 
+## Early Modern keeps the jump table but narrows startup selection
+
+The eleven DWORD targets at `004b5994` match in the hosted original and all five retained Modern EXEs from 1.0.0 through 1.3.1. From 1.1.0 through 1.3.1, however, the [name classifier](original-modern-environment-grid.md#where-the-horizon-off-payload-comes-from) supplies only indices 0, 1, 4 and 6 to the startup call at `004b60d6`.
+
+| Original index omitted by the classifier | Effect on this startup route |
+|---|---|
+| 2 | The software setup arm still runs for index 1. |
+| 3 | The Voodoo setup arm still runs for index 4. |
+| 5 | The dedicated Rage setup arm at `004b5bef` is no longer selected. |
+| 7, 8 | The dedicated PowerVR setup arm at `004b5d65` is no longer selected. |
+| 9, 10 | The explicit diagnostic arm at `004b5e0a` is no longer selected. |
+
+The index now selects setup policy for a configured driver, whose name is resolved separately. This verifies the loss of distinct startup arms through the ordinary classifier. It leaves runtime compatibility with external DLLs open. Reproduce by reading 44 file-backed bytes at PE RVA `0xb5994` in each archived EXE and checking the classifier stores and call described in the linked evidence.
+
 ## Modern: load configured driver, then dispatch by type
 
 Modern `004b5a58` first invokes configuration `004b5844`, optional DirectDraw compatibility dispatch, and loader `004f84a8`, then clears `007a3a68`, `007a3a60` and `007a3a6c`, and calls `00517620`. Failures route through diagnostic helper `004b570c`; this audit does not assume that helper returns or terminates in every context.

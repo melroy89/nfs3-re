@@ -764,6 +764,8 @@ Extract `nfs3.exe` with `7z x -so <archive> nfs3.exe` and compare with `objdump 
 
 The [renderer-loading comparison](original-modern-renderer-loading.md) establishes the original `004f8390` / Modern `004f84a8` correspondence: all 34 export names retain their pointer slots, while Modern adds mandatory export/null-descriptor checks, table-driven cleanup and changes local fallback/return behavior. It also traces driver-specific INI/ENV configuration. Original selection precedence, renderer DLL implementation changes and runtime acceptance remain separate work.
 
+The ordinary renderer selector in 1.1.0–1.3.1 still uses the original jump table but emits only four indices. The dedicated Rage and PowerVR startup branches therefore drop out of that route in 1.1.0. Version 1.4.0 replaces the old dispatcher with type-based setup. [Renderer setup history](original-modern-renderer-initialization.md#early-modern-keeps-the-jump-table-but-narrows-startup-selection)
+
 The cleanup follow-up distinguishes three contracts: zero-handle cleanup skips slot clearing; deferred-cleanup registration failure does not change load success; and the cached about descriptor is separate from the cleared export slots. The shared callback registry is retained between executables. For packaged DX7, the descriptor points into module-owned storage and fresh about calls reread environment overrides, so stable pointer identity alone does not justify treating queries as pure or proving cache validity across unload/reset.
 
 ## 7. Game configuration lookup
