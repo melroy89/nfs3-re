@@ -1023,8 +1023,9 @@ FINIT again and loads the word passed in AX at entry. That load
 uses the supplied word and does not recover whatever control
 word was active before the classifier call.
 
-The initializer at `004ff5dc` can publish this classification
-to `005644c1` at `004ff618`. The arithmetic check at priority 3
+The initializer at `004ff5dc` can publish this classification to two cells. It saves the classifier result into DH and DL at `004ff605..004ff609`. If byte `00567834` is zero, it writes DH to the [exception-mask helper gate](#removed-optional-startup-exception-unmasking) `005644c0` at `004ff612`, then DL to the arithmetic check's input `005644c1` at `004ff618`. If the probe's saved control-word high byte fails the comparison against 3, both values stay zero on this publication path. A nonzero initial `005644c0` bypasses the probe and these writes. The classifier wrapper and initializer at `004ff59c..004ff620` match in all 13 archived EXEs. This links the surviving exception-mask caller to the retained runtime initializer without assuming the gate's live value.
+
+The arithmetic check at priority 3
 admits classifications of at least 3. The compared bytes cover
 the classifier, its immediate caller and the initializer.
 Actual publication still depends on the initializer's gates.
