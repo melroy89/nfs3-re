@@ -894,6 +894,12 @@ To reproduce the profile inventory, list each archive with `7z l -slt` and extra
 
 The shipped renderer choice stays `ThrashDriver=nglide` in all seven root `nfs3.ini` files from 1.4.0 through 1.6.1. This makes the 1.5.3→1.6.0 change relevant even to an untouched shipped configuration. With successful nGlide setup in 1.5.3 and the flag left at 1, the frame bypasses the entry helper at `004bc692` and the exit helper at `004bc7e7`. In 1.6.0, the same configured renderer choice reaches a frame routine with unconditional `FINIT/FWAIT` at `004bc687` and a direct exit epilogue. The frame no longer tests a renderer flag. The shipped choice is separate from the EXE's missing-key fallback, documented in the [renderer loader comparison](original-modern-renderer-loading.md). Reproduce by extracting the root `nfs3.ini` from each archive and disassembling the two frame windows above. This establishes the instruction path under the stated setup conditions. Runtime precision beyond the boundary remains open.
 
+### Other x87 environment instructions survive the 1.6.0 cutover
+
+A linear disassembly census of the retained 1.5.3, 1.6.0 and 1.6.1 EXEs covers `FINIT/FNINIT`, `FLDCW`, `FSTCW/FNSTCW`, `FRSTOR`, `FSAVE/FNSAVE`, `FLDENV` and `FSTENV/FNSTENV`. Of the 47 decoded sites in 1.5.3, five disappear in 1.6.0, all inside the two former precision helpers. The other 42 match at the same addresses with the same instruction bytes. Two new `FINIT` sites bring the total to 44. Between 1.6.0 and 1.6.1 the census changes only at the application-loop reset, which moves from `004a3b4a` to `004a3ea0`.
+
+Reproduce with `objdump -d -Mintel` on each packaged EXE and compare address, opcode and instruction bytes for the listed mnemonics. This distinguishes removal of the old game-level precision helpers from the survival of local control-word loads and x87 state restores elsewhere. A surviving instruction does not establish reachability, the runtime operand, or whether the instruction changes precision as opposed to rounding or other state.
+
 ### The angle fallback uses FPATAN before any local control-word change
 
 Both pinned executables have the same complete 512-byte body at
