@@ -98,6 +98,8 @@ The caller-supplied table route survives in final DX5. Selector 105 (0x69) reach
 
 A linear `objdump -d -Mintel` scan of the two DLL members pinned in the audit finds calls to `60002a50` at `60003436` and `6000349f` in the reference and only at `6000349f` in final DX5. Thus the removal of selector 21 (0x15) eliminates the direct route that generates its own input, while selector 105 can still populate the destination from caller input. Game callers that supply selector 105, draw-time reads, computed aliases and visible effects remain unverified.
 
+The shared executable setter at `00431900` can forward selector 105 unchanged in both [EXE baselines](original-modern-state14.md). The selector arrives in EAX, is copied to ECX, and falls through the check for selector 104 at `00431924`. The default arm pushes the payload followed by ECX at `00431a89` and calls the driver slot `009ef96c`. A linear `objdump -d -Mintel` scan counted 167 direct calls to the setter and 124 calls naming the driver slot in the original, versus 164 and 116 in 1.6.1. No matching call had a literal `0x69` operand in its preceding eight output lines. This local search leaves arguments loaded farther upstream, computed selectors and calls through other registers or aliases unresolved.
+
 ## Lock failure now notifies the callback
 
 The complete `THRASH_lockwindow` body `600011d4..60001366` has62 differing bytes; its suffix from `6000123a` onward is identical. The complete unlock body `60001368..600013d0` is also identical. The change is concentrated around the surface operation and its failure branch:
