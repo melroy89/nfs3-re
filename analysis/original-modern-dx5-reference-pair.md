@@ -104,6 +104,17 @@ The shared executable setter at `00431900` can forward selector 105 unchanged in
 
 The adjacent scene-restore request for selector 104 with payload zero uses a separate cache at `00554e58`. The shared setter arm at `00431a2e..00431a4c` stores the request before dispatch on a miss. In both DX5 DLLs, selector 104 checks an unsigned payload bound of 3 at `60002c1a` and indexes the jump table at `60002af8`. Its entry zero selects the identical body at `60002c2a..60002c53`, which requests raw device states `0x13=5` and `0x14=6` through `60004f64`. The body returns its own success value without evaluating either device result. Thus this request still has the same local dispatch after the selector 21 removal. These are driver requests derived from the retained disassembly. Device acceptance remains untested.
 
+The other three entries of the 16-byte table also match. All four cases issue these two requests in order and return 1:
+
+| Payload | Entry VA | State `0x13` value | State `0x14` value |
+|---:|---|---:|---:|
+| 0 | `60002c2a` | 5 | 6 |
+| 1 | `600031f8` | 5 | 2 |
+| 2 | `60003221` | 1 | 6 |
+| 3 | `60003247` | 9 | 1 |
+
+An unsigned payload above 3 branches directly to `60002b90` and also returns 1, without either request. The bound prevents that payload from reaching the jump table. The return value therefore cannot distinguish an out-of-range no-op from an in-range case. Reproduce with `objdump -s` over `60002af8..60002b08` and the paired dispatcher disassembly in the audit.
+
 ## Lock failure now notifies the callback
 
 The complete `THRASH_lockwindow` body `600011d4..60001366` has62 differing bytes; its suffix from `6000123a` onward is identical. The complete unlock body `60001368..600013d0` is also identical. The change is concentrated around the surface operation and its failure branch:
