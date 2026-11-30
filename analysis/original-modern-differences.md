@@ -1714,6 +1714,10 @@ The [shutdown-route comparison](original-modern-renderer-lifecycle.md#gameplay-e
 
 The [historical timing comparison](original-modern-loading-timing.md#preliminary-setup-elapsed-time-enters-the-budget-in150) verifies140→150 captures an earlier baseline around artwork/input/network preparation and subtracts elapsed from the later progress budget. It also distinguishes clamp order and historical GetTickCount from final timeGetTime. MP150-031 advances to partial support; synchronization success and visible progress remain untested, and elapsed includes other preparation too.
 
+## Startup fog check added in 1.6.1
+
+The 1.6.1 common renderer initializer tries mode 4 when the selected profile opts into fog, clears the support flag if the driver returns zero, then sends a disable request. The 1.6.0 initializer already reads the profile flag but lacks those calls at the corresponding site. Final DX5 and SoftTri both return zero for the trial selector. DX8 is the only bundled profile that changed its fog opt-in at that boundary. This supports MP161-010 for the compared startup path. The generic path bypasses the check, and visual rendering remains unverified. [Startup instructions and profile comparison](original-modern-state14.md#support-producer-configuration-opt-in-followed-by-mode-trial)
+
 ## Historical DX7 fog opt-in and unchanged driver
 
 The [151/152 package and reader comparison](original-modern-renderer-loading.md#dx7-fog-opt-in-changes-in152-while-its-driver-bytes-remain-identical) verifies FogSupport0→1 for DX7 with a byte-identical110,592-byte driver, unchanged other parsed INI values and retained selected EXE reader/state contracts. The following EXE/provider follow-up extends MP152-002 beyond configuration-only evidence; the complete API107 contract and visible fog remain unresolved.
