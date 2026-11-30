@@ -185,3 +185,7 @@ race participants or registered car models.
   present.
 - No conclusion about vehicle/participant capacity, visual appearance, or
   runtime failure follows from this static normalizer audit.
+
+## Original and Modern instruction continuity
+
+The complete normalizer at `00478bb0..00478c63` (179 bytes) and projected-strip builder at `00479b90..00479ec9` (825 bytes) match the supplied original in all twelve retained Modern Patch EXEs. Reproduce by extracting each `nfs3.exe` and comparing those lengths at PE RVAs `0x78bb0` and `0x79b90`. This extends the instruction comparison from the selected table reads to both complete bodies. Changes in preparation order, input data, called routines or incoming x87 state can still affect the result. [Track-setup history](original-modern-loading-timing.md#final-executable-return-consumers)
