@@ -806,6 +806,21 @@ The PE section tables place `007a3a70` and both control-word cells (`0079f3ec`, 
 
 The final official executable has no decoded direct accesses to either former control-word cell. Its two explicit references to `007a3a70` are the adapter-index store at `004b583a` and the push at `0051765f`. The storage starts at zero in both executables, but the code assigns it different meanings. This direct-operand scan leaves computed and bulk accesses outside its coverage.
 
+### Renderer-gate references across the retained releases
+
+The direct operand census for `007a3a70` across all 13 archived EXEs separates the 1.4.0 setup rewrite from the 1.6.0 removal of the x87 gate. The six original store sites and both race-frame comparisons remain at the same addresses through 1.3.1, although the [1.1.0 selector rewrite](original-modern-renderer-initialization.md#early-modern-keeps-the-jump-table-but-narrows-startup-selection) changes which setup arms ordinary startup selects.
+
+| Modern release | Setup stores | Race-frame gate reads |
+|---|---|---|
+| 1.4.0 | `004b5c09`, `004b5d25` | `004bc689`, `004bc7e8` |
+| 1.5.0 | `004b59c9`, `004b5afb` | Same |
+| 1.5.1 | `004b59ed`, `004b5b1f` | Same |
+| 1.5.2 | `004b59fd`, `004b5b2f` | Same |
+| 1.5.3 | Same as 1.5.2 | `004bc689`, `004bc7de` |
+| 1.6.0–1.6.1 | Address reused for the adapter index | No decoded race-frame gate reads |
+
+Reproduce by extracting `nfs3.exe` from each archive and filtering decoded instructions from `objdump -d -Mintel` for the exact operand `0x7a3a70`. This tracks direct references. The active control word during a frame also depends on the selected path and intervening instructions.
+
 ### The flag becomes the adapter index in 1.6.0
 
 Packaged 1.5.2 and 1.5.3 both clear `007a3a70` at
