@@ -892,6 +892,8 @@ The retained packages from 1.4.0 through 1.5.3 declare the following types in `d
 
 To reproduce the profile inventory, list each archive with `7z l -slt` and extract each listed `thrash.ini` with `7z e -so`. To verify the intermediate 1.5.0 and 1.5.1 dispatch, read seven little-endian DWORD targets at `004b59a0` and `004b59c4`, respectively. In both tables slots 3 and 4 share the arm that sets the flag, while slots 1 and 6 take separate arms. This maps the authored defaults to the executable's setup paths. It leaves the profile actually loaded, later flag changes and the precision inside the frame unobserved.
 
+The shipped renderer choice stays `ThrashDriver=nglide` in all seven root `nfs3.ini` files from 1.4.0 through 1.6.1. This makes the 1.5.3→1.6.0 change relevant even to an untouched shipped configuration. With successful nGlide setup in 1.5.3 and the flag left at 1, the frame bypasses the entry helper at `004bc692` and the exit helper at `004bc7e7`. In 1.6.0, the same configured renderer choice reaches a frame routine with unconditional `FINIT/FWAIT` at `004bc687` and a direct exit epilogue. The frame no longer tests a renderer flag. The shipped choice is separate from the EXE's missing-key fallback, documented in the [renderer loader comparison](original-modern-renderer-loading.md). Reproduce by extracting the root `nfs3.ini` from each archive and disassembling the two frame windows above. This establishes the instruction path under the stated setup conditions. Runtime precision beyond the boundary remains open.
+
 ### The angle fallback uses FPATAN before any local control-word change
 
 Both pinned executables have the same complete 512-byte body at
