@@ -115,3 +115,11 @@ The remaining original-only call at `004955c3` is in the loading-progress region
 The relocated overlay flip was already at `00494c53` in Modern 1.0.0 and stays there through 1.3.1. Version 1.4.0 moves it three more bytes to `00494c50` and retains that site through 1.6.1. The historical tail keeps the font calls followed by flush and flip, so the move is part of the overlay rewrite rather than another removed flip. Reproduce by extracting the twelve `nfs3.exe` members and scanning `objdump -d -Mintel` for the call naming `009ef940` in the `00494c00` page. [Overlay history](original-modern-pending-overlay.md)
 
 The mode-application helper first appears in retained 1.5.2. Earlier builds through 1.5.1 retain all five original slot-call addresses. In 1.5.2 the caller flips at `004beef0` and calls helper `004bef9f` before the mode request and again on exit. The helper flips at `004befbc` and `004befc8`. In 1.5.3 and 1.6.0 it moves to `004bef8f` and keeps the two calls, now at `004befac` and `004befb8`. The final addresses are listed above. A scan of the twelve archived EXEs for calls naming `009ef940` in the mode-application region reproduces this sequence.
+
+| Executable releases | Explicit calls to page-flip slot | Change at the boundary |
+|---|---:|---|
+| Original and 1.0.0–1.3.1 | 21 | The loading-overlay call relocates in 1.0.0 |
+| 1.4.0–1.5.1 | 19 | Two calls disappear, one in loading progress and one in replay screenshot capture. The overlay call moves again. |
+| 1.5.2–1.6.1 | 17 | Five mode-application sites become three through a shared helper. |
+
+The address-set comparisons at 1.3.1→1.4.0 and 1.5.1→1.5.2 show no other differences in calls naming this slot. The count is from the executable disassembly and excludes indirect aliases.
