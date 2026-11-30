@@ -72,6 +72,10 @@ Reference failure then jumps directly to frame cleanup at `600037c6`, omitting c
 
 The callback now sees restored EBX/ESI/EDI on the successful path, whereas the reference callback was invoked before those POPs. Full machine-state equivalence is not claimed: callback register assumptions, incidental EAX/flags and transitive clobbers require their own contract. The successful drawing/copy instructions and subsequent frame cleanup remain byte-identical. No retry or guaranteed visible recovery is introduced by this local edit.
 
+### Both failure notifications first appear in 1.5.1
+
+The complete lock envelope `60003530..600036d0` and page-flip envelope `60003750..60003890` match the hosted reference through 1.5.0. Both switch in 1.5.1 and then match the final DLL in every retained archive. Compare the extracted software members above with `objdump -s` over those two ranges, which includes the reused padding in the lock envelope. This dates the callback balancing separately from the 1.6.1 change to the fog-command return.
+
 ## Complete shared-code difference accounting
 
 The script asserts that all44 differing bytes in the shared code-section extent belong to exactly one reviewed cluster, with no unassigned bytes or overlaps:
