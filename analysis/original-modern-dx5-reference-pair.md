@@ -115,6 +115,10 @@ The other three entries of the 16-byte table also match. All four cases issue th
 
 An unsigned payload above 3 branches directly to `60002b90` and also returns 1, without either request. The bound prevents that payload from reaching the jump table. The return value therefore cannot distinguish an out-of-range no-op from an in-range case. Reproduce with `objdump -s` over `60002af8..60002b08` and the paired dispatcher disassembly in the audit.
 
+### DX5 retains its page-flip path
+
+The reference and final DX5 DLLs have matching instruction bytes in the exported `THRASH_pageflip@0` entry at `60001144..60001180` and its tail target at `60004fb4..600050fe`. The entry checks pending-work cells before tail-jumping to the same implementation in both builds. That implementation keeps both device-call routes and returns 1 on a zero device result. This comparison localizes the inspected failure-notification change to the lock export for these DX5 entry bodies. SoftTri separately changed its page-flip body in 1.5.1. The DX5 comparison covers the entry and tail, and leaves transitive helpers and actual device behavior open. [SoftTri page-flip comparison](original-modern-software-reference-pair.md#page-flip-failure-reaches-a-shared-notification-tail)
+
 ## Lock failure now notifies the callback
 
 The complete `THRASH_lockwindow` body `600011d4..60001366` has62 differing bytes; its suffix from `6000123a` onward is identical. The complete unlock body `60001368..600013d0` is also identical. The change is concentrated around the surface operation and its failure branch:
