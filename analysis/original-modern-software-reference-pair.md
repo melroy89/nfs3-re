@@ -41,6 +41,8 @@ The bounded setup span `600026f6..600027ac` is identical across both DLLs. It pu
 
 The callback's special640/800 handling, table stride28h and capacity calculation remain in the captured body. Other producers/consumers, allocation success, callback order and later changes to records are not exhaustively established. Complete `THRASH_about` body `60002330..60002412` (226 bytes) is also identical; its equality does not imply identical initialized mode data.
 
+The exported `THRASH_about` body also matches across every retained release from 1.0.0 through 1.6.1. It returns descriptor `60040010`, writes 9 at descriptor+0x2c and publishes the file-backed pointer `6003e004` at +0x30. Those fields are distinct from the enumerated mode count and table pointer at `6004004c` and `60040050`. The selected mode-table consumer at `600027f0` loads `60040050`, adds 40 times the supplied index, and reads the selected record. Thus the dynamic enumeration changes affect the table used inside the DLL even though the exported about descriptor initializer stays byte-identical. The exact public mode-selection chain and lifetime of the table remain open. Reproduce with `objdump -s` over `60002330..60002412` on the archived software members and disassemble the table access at `600027f7..60002815`.
+
 ## State21 now rejects instead of returning no-op success
 
 The complete `THRASH_setstate` body `600030c0..600033ef` is815 bytes. Its sole changed interval is the six bytes at `600031ac..600031b2`. The retained comparison tree reaches this branch with selector>=15h and preserved flags from `CMP EAX,15h`; the JBE therefore selects equality only, decimal state21.
