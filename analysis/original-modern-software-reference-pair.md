@@ -92,7 +92,7 @@ This accounts for all nine maximal differing-byte intervals in the original map.
 
 ## Claim correspondence and remaining work
 
-**MP100-067 receives partial static support:** final software callback filters raw input depth to16 and selected retained seeds use16. The reference/final comparison does not date this to1.0.0, authenticate pristine retail, validate all table writers or establish actual enumerated/rendered results.
+**MP100-067 receives partial static support:** final software callback filters raw input depth to16 and selected retained seeds use16. The hosted reference permits non-16-bit input to reach its classifier. The first retained Modern package, 1.0.0, already has the raw-16-only guard at `60002494`, and all later retained builds keep it. The complete callback groups into three byte patterns: hosted reference, 1.0.0–1.4.0, and 1.5.0–1.6.1. The 1.5.0 edit replaces a redundant `MOV ESI,16` after the guard and replaces the separate height check with the GetSystemInfo route discussed below. Reproduce with the extracted members listed above and `objdump -s --start-address=0x60002480 --stop-address=0x60002580`. Retail provenance, all table writers and actual enumerated or rendered results remain unverified.
 
 The nine code intervals are retained in full and assigned to the four reviewed clusters above. Local byte/control-flow accounting is complete for this shared code extent. The follow-ups below identify the debug carrier and version resource; complete header/resource/debug interpretation, runtime consequences, callback/ABI contracts and display acceptance remain open. This does not complete the EXE comparison or authenticate a retail baseline.
 
