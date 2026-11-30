@@ -900,6 +900,8 @@ A linear disassembly census of the retained 1.5.3, 1.6.0 and 1.6.1 EXEs covers `
 
 Reproduce with `objdump -d -Mintel` on each packaged EXE and compare address, opcode and instruction bytes for the listed mnemonics. This distinguishes removal of the old game-level precision helpers from the survival of local control-word loads and x87 state restores elsewhere. A surviving instruction does not establish reachability, the runtime operand, or whether the instruction changes precision as opposed to rounding or other state.
 
+One surviving control-word helper, `004f7c90..004f7cdc`, can replace arbitrary masked bits. When byte `005644c0` is nonzero, it reads the current word. With nonzero EDX it loads `(old & ~EDX) | (EAX & EDX)` and returns the resulting word. A zero EDX only reads the word. With the byte gate clear it returns zero without touching x87. The only decoded direct caller, at `005262d5`, supplies EAX=0 and EDX=`0x009f`. That mask leaves precision-control bits 8–9 and rounding-control bits 10–11 intact. The helper and the caller setup at `005262c9..005262da` match byte for byte across all 13 retained EXEs. Reproduce by comparing both half-open PE VA ranges and filtering decoded direct calls to `0x4f7c90`. This accounts for one retained `FLDCW` at `004f7cc4`. Indirect callers and the runtime byte gate remain outside the census.
+
 ### The angle fallback uses FPATAN before any local control-word change
 
 Both pinned executables have the same complete 512-byte body at
