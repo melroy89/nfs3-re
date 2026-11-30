@@ -302,3 +302,7 @@ At the 1.3.1 → 1.4.0 boundary, the neighbouring calls distinguish the two earl
 The late call at `004a3566` with immediate bits `0x42c76666` (about 99.7%) also disappears. The call to `00422cf0` remains, but moves from immediately before the 99.8% submission in 1.3.1 to immediately after it in 1.4.0 (`004a3524` submits progress and `004a3529` calls `00422cf0`). Thus 1.4.0 both removes a submission and changes which side of the remaining submission that work runs on. The visible progress and timing impact remain unmeasured.
 
 For this two-build comparison, extract `nfs3.exe` from the retained 1.3.1 and 1.4.0 archives. Their executable SHA-256 values are respectively `199aa49dc76e7a2549949760b3d00d9118340a288cc77d4642c4a4d37c9a4664` and `7cfecaac5e78dcbd8de059ea4e25bee1922c37df867e4d794c9b05960984d80d`. Use the disassembly window above to compare neighbouring call targets as well as the immediate progress arguments.
+
+### The estimator formula is retained from 1.4.0
+
+Across the seven retained releases from 1.4.0 through 1.6.1, the 143-byte estimator at `00490134..004901c3` differs only in the relative displacement of its clock call at `0049013c`. That call targets `004b56d0` in 1.4.0, `004f1ea0` in 1.5.0–1.5.2 and `004f2790` in 1.5.3–1.6.1. The last group is identical over all 143 bytes. Reproduce by extracting each `nfs3.exe` and reading PE RVA `0x90134` for 143 bytes. This dates the final estimator’s arithmetic and branches to 1.4.0. Clock implementation and incoming x87 state can still affect the result.
