@@ -1714,6 +1714,10 @@ The [shutdown-route comparison](original-modern-renderer-lifecycle.md#gameplay-e
 
 The [historical timing comparison](original-modern-loading-timing.md#preliminary-setup-elapsed-time-enters-the-budget-in150) verifies140→150 captures an earlier baseline around artwork/input/network preparation and subtracts elapsed from the later progress budget. It also distinguishes clamp order and historical GetTickCount from final timeGetTime. MP150-031 advances to partial support; synchronization success and visible progress remain untested, and elapsed includes other preparation too.
 
+## SoftTri display-mode changes across releases
+
+Modern Patch 1.0.0 is the first retained package to filter SoftTri mode enumeration to 16-bit input. Version 1.5.0 replaces the generic height check with a page-size-based insertion limit tied to the table allocation. The two reserved resolution rows still bypass that limit. Version 1.5.1 adds missing follow-up notifications on lock and page-flip failures. Version 1.6.1 changes the fog command from a successful no-op to an explicit rejection. These dates come from the packaged DLLs. Actual mode lists, rendering and failure recovery remain untested. [SoftTri comparison and reproduction](original-modern-software-reference-pair.md)
+
 ## Startup fog check added in 1.6.1
 
 The 1.6.1 common renderer initializer tries mode 4 when the selected profile opts into fog, clears the support flag if the driver returns zero, then sends a disable request. The 1.6.0 initializer already reads the profile flag but lacks those calls at the corresponding site. Final DX5 and SoftTri both return zero for the trial selector. DX8 is the only bundled profile that changed its fog opt-in at that boundary. This supports MP161-010 for the compared startup path. The generic path bypasses the check, and visual rendering remains unverified. [Startup instructions and profile comparison](original-modern-state14.md#support-producer-configuration-opt-in-followed-by-mode-trial)
