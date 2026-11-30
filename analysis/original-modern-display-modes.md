@@ -44,6 +44,19 @@ For positive dimensions with fitting products, the retained gate is equivalent t
 
 Modern removes this particular fixed-budget test and uses the same address0055fed0 for a different [border-thickness value](original-modern-border-geometry.md). Preserve separate version-specific meanings. This closes the specific producer-linkage omission in the earlier report; it does not establish every field writer, driver allocation success or visible resolution support.
 
+### When the budget field was retired and reused
+
+A direct-operand census across the 13 archived executables separates three changes to `0055fed0`.
+
+| Retained EXEs | Decoded direct references |
+|---|---|
+| Hosted original | Five setup stores listed above and the admission read at `004bee1f`. |
+| Modern 1.0.0–1.3.1 | The same five store sites remain in the binary. The admission read is gone from 1.0.0 onward. Some of the old stores are on [setup arms no longer selected by ordinary startup](original-modern-renderer-initialization.md#early-modern-keeps-the-jump-table-but-narrows-startup-selection). |
+| Modern 1.4.0–1.5.3 | No decoded direct references. |
+| Modern 1.6.0–1.6.1 | Reads at `0047f67b`, `0047f98d` and `004be759`, plus the border-thickness write at `0047f9b6`. [Border arithmetic and updater](original-modern-border-geometry.md) |
+
+Reproduce by extracting each archived `nfs3.exe`, running `objdump -d -Mintel` and filtering for the exact operand text `0x55fed0`. This dates removal of the budget consumer to 1.0.0, removal of the remaining direct stores to 1.4.0, and visible reuse of the address to 1.6.0. The census covers decoded direct operands. Indirect accesses and actual display-mode acceptance remain outside it.
+
 ## 2. Callback interface changes
 
 Original enumeration invokes the callback with EAX=index, EDX=width, EBX=height, ECX=depth and one stack DWORD derived from `record+0x18 >= 2`. Original `00448210` consumes those values and ends with `RET 4`.
