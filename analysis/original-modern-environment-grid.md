@@ -133,3 +133,5 @@ for archive in archives[1:-1]:
 assert rows[archives[-1].name] == cutover
 print("Verified three routine histories across 13 archives.")
 ```
+
+The 369-byte span at `00479500..00479671` matches the supplied original in every retained release through 1.4.0. Every retained release from 1.5.0 through 1.6.1 differs from the original only at `0047954f`, the byte that reduces the offset multiplier to 3.5. Reproduce by comparing 369 file-backed bytes at PE RVA `0x79500` in each extracted executable. The [asset comparison](setup-normalizer-gameplay-domain.md#local-horizon-assets-match-the-backup) separately found identical installed and backup horizon files and no loose horizon files in the patch archives. This isolates the verified offset change to executable code. It leaves attribution of the visible Wide edge fix conditional on a controlled rendering comparison.
