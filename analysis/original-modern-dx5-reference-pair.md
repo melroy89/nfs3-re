@@ -94,7 +94,9 @@ The generator, expander and numeric state adapter remain byte-identical in their
 
 The adapter prepares an object if needed, optionally calls a pending-work helper, and invokes object `[60010f48]` vtable offset5ch with the numeric state/value. It returns1 only when that indirect call returns zero, otherwise0. The reference selector15h tails discard this result and return their own1. Therefore the original exported success return does not by itself prove device acceptance. The complete object/interface provenance and subordinate helper contracts remain open.
 
-This removes **one caller route** to retained table helpers and state writes. It does not prove all such calls, table consumers, fog effects or other rendering paths disappeared. Caller use, side effects through aliases and actual rendering remain untested. No release-note claim is promoted solely from this numeric-selector finding.
+The caller-supplied table route survives in final DX5. Selector 105 (0x69) reaches `60003498` in both DLLs through the comparison at `60002c08` and the equality branch at `60002d4f`. This arm passes the selector payload as a source pointer in EAX and the zero-filled table at `600128b0` as the destination in EDX. The expander writes 256 bytes for a valid source and leaves the destination untouched for a null source. The dispatcher returns its own success value in either case. The same route is documented in the [1.0.0 Direct3D driver](original-modern-state14.md#historical-lightbeams-key-controls-this-setters-admission).
+
+A linear `objdump -d -Mintel` scan of the two DLL members pinned in the audit finds calls to `60002a50` at `60003436` and `6000349f` in the reference and only at `6000349f` in final DX5. Thus the removal of selector 21 (0x15) eliminates the direct route that generates its own input, while selector 105 can still populate the destination from caller input. Game callers that supply selector 105, draw-time reads, computed aliases and visible effects remain unverified.
 
 ## Lock failure now notifies the callback
 
