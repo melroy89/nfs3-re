@@ -49,6 +49,8 @@ Reference branches to `600030eb`, returning1 without applying this state. Modern
 
 The EXE's [fog-support trial](original-modern-state14.md#support-producer-configuration-opt-in-followed-by-mode-trial) calls state21/value4 and clears its support flag on return0. Thus, **if this software DLL is bound and the common trial route runs**, Modern's changed return can reject that opt-in rather than report no-op success. This is a conditional consumer consequence, not proof of actual driver/configuration selection or blanket absence of visual fog. Do not confuse decimal21 with decimal15: the machine comparison literal is15h.
 
+The retained packages date this branch change to 1.6.1. Every Modern release from 1.0.0 through 1.6.0 uses the same six-byte branch to `600030eb` as the hosted reference. In 1.6.1, the branch redirects selector 21 to the zero-return tail. To reproduce, extract root `softtria.dll` for the reference and 1.0.0, root `softtri.dll` for 1.1.0, `drivers/softtri/softtri.dll` for 1.2.0–1.3.1, and `drivers/softtri/softtria.dll` from 1.4.0 onward. Inspect `600031ac..600031b2` with `objdump -d -Mintel`. The 1.6.0 member hashes to `03489f1c6ab5511327e4adbaed06456554e68e8a512a5ca5c1562733afa2b51c`. This dates the explicit rejection alongside the executable’s new startup trial.
+
 ## Lock failure gains callback0 notification
 
 The paired lock envelope `60003530..600036d0` is416 bytes. Its reference body ends at `600036c1`; Modern reuses the following original alignment bytes for a new failure tail. The byte accounting explicitly includes this reused padding rather than inventing a larger original function body.
