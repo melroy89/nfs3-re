@@ -492,6 +492,8 @@ Version1.5.2 adds helper`00431c34..00431c4d`: if support`007a3a54` is nonzero, i
 
 Retained scene-state restore`00431b40..00431bb4` later supplies selector15h with effective gate`007a3a64` at`00431b89..00431b99`. Its116-byte body and the409-byte cached-state dispatcher match151/152/final. Thus ordinary intersecting1 inputs change the subsequent state payload **4→1**, while an earlier supported-only setup still requests4. Off/unsupported contexts can still yield0. The cache can suppress repeated provider calls; a source request is not proof that the driver is called on every invocation.
 
+A linear `objdump -d -Mintel` scan finds one direct call to the mode-setup helper in each retained EXE from 1.5.2 through 1.6.1, always at `004c4e64`. That caller jumps to `004c4e75` and replaces EAX without inspecting the helper result. The cached setter compares and stores the request in `00554e5c` before driver dispatch, so a rejected mode 4 can still leave 4 cached on this path. In 1.6.1 the separate startup fog trial calls the driver slot directly and reads the return before proceeding. The startup trial therefore avoids the cached setter’s repeat suppression and uses rejection to clear support. This comparison covers those two call paths and leaves indirect callers and intervening cache writes open.
+
 ### The unchanged DX7 dispatcher gives those payloads different meanings
 
 In the pinned identical DX7 DLL, export`_THRASH_setstate@8` enters`60003ca0`. Its low-selector dispatch maps15h through byte table`60006aec` index19 and DWORD table`60006a34` to`60004c44`. The retained raw provider branches distinguish:
