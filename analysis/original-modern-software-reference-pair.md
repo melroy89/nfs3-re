@@ -132,6 +132,8 @@ The old callback reads the corresponding stack DWORD without this local GetSyste
 
 The concrete MP150-038 mechanism is now supported by allocation and callback-registration evidence as well as the complete19-byte code delta. The unspecified visible bug symptom still has no runtime reproduction. No target, allocator or graphics instructions were executed.
 
+The two fixed-size cases bypass the page-size query and generic count comparison. A recognized 640×480 input selects table offset `0x28` at `600024cd`, and 800×600 selects offset `0x50` at `6000252c`. Both overwrite their reserved row without incrementing the count. All successful insertion paths converge at `600024d6`, writing seven DWORDs at offsets `0x00` through `0x18`: width, height, stored depth, classifier, 1, 2 and 0. The final 12 bytes of the 40-byte stride are outside this write block. Thus the generic bound governs new rows, while the fixed cases depend on the setup allocation and seeds. These offsets describe the callback’s local writes and leave the full row type and lifetime open.
+
 ### SoftTri non-code ledger: equal data, changed relocations and debug overlay
 
 The same expanded [SoftTri audit](evidence/audits/softtri-mode-fix-history.json) now records the following reference/final PE boundaries independently of the44-byte code delta:
