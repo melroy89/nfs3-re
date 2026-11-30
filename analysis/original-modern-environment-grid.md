@@ -171,3 +171,18 @@ In both retained DX7 drivers, `_THRASH_setstate@8` masks the selector to its low
 The DX7 payload-2 fallback still issues three state requests before returning zero. The handler ignores individual adapter results. The return-1 paths also call `60001e70` with the original selector and payload before returning. The DX5 handler above treats the payload as zero versus nonzero, while DX7 distinguishes 0, 1 and 2 and applies additional guards.
 
 Reproduce by comparing the two [hash-pinned DX7 package members](original-modern-state14.md#coupled-state21-fog-mode-and-enable-policy-in-dx7) at PE RVA ranges `3ca0..3d64`, `5092..518c`, `5dcf..5ddf`, `6a14..6a33`, `6a44..6a48`, `6af0..6af1` and `8a10..8a47` (hex, end exclusive). All seven spans match byte for byte. This establishes identical dispatch and request code over this release boundary. Live device acceptance, the payload selected by an actual Horizon Off frame, and whether that request bypasses the game-side cache remain unverified.
+
+### Where the Horizon Off payload comes from
+
+The retained type-5 command copies a renderer-state DWORD, so Horizon Detail Off does not itself select depth payload 0. The decoded direct stores to `007a3a60` have these inputs:
+
+| Source | Hosted original | Modern 1.6.1 |
+|---|---|---|
+| Renderer setup clears the DWORD | `004b5a7d` | `004b5a99` |
+| Renderer setup writes 1 | `004b5bc5`, `004b5c45`, `004b5d34` | `004b5b19`, `004b5b82` |
+| Renderer setup writes 2 | `004b5db4`, after a direct selector-4 request with payload 2 | No decoded direct literal-2 store |
+| Shared state refresh at `00431b40` | Copies `007a3a68` when `006fbc34` is nonzero, otherwise writes 0 | Same instruction bytes and rule |
+
+A display-mode path also changes the refresh source `007a3a68`. The original at `004bf085..004bf0b1` normalizes the local at `[ebp-4]` to 0 or 1, stores it there and forwards that result to the selector-4 setter. Modern 1.6.1 computes a 0/1 local with signed `2 <= [esi+0x18]` at `004bef02..004bef10`. After a successful display call at `004bef24`, it publishes the local to `007a3a68` and forwards it to the same setter at `004bef42`.
+
+Reproduce with `objdump -d -Mintel` on the hosted original and packaged 1.6.1 EXEs. Filter decoded operands for `0x7a3a60` and `0x7a3a68`, then inspect each store's incoming value. This establishes a startup producer for payload 2 in the hosted original that the final setup lacks. The direct-store census cannot rule out indirect writes, and the observed payload still depends on the renderer branch and the last refresh before command allocation.
