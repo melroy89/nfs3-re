@@ -880,6 +880,18 @@ to different frame-boundary policies when loading and renderer
 initialization succeed. Other producers of bit 3 and runtime
 control words remain unverified.
 
+### Shipped renderer profiles and the race-frame bypass
+
+The retained packages from 1.4.0 through 1.5.3 declare the following types in `drivers/*/thrash.ini`. The five archive listings contain 39 such files in total.
+
+| Shipped profiles | Declared type | Local setup result if initialization succeeds |
+|---|---|---|
+| dgVoodoo, Glide3x, nGlide | `voodoo` | Sets the race-frame bypass flag to 1. |
+| DX5, DX6, DX8 and DX7 (DX7 appears from 1.5.0) | `d3d` | Leaves the flag at the setup clear of 0. |
+| SoftTri | `software` | Leaves the flag at the setup clear of 0. |
+
+To reproduce the profile inventory, list each archive with `7z l -slt` and extract each listed `thrash.ini` with `7z e -so`. To verify the intermediate 1.5.0 and 1.5.1 dispatch, read seven little-endian DWORD targets at `004b59a0` and `004b59c4`, respectively. In both tables slots 3 and 4 share the arm that sets the flag, while slots 1 and 6 take separate arms. This maps the authored defaults to the executable's setup paths. It leaves the profile actually loaded, later flag changes and the precision inside the frame unobserved.
+
 ### The angle fallback uses FPATAN before any local control-word change
 
 Both pinned executables have the same complete 512-byte body at
