@@ -100,6 +100,8 @@ Original’s same span has no recomputation call. At `0044b346` it instead loads
 
 This places recomputation after the inspected descriptor initialization/transition work, as well as at scene-render entry. The two observed routes can refresh the cached admission value at different points in the menu/race lifecycle. Complete transition coverage, indirect calls and every writer of the three source globals remain unresolved. No menu transition or sound was executed.
 
+Both call sites first share the contextual calculation in 1.5.0. In 1.5.0 and 1.5.1, `0044b346` and `004bc16d` call `00431c20`, which converts a nonzero intersection to mode value 4. Both calls move together to `00431c1c` in 1.5.2. The new 23-byte helper stores the raw intersection, and its instructions and the two call targets match in 1.5.2, 1.5.3, 1.6.0 and 1.6.1. This dates the change from a mode request to an enable value for both call paths. Reproduce with `objdump -d -Mintel` on the retained EXEs at the addresses above. The later startup trial changes one of the inputs to this calculation. [Separate mode and enable requests in 1.5.2](original-modern-renderer-loading.md#fog-formula-setup-separates-from-ordinary-enable-state-in152)
+
 ## Coupled state21: fog mode and enable policy in DX7
 
 The audit now resolves selector21 through the same driver dispatch tables to **`60004c44`**, retaining its case through exclusive`60004df4`. This identifies the state reapplied by the game’s cached setter after state14 changes.
