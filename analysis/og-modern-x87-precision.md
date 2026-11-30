@@ -821,6 +821,8 @@ The direct operand census for `007a3a70` across all 13 archived EXEs separates t
 
 Reproduce by extracting `nfs3.exe` from each archive and filtering decoded instructions from `objdump -d -Mintel` for the exact operand `0x7a3a70`. This tracks direct references. The active control word during a frame also depends on the selected path and intervening instructions.
 
+The instruction bytes further distinguish the changes. The paired windows at `004bc689..004bc69f` and `004bc7de..004bc818` match the original through 1.4.0. In 1.5.0 through 1.5.2, jumps skip the old `EAX=3` state-call sequences at the entry and exit, while the guarded x87 spans `004bc689..004bc69d` and `004bc7e8..004bc818` remain byte-identical to the original. In 1.5.3 the guarded paths call the factored control-word helpers. From 1.6.0 onward the two windows match final, where the guarded inline sequences are gone. Compare file-backed bytes in those half-open VA ranges across the same archives. This separates removal of the old state calls in 1.5.0 from the later precision-policy changes.
+
 ### The flag becomes the adapter index in 1.6.0
 
 Packaged 1.5.2 and 1.5.3 both clear `007a3a70` at
