@@ -92,6 +92,12 @@ Paired scene-render prefix **`004bc160..004bc176`** establishes a changed produc
 
 Together with disabled-state cleanup, this connects the setter policy to a concrete changing admission producer. It does not prove every caller first runs this producer or that the three inputs are normalized0/1 in all modes. No runtime scene, menu option or renderer state was changed.
 
+### The scene-state restore sequence stays intact
+
+The complete 116-byte routine at `00431b40..00431bb4` matches the supplied original in all twelve retained Modern EXEs from 1.0.0 through 1.6.1. It calls `004c7a60` and resets the state cache at `00431b65`. It then requests, in order, selector 4 with the value at `007a3a60`, selector 13 with 1, selector 21 with `007a3a64`, selector 104 with 0, and selector 2 with 0. The branch at `00431b4c` supplies `007a3a60` with zero if `006fbc34` is zero, otherwise with the value at `007a3a68`. The routine continues to selectors 104 and 2 regardless of the fog-request return. The unchanged sequence can therefore send different values to different providers across releases as the admission producer and the drivers change.
+
+Reproduce with `objdump -d -Mintel --start-address=0x431b40 --stop-address=0x431bb4` on the original and each retained `nfs3.exe`. The checked span covers the restore routine itself. The helper at `004c7a60`, indirect driver responses and runtime ordering outside the routine are separate.
+
 ## Frontend transition also refreshes admission
 
 The other decoded direct call to Modern recomputation is **`0044b346`**, in the frontend transition loop. Paired span **`0044b316..0044b360`** is retained in the audit. It invokes active descriptor initialization **`0044ab40`**, optionally invokes **`0044a0c0`**, normalizes a nonzero local result to3, then Modern refreshes fog admission before issuing the existing sound request. The [slideshow transition investigation](original-modern-slideshow-navigation.md) documents how this path is reached and why active/pending descriptors matter.
