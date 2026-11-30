@@ -155,3 +155,19 @@ The command walker dispatches type 5 through slot `005f0794` at `00434979`. The 
 In the hosted reference and final DX5 drivers, selector 4 takes the same branch at `60002f8c`. Payload zero requests device states `0x0e=0`, `0x07=0` and `0x17=8`. A nonzero payload branches to `60003141` and requests `0x0e=1`, `0x07=1` and `0x17=4`. Both issue the three requests through `60004f64` and return their local success value without testing each request result. This resolves the DX5 device-state requests behind the retained Horizon Off command when the executable forwards it. Device acceptance and other backends remain outside this check. [Paired DX5 dispatcher disassembly](evidence/audits/dx5-reference-final.json)
 
 Both selector-4 arms and the state adapter match the hosted reference in all twelve retained DX5 drivers. Verify bytes at RVAs `0x2f81..0x2fc6`, `0x3141..0x3173` and `0x4f64..0x4fb4` in the archived DX5 members. The legacy Direct3D declarations identify the requested state IDs as depth writes (14), depth buffering (7) and depth comparison function (23). The verified command therefore reaches the same depth-state request code throughout the retained DX5 history. [Microsoft legacy Direct3D declarations](https://github.com/microsoft/win32metadata/blob/main/generation/WinSDK/RecompiledIdlHeaders/um/d3dtypes.h)
+
+### DX7 depth-state requests in 1.6.0 and 1.6.1
+
+In both retained DX7 drivers, `_THRASH_setstate@8` masks the selector to its low WORD, maps 4 to index 4 via the byte table at `60006aec`, and dispatches through `60006a44` to `60005092`. A zero DWORD at `6005aaf4` causes an immediate zero return. Otherwise the payload controls the ordered requests below. The comparison value **C** is the DWORD read from `600170d4`.
+
+| Payload | Ordered Direct3D state requests through `60008a10` | Handler return |
+|---|---|---|
+| 0 | Depth writes 0, depth buffering 0 unless `[60058d78] == 13`, depth comparison 8 | 1 |
+| 1 | Depth writes 1, depth buffering 1, depth comparison C | 1 |
+| 2, `[6005ab08] != 0` | Depth buffering 1, depth writes 1, depth comparison C, depth buffering 2 | 1 |
+| 2, `[6005ab08] == 0` | Depth writes 1, depth buffering 1, depth comparison C | 0 |
+| Other | None | 0 |
+
+The DX7 payload-2 fallback still issues three state requests before returning zero. The handler ignores individual adapter results. The return-1 paths also call `60001e70` with the original selector and payload before returning. The DX5 handler above treats the payload as zero versus nonzero, while DX7 distinguishes 0, 1 and 2 and applies additional guards.
+
+Reproduce by comparing the two [hash-pinned DX7 package members](original-modern-state14.md#coupled-state21-fog-mode-and-enable-policy-in-dx7) at PE RVA ranges `3ca0..3d64`, `5092..518c`, `5dcf..5ddf`, `6a14..6a33`, `6a44..6a48`, `6af0..6af1` and `8a10..8a47` (hex, end exclusive). All seven spans match byte for byte. This establishes identical dispatch and request code over this release boundary. Live device acceptance, the payload selected by an actual Horizon Off frame, and whether that request bypasses the game-side cache remain unverified.
