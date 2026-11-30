@@ -38,6 +38,12 @@ The eleven DWORD targets at `004b5994` match in the hosted original and all five
 
 The index now selects setup policy for a configured driver, whose name is resolved separately. This verifies the loss of distinct startup arms through the ordinary classifier. It leaves runtime compatibility with external DLLs open. Reproduce by reading 44 file-backed bytes at PE RVA `0xb5994` in each archived EXE and checking the classifier stores and call described in the linked evidence.
 
+### What the dedicated Rage setup did
+
+In the hosted original, selector 5 sets `007a3a6c=1` at `004b5bfa` before invoking the loader wrapper. If setup proceeds, it sends ordered selector/payload pairs `(10,2)`, `(4,1)`, `(6,1)` and `(2,0)` through slot `009ef96c`, with a call through `009ef970` between the first two requests. It sets `007a3a68` and `007a3a60` to 1 before the selector-6 request, then clears `007a3a64` and sets the [display-mode budget input](original-modern-display-modes.md) `0055fed0` to 2 MiB.
+
+The entire 135-byte arm at `004b5bef..004b5c76` matches in the hosted original and 1.0.0. In 1.1.0 the arm changes its name-loading setup but retains the identical request and store tail at `004b5c1d..004b5c76`. In 1.2.0 through 1.3.1 the arm skips the local loader call at `004b5c00` and the clear at `004b5c62`, while preserving the requests and 2 MiB store. These later instructions remain outside the ordinary startup selector's output range. Compare those file-backed spans in the archived EXEs, then disassemble the changed arm from `004b5bef`. This records the original setup recipe and dates which parts remain in the executable. Actual device state and whether another setup path issues equivalent requests are separate questions.
+
 ## Modern: load configured driver, then dispatch by type
 
 Modern `004b5a58` first invokes configuration `004b5844`, optional DirectDraw compatibility dispatch, and loader `004f84a8`, then clears `007a3a68`, `007a3a60` and `007a3a6c`, and calls `00517620`. Failures route through diagnostic helper `004b570c`; this audit does not assume that helper returns or terminates in every context.
