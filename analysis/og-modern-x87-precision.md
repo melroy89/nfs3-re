@@ -806,6 +806,19 @@ The PE section tables place `007a3a70` and both control-word cells (`0079f3ec`, 
 
 The final official executable has no decoded direct accesses to either former control-word cell. Its two explicit references to `007a3a70` are the adapter-index store at `004b583a` and the push at `0051765f`. The storage starts at zero in both executables, but the code assigns it different meanings. This direct-operand scan leaves computed and bulk accesses outside its coverage.
 
+### The generic renderer route changes its x87 gate in 1.4.0
+
+From 1.1.0 through 1.3.1, ordinary startup classifies the configured renderer name before calling the inherited setup dispatcher. The table follows the classifier output to the local flag write or to the common zero clear.
+
+| Normalized leading byte | Setup index | Value after successful local setup |
+|---|---:|---|
+| `s` | 1 | 0. The store at `004b5aaa` uses ECX, cleared before the preserving helper `00431c50`. |
+| `v` | 4 | 1. The store at `004b5bdb` uses ESI, loaded with 1 at `004b5bb4` before the renderer calls. |
+| `d` | 6 | 0. The branch retains the dispatcher clear at `004b59d7`. |
+| Other | 0 | 1. The generic path retains the literal store at `004b5a16` after the setup status check. |
+
+The last row applies to the configured driver on the generic setup route. Selector 0 previously took its name from the original `nulla.dll` table entry. In 1.4.0 the classification instead reads the renderer profile's type. Generic type produces mask `01h` and returns from setup after the clear at `004b5c09`. The ordinary `v` type still sets the flag at `004b5d25`. Thus a successful generic setup changes from bypassing the two race-frame control-word transitions to permitting them, if the flag retains its setup value. This comparison concerns generic paths under each version's classifier. It does not establish that a particular external DLL takes those paths in both versions. [Early filename classifier](original-modern-renderer-initialization.md#early-modern-keeps-the-jump-table-but-narrows-startup-selection) · [1.4.0 type dispatcher](original-modern-renderer-lifecycle.md#version-140-renderer-type-setup-after-display-selection)
+
 ### Renderer-gate references across the retained releases
 
 The direct operand census for `007a3a70` across all 13 archived EXEs separates the 1.4.0 setup rewrite from the 1.6.0 removal of the x87 gate. The six original store sites and both race-frame comparisons remain at the same addresses through 1.3.1, although the [1.1.0 selector rewrite](original-modern-renderer-initialization.md#early-modern-keeps-the-jump-table-but-narrows-startup-selection) changes which setup arms ordinary startup selects.
