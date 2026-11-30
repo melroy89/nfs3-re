@@ -166,6 +166,8 @@ rendering feature name.
 | Modern 1.5.0–1.6.0 | `00470ad4 CALL 00472158` | Gate can replace the input prior to the inline scaling |
 | Final Modern1.6.1 | `00470ad0 CMP DWORD[007a3a64],0` | Delegates to scaled helper; disabled cache-reset branch |
 
+In the supplied original, the [numeric renderer jump table](original-modern-renderer-initialization.md#original-numeric-selection-before-loading) sends both index 3 (Voodoo candidate) and index 4 (Voodoo2 candidate) to `004b5ab8`. On the branch’s normal continuation, `004b5bd0` loads literal 4 and `004b5be1` stores it to `007a3a64`, satisfying the original setter’s nonzero test. Since both indices use that store, the gate alone does not support the release note’s Voodoo2-only wording. Actual DLL selection can differ through the environment override, and renderer output is a separate question.
+
 In 1.0.0 and 1.1.0, the shared startup sequence at `004b6074..004b608b` calls the [early driver classifier](original-modern-renderer-loading.md), reads its result from `007a3a54`, and stores `1 << (class & 31)` at `007a3a58`. For the classified basename prefixes d/v/s/other (6/4/1/0), the generated masks are `0x40/0x10/0x02/0x01`. The setter’s `0x50` test therefore admits the d and v classes on this initialization path. From 1.2.0 the setter instead consults the normalized LightBeams setting. These are static admission rules. Driver output remains untested.
 
 The original and1.2.0 complete78-byte bodies `00470ad0..00470b1e` differ
