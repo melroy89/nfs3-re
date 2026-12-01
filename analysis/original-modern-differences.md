@@ -673,6 +673,8 @@ The raw section grows 512 bytes, from `0x1b600` to `0x1b800`, at the same file o
 
 The [outside-function address map](original-modern-outside-function-index.md) now ranks all337 uncovered intervals containing changed bytes and retains their full changed-run/hash inventory. Its NOP/zero/other classes are byte observations, not semantic completion.
 
+A direct recheck of the pinned executables reproduces every initialized-data run's original and Modern bytes, the full section hashes, and each run's HIGHLOW overlap annotations. The union of the 605 runs equals the 11,576 unequal positions in the raw section comparison, with no overlap between runs. Reproduce by reading each raw extent from the manifest, taking the set of byte offsets that differ, and comparing it with the union of the listed half-open VA ranges after subtracting their common section base. A relocation operand overlaps a run when its four-byte span intersects it, even when some bytes in the operand are unchanged.
+
 The [initialized-data address index](original-modern-initialized-data-index.md) separately records all11,576 differing `DGROUP`/`.data` bytes in605 contiguous runs, with original/Modern bytes and relocation-operand annotations. It covers file-backed data only; types, object correspondence and initialization lifetimes still require explicit tracing.
 
 The [bounded ASCII string index](original-modern-string-index.md) lists112 Modern-only and186 original-only initialized-data text values with addresses;4027 values are shared. It excludes short/non-ASCII/control-containing text and other sections. Text candidates do not independently prove a feature or loaded dependency.
