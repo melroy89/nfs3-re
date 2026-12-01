@@ -1333,6 +1333,34 @@ For Modern's added race-entry renderer request there are two local ways to skip 
 
 In the official 1.6.1 DX7 DLL (SHA-256 `2a3d4bc54471ed351d39d3f10e655ba15162939a850dff6c310ab22d56e4258c`), the admitted selector `15h`, payload 4 branch at `60004c44..60004ca9` uses integer instructions. It calls helper `60008a10` four times. That helper also uses integer instructions in its local body. If `6001822c` is nonzero and the signed DWORD at `60058874` is nonpositive when a call enters, the helper skips its two internal preparation calls and dispatches directly through device vtable slot `+50h` at `60008a3e`. Checks apply separately to each of the four calls. This locates the external implementation boundary for the short route. The device method, optional preparation paths and runtime branch selection remain unverified for x87 preservation.
 
+The same DX7 request can reach arithmetic before the device state call.
+With a positive pending count at `60058874`, `60008a27` calls the flush at
+`60006f20`. The flush requires both `60058874` and `60058878` to be nonzero.
+It then calls `6000d580` at `60006f5e`, passing the buffer from `60017108`
+and the count from `60058874`. For each 32-byte record the helper loads
+binary32 X and Y at offsets 0 and 4, subtracts binary32 0.5
+(`6001544c`, file bytes `00 00 00 3f`), and stores each result as
+binary32 in place. The helper uses the incoming x87 control word and has
+no explicit control-word write. This is the same
+[coordinate adjustment helper](original-modern-renderer-texel-alignment.md)
+reached from a different caller. After it returns, the flush calls device
+slot `+68h` and clears both pending cells.
+
+If the setup flag at `6001822c` is clear, `60008810` can run before that
+arithmetic. Its local code is integer-only, as is the optional helper
+`60001830`. The indirect calls are the device slot `+14h` at `6000883c`,
+the object slot `+80h` at `60001847`, and the optional callback from
+`6007b874` at `60001870`. Thus the static path identifies where the
+inherited precision first becomes relevant in the local flush, and where
+an external implementation could already have changed it. The buffer
+writes are renderer output preparation. Race-state or replay effects
+would require separate evidence.
+
+Reproduced from the pinned 1.6.1 DX7 DLL above with
+`objdump -d -Mintel` over `60008810..60008860`, `60001830..6000187f`,
+`60006f20..60006f89` and `6000d580..6000d5ac`, and
+`objdump -s` over `6001544c..60015450`.
+
 ### Modern 1.0.0 retains the original precision switches at three boundaries
 
 The [recovered 1.0.0 baseline](original-modern-dll-candidates.md#recovered-100-package-separates-code-changes-from-renames)
