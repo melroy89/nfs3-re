@@ -26,6 +26,8 @@ Original `004d3f63..004d3f6b` calls the same about export and executes `TEST EAX
 
 The 266-byte suffix `004d3f6b..004d4075` is byte-identical. Both still call converter `004d37a0` at `004d3f97`, allocate/update through renderer slots `009ef968/009ef964`, calculate output texture-coordinate fields and release the temporary buffer. The converter itself changed, as the linked shape-conversion report documents, so this identical suffix does not establish identical texture contents.
 
+The full 293-byte texture creator at PE RVA `0xd3f50` matches the hosted original in all eleven retained Modern EXEs through 1.6.0. In 1.6.1 its only edit is the eight-byte query-and-test replacement. Compare the same 293-byte span after extracting each archived EXE. This dates the caller-side deletion to the release that replaced the converter's own query with a cached descriptor load. The texture creator still invokes that converter, so the two changes remove distinct queries along the same local call chain. External driver effects and texture output remain unmeasured.
+
 The Modern saved body union omits the six NOP bytes and therefore reports 287 body bytes and two changed in-body bytes. The complete envelope has 293 bytes and eight changed bytes. This is a coverage-boundary distinction, not conflicting measurements.
 
 ## Shared effect textures receive lower progress milestones
