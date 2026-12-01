@@ -455,8 +455,8 @@ and code-versus-data interpretation requiring separate evidence.
 | `0049559f..004955a0` | At `0049559f`, `c4` becomes NOP. | `0049559e: mov    eax,0x55e4c4` |
 | `004a354b..004a354c` | `ff` becomes alignment after the replacement race initializer returns at `004a354a`. | Original byte is the final displacement byte of the progress call at `004a3547`. [Race initializer comparison](original-modern-music-selection.md) |
 | `004a3557..004a3558` | `00` becomes alignment after the new loading-clock initializer returns at `004a3556`. | Original byte is part of the immediate in the abort return value assignment at `004a3555`. [Loading clock comparison](original-modern-loading-timing.md) |
-| `004b57f3..004b57f4` | At `004b57f3`, `08` becomes NOP. | `004b57f1: mov    DWORD PTR [esi],0x8` |
-| `004b5d83..004b5d84` | At `004b5d83`, `00` becomes NOP. | `004b5d7e: cmp    DWORD PTR ds:0x564364,0x0` |
+| `004b57f3..004b57f4` | One alignment NOP after the final helper return at `004b57f2`. | Original immediate byte in the selector-8 override at `004b57f1`. [Original selector priority](original-modern-renderer-loading.md) |
+| `004b5d83..004b5d84` | One alignment NOP after the final startup routine returns at `004b5d82`. | Original byte belongs to the readiness comparison at `004b5d7e` in the old PowerVR setup. [Renderer startup dispatch](original-modern-renderer-initialization.md) |
 | `004be89b..004be89c` | At `004be89b`, `02` becomes NOP. | `004be899: mov    ecx,0x280` |
 | `004beea3..004beea4` | At `004beea3`, `00` becomes NOP. | `004beea0: jg     0x4bef35` |
 | `004ccc3f..004ccc40` | At `004ccc3f`, `c3` becomes NOP. | `004ccc3f: ret` |
@@ -465,12 +465,12 @@ and code-versus-data interpretation requiring separate evidence.
 | `004dbc47..004dbc48` | At `004dbc47`, `e8` becomes NOP. | `004dbc47: call   0x4a33d0` |
 | `004e3013..004e3014` | At `004e3013`, `d1` becomes NOP. | `004e3012: not    ecx` |
 | `004f1ebb..004f1ebc` | At `004f1ebb`, `54` becomes NOP. | `004f1eba: fst    DWORD PTR [esp+0x8]` |
-| `004f8513..004f8514` | At `004f8513`, `24` becomes NOP. | `004f8512: mov    ds:0x9ef924,eax` |
-| `004f853b..004f853c` | At `004f853b`, `8b` becomes NOP. | `004f853b: mov    esi,DWORD PTR ds:0x564a6c` |
+| `004f8513..004f8514` | One alignment NOP between the final loader return and cleanup entry. | Original byte is part of the destination operand for a resolved export at `004f8512`. [Renderer binding and cleanup](original-modern-renderer-loading.md) |
+| `004f853b..004f853c` | One alignment NOP between the final cleanup return and descriptor refresh entry. | Original byte starts a load of the module handle for export resolution. [Renderer binding and cleanup](original-modern-renderer-loading.md) |
 | `004f9417..004f9418` | At `004f9417`, `89` becomes NOP. | `004f9417: mov    edx,eax` |
 | `004f943b..004f943c` | At `004f943b`, `14` becomes NOP. | `004f943a: add    BYTE PTR [esp],dl` |
 | `004fb713..004fb714` | At `004fb713`, `57` becomes NOP. | `004fb713: push   edi` |
-| `00517783..00517784` | At `00517783`, `5f` becomes NOP. | `00517783: pop    edi` |
+| `00517783..00517784` | One alignment NOP after the final video initializer returns at `00517782`. | Original byte is `POP EDI` in the video initializer epilogue. [Video initialization comparison](original-modern-renderer-lifecycle.md) |
 
 ## Research index coverage
 
