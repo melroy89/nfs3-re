@@ -754,6 +754,18 @@ Reproduce by grouping the two exclusive site sets and changed shared sites by 4 
 
 On page `00517000`, the retired snapshot bank at `00517170..00517580` accounts for 142 of the 154 original-only sites. It has no new sites or changed shared operands, consistent with the final NOP fill. The other 30 site changes all fall in the video setup region starting at original entry `00517610`. The original-only site at `0051761a` precedes the final entry at `00517620`. The rest of the page outside those two regions has no relocation-site changes under this comparison. [Snapshot code and dispatch evidence](original-modern-renderer-loading.md#removed-original-renderer-snapshot-bank) · [Paired video startup paths](original-modern-renderer-lifecycle.md)
 
+The loader page at `004f8000` accounts for 295 changed relocation sites. Partitioning by the final layout distinguishes pointers embedded in the code section from instruction operands.
+
+| Site VA range (end exclusive) | Original only | Modern only | Shared, value changed | Final contents |
+|---|---:|---:|---:|---|
+| `004f8000..004f8390` | 0 | 0 | 0 | Preceding code |
+| `004f8390..004f84a0` | 25 | 53 | 15 | 34 export-name/slot pairs |
+| `004f84a0..004f853c` | 25 | 10 | 1 | Table terminator, loader and cleanup |
+| `004f853c..004f85c0` | 20 | 5 | 2 | Descriptor refresh region |
+| `004f85c0..004f9000` | 139 | 0 | 0 | Retired code replaced by padding |
+
+The 68 final table fixups consist of 53 new sites and 15 reused addresses whose DWORDs changed. In the original those same addresses lie in loader code. This is a replacement of instructions with pointer data. Use the site RVA, not the DWORD's destination, to assign each row. [Renderer loader and export table](original-modern-renderer-loading.md)
+
 The 89 initialized-data sites with changed DWORDs are confined to two pages. Page `0055e000` contains 66 consecutive changed pointer entries at `0055eb34..0055ec3c` in the [command-line table](original-modern-command-line.md#table-contents-change-while-layout-remains), plus the [startup exception handler pointer](original-modern-startup-policy.md) at `0055e8cf`. The table count covers that full pointer span, while the ordinary switch scan uses its first 33 entries. Page `00556000` contains the other 22 sites, including the [rear-camera descriptors](original-modern-viewport-pose.md), the [fog descriptor](original-modern-state14.md) and [list pointer changes](original-modern-startup-requirements.md). The [initialized-data byte index](original-modern-initialized-data-index.md) retains the changed offsets and values. Four of the 22 sites are callback pointers, verified against the [menu registration table](original-modern-menu-callback-table.md):
 
 | Pointer site | Original → Modern target | Change |
