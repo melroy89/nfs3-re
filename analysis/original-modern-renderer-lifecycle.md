@@ -520,6 +520,8 @@ for a helper shared by the old and new viewport initializers.
 The matching earlier code does not establish identical descriptors
 from different renderer DLLs.
 
+The full decoded CALL census for slot `009ef980` drops from ten sites in 1.6.0 to two in 1.6.1. Of the ten old sites, seven become the direct cache reads above, `004b5b4e` becomes the reorganized texture-limit path, `004d3f63` drops the [unused texture-creation query](original-modern-texture-loading-followup.md), and loader call `004f874d` is superseded by `004f84e3`. The second final call, `004f853c`, belongs to the explicit refresh helper. Reproduce with `objdump -d -Mintel` and count CALL operands through `0x9ef980`. This partitions the old query call sites and identifies the two final publications. The counts measure static sites. Register-indirect calls and invocation frequencies remain outside the census.
+
 #### Release history of the seven direct call replacements
 
 Reading the six bytes at each old call address in the table above
