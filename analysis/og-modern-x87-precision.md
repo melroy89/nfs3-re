@@ -171,6 +171,8 @@ calls `0044ba30` within a frame; Modern reaches that same target directly at
 `004bc793`. These findings qualify incidental call removals separately from
 the substantive x87 policy change already described above.
 
+Both five-byte stubs match the hosted original through 1.4.0. Their original entry bytes change in 1.5.0, the same release that skips the two race-frame calls. At those addresses, 1.5.2–1.6.1 share the final bytes, which fall within or between the [fog helpers](original-modern-state14.md). The replacement at `00431c33` is one alignment NOP after the earlier fog helper returns at `00431c32`. Compare five file-backed bytes at PE RVAs `0x31c30` and `0x31c40` in the archived executables. Same-address instruction decoding no longer identifies callable entries for the original stubs.
+
 A linear disassembly census finds one decoded direct call to original
 `004bc660`, at `004bc793`. The call still targets the wrapper in every retained
 release through 1.4.0. In retained 1.5.0 it changes to a direct call to

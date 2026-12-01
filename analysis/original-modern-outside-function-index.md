@@ -441,7 +441,7 @@ and code-versus-data interpretation requiring separate evidence.
 | Outside-body interval | Verified byte replacement | Original linear decode |
 |---|---|---|
 | `0040ffb3..0040ffb4` | At `0040ffb3`, `00` becomes NOP. | `0040ffb1: inc    DWORD PTR [eax+0x0]` |
-| `00431c33..00431c34` | At `00431c33`, `5d` becomes NOP. | `00431c33: pop    ebp` |
+| `00431c33..00431c34` | The original stub epilogue becomes alignment between the final fog helpers at `00431c1c` and `00431c34`. | Original `POP EBP` belongs to the five-byte stub at `00431c30`. [Stub retirement](og-modern-x87-precision.md#complete-race-frame-partition-against-the-official-final-executable) · [Final fog helpers](original-modern-state14.md) |
 | `0043697f..00436980` | At `0043697f`, `c9` becomes NOP. | `0043697e: mov    ecx,ecx` |
 | `004376fb..004376fc` | At `004376fb`, `50` becomes NOP. | `004376f9: mov    WORD PTR [eax+0x6],dx` |
 | `00439cd3..00439cd4` | At `00439cd3`, `8d` becomes NOP. | `00439cd3: lea    eax,[eax+0x0]` |
@@ -516,7 +516,7 @@ This includes rows recording only a verified byte replacement and
 linear decode. Code inside saved function bodies and behavioral
 verification remain separate.
 
-Count coverage by intersecting the union of the half-open address ranges in the mechanism table with each interval's `changed_runs` from the JSON inventory. Do not require table ranges to match inventory endpoints: several rows deliberately cover only the changed run within a longer interval. The largest interval still lacking a route at this checkpoint is `0041a877..0041a8d0` (14 changed bytes).
+Count coverage by intersecting the union of the half-open address ranges in the mechanism table with each interval's `changed_runs` from the JSON inventory. Do not require table ranges to match inventory endpoints: several rows deliberately cover only the changed run within a longer interval.
 
 ## Largest removed startup span: entry-by-entry handoff
 
