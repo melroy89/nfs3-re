@@ -449,12 +449,12 @@ and code-versus-data interpretation requiring separate evidence.
 | `0044072f..00440730` | At `0044072f`, `00` becomes NOP. | `0044072a: lea    eax,[eax+0x0]` |
 | `0044a24b..0044a24c` | At `0044a24b`, `c6` becomes NOP. | `0044a24a: mov    esi,eax` |
 | `00472430..00472431` | At `00472430`, `00` becomes NOP. | `0047242c: call   0x4b56d0` |
-| `00472923..00472924` | At `00472923`, `75` becomes NOP. | `00472922: lea    esi,[ebp-0x10]` |
-| `0047a1b1..0047a1b2` | At `0047a1b1`, `19` becomes NOP. | `0047a1b0: je     0x47a1cb` |
+| `00472923..00472924` | `75` becomes padding in the retired timestamp-reader code. | Original `LEA ESI,[EBP-0x10]` at `00472922` prepares the source for copying the file-time value. [Configuration timestamp comparison](original-modern-config-loading.md#retained-file-load-prefix-removed-timestamp-comparison) |
+| `0047a1b1..0047a1b2` | `19` becomes padding after the environment-grid admission rewrite. | Original `JE` at `0047a1b0` skipped the grid when the incoming pass tag was 1. [Grid dispatcher comparison](original-modern-environment-grid.md) |
 | `0047b39f..0047b3a0` | At `0047b39f`, `00` becomes NOP. | `0047b39a: lea    eax,[eax+0x0]` |
 | `0049559f..004955a0` | At `0049559f`, `c4` becomes NOP. | `0049559e: mov    eax,0x55e4c4` |
-| `004a354b..004a354c` | At `004a354b`, `ff` becomes NOP. | `004a3547: call   0x495230` |
-| `004a3557..004a3558` | At `004a3557`, `00` becomes NOP. | `004a3555: mov    eax,0x1` |
+| `004a354b..004a354c` | `ff` becomes alignment after the replacement race initializer returns at `004a354a`. | Original byte is the final displacement byte of the progress call at `004a3547`. [Race initializer comparison](original-modern-music-selection.md) |
+| `004a3557..004a3558` | `00` becomes alignment after the new loading-clock initializer returns at `004a3556`. | Original byte is part of the immediate in the abort return value assignment at `004a3555`. [Loading clock comparison](original-modern-loading-timing.md) |
 | `004b57f3..004b57f4` | At `004b57f3`, `08` becomes NOP. | `004b57f1: mov    DWORD PTR [esi],0x8` |
 | `004b5d83..004b5d84` | At `004b5d83`, `00` becomes NOP. | `004b5d7e: cmp    DWORD PTR ds:0x564364,0x0` |
 | `004be89b..004be89c` | At `004be89b`, `02` becomes NOP. | `004be899: mov    ecx,0x280` |
