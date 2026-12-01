@@ -339,6 +339,17 @@ The supplied original and official 1.6.1 differ at 54 byte positions in their fi
 
 Reproduce by parsing the PE optional headers and comparing the first 1,024 bytes of the hash-pinned files. The stack and heap values are loader declarations. They do not measure runtime memory use or the separate game-pool allocations.
 
+All 54 changed header bytes can be assigned to PE structures at identical file offsets in the two baselines.
+
+| Structure | Changed bytes | Fields covered |
+|---|---:|---|
+| COFF file header | 4 | Timestamp |
+| PE32 optional header, excluding data directories | 19 | Uninitialized size, OS and subsystem versions, image size, checksum, stack and heap declarations |
+| Data directories | 12 | Import size (2), resource RVA and size (3), base relocation RVA and size (2), IAT RVA and size (5) |
+| Section headers | 19 | Code and data names (11), uninitialized section size (2), relocation RVA and raw size (2), resource RVA, raw size and raw pointer (4) |
+
+To reproduce, diff file offsets `0x000..0x400` and assign each unequal offset to the containing structure from the two PE header parses. The directory entries begin at offsets `0x100` (import), `0x108` (resource), `0x120` (relocation) and `0x158` (IAT). All changed header bytes fall within these four structure groups. This accounts for header bytes only. The contents of the pointed-to tables and downstream loader effects require separate evidence.
+
 The stack, heap, OS and subsystem declarations shown for final Modern are already present in 1.0.0 and match in all twelve retained Modern releases. The stored checksum is zero in 1.0.0 and 1.1.0. It is populated from 1.2.0 onward and matches recalculation in all ten later releases. To reproduce, extract the root `nfs3.exe` from each retained archive and compare those named optional-header fields. This dates the header changes separately from later startup and allocator changes.
 
 The uninitialized section starts at RVA `0x16e000` throughout. Its header has zero raw pointer and zero VirtualSize, with the length recorded in SizeOfRawData. Read the latter as a section declaration here. There are no file bytes for the section.
