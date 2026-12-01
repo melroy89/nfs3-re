@@ -399,7 +399,7 @@ The special640×480 case instead writes slot1 before reaching ordinary capacity/
 
 The248-byte region `6000462d..60004725` is entirely NOP in all three checked builders. That is a byte fact, not proof of the source or history of removed ordering code. The compared append/deduplication tail is retained140/150.
 
-**MP110-008 remains vendor-only as a comparative claim:** the early DX8 ordering mechanism is now documented, but its precise advertised difference from an earlier provider/catalog is not established. No actual API mode order, final visible list, refresh selection, complete consumer bounds or runtime mutation was observed. Do not equate a documented current ordering algorithm with proof of every historical ordering change.
+**MP110-008 has partial comparative support.** The [hosted original DX5 reference](original-modern-dx5-reference-pair.md) pre-seeds 800×600×16 at slot 2. Modern 1.1.0 DX8 starts ordinary appends at slot 2 and has no corresponding fixed 800×600 slot. With valid early-DX8 inputs where 1024×768×32 arrives before 800×600×32, those two ordinary entries can occupy slots 2 and 3 in that order. This establishes a concrete difference in record placement between the two available providers. The vendor's comparison baseline is unspecified, and the original DX5 seed depth differs from early DX8 admission. Actual API order, final visible menu order and the exact behavior of the upstream DX8 ancestor remain unverified.
 
 
 ### The 1.1.0 DX8 provider and game store different startup depths

@@ -1655,7 +1655,7 @@ Generated from the hash-pinned English README and the catalog by `python3 analys
 | MP110-005 | Original dx5.dll not always works on modern operating systems (e.g. Windows 8.1). That's why dx8.dll was created. | Claimed |
 | MP110-006 | Based on the dx8z.dll from the Motor City Online (uses DirectX 8). | Claimed |
 | MP110-007 | The driver hides resolutions lower than 640×480 pixels. | Partial |
-| MP110-008 | The driver reports resolutions in a slightly different order. | Claimed |
+| MP110-008 | Driver mode order | [Partial. Early DX8 append order differs from the original DX5 fixed-slot policy](original-modern-display-modes.md#dx8-ordinary-mode-order-is-append-order-with-a-special-slot). |
 | MP110-009 | The problem with ugly 16-bit menu was fixed by using 32-bit mode. | Partial |
 | MP110-010 | The problem with non-working video still not solved. It's recommended to disable the intro video by the NoMovie ini setting. | Partial |
 | MP110-011 | Renamed from voodoo2a.dll to voodoo2.dll. | Partial |
