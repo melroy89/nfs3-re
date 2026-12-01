@@ -766,6 +766,19 @@ The loader page at `004f8000` accounts for 295 changed relocation sites. Partiti
 
 The 68 final table fixups consist of 53 new sites and 15 reused addresses whose DWORDs changed. In the original those same addresses lie in loader code. This is a replacement of instructions with pointer data. Use the site RVA, not the DWORD's destination, to assign each row. [Renderer loader and export table](original-modern-renderer-loading.md)
 
+The configuration page at `00472000` accounts for 213 relocation-site changes. The counts below partition the page at known routine entries. Range ends are exclusive, and the labels identify the starting routines rather than every instruction in each range.
+
+| Site VA range | Original only | Modern only | Shared, value changed | Related code |
+|---|---:|---:|---:|---|
+| `00472000..004723f0` | 17 | 17 | 3 | Preceding helpers, including setting normalization |
+| `004723f0..00472820` | 53 | 9 | 0 | Header and default initialization |
+| `00472820..004728e0` | 1 | 0 | 0 | Configuration save entry and tail |
+| `004728e0..00472980` | 4 | 6 | 1 | Original timestamp helpers and reused code |
+| `00472980..00472d10` | 18 | 13 | 1 | Configuration load and post-load code |
+| `00472d10..00473000` | 37 | 33 | 0 | Display defaults and following code |
+
+The header/default initialization window has the largest net removal on this page (44 sites). The display-defaults window has 70 site changes but a net removal of only four. Compare type-3 RVAs and shared DWORD values as above, then group by these boundaries. This locates the changes. Individual operand and saved-setting semantics follow from the corresponding code paths. [Configuration load and save](original-modern-config-loading.md) · [Display defaults](original-modern-resolution-defaults.md)
+
 The 89 initialized-data sites with changed DWORDs are confined to two pages. Page `0055e000` contains 66 consecutive changed pointer entries at `0055eb34..0055ec3c` in the [command-line table](original-modern-command-line.md#table-contents-change-while-layout-remains), plus the [startup exception handler pointer](original-modern-startup-policy.md) at `0055e8cf`. The table count covers that full pointer span, while the ordinary switch scan uses its first 33 entries. Page `00556000` contains the other 22 sites, including the [rear-camera descriptors](original-modern-viewport-pose.md), the [fog descriptor](original-modern-state14.md) and [list pointer changes](original-modern-startup-requirements.md). The [initialized-data byte index](original-modern-initialized-data-index.md) retains the changed offsets and values. Four of the 22 sites are callback pointers, verified against the [menu registration table](original-modern-menu-callback-table.md):
 
 | Pointer site | Original → Modern target | Change |
