@@ -728,6 +728,8 @@ This supports a specific mechanism: important unchanged physics/input-replay ins
 
 All non-padding relocation entries in the 13 retained EXEs are type 3 (HIGHLOW), which identifies a DWORD to adjust when the image is rebased. The supplied original has 46,398 sites and 1.6.1 has 45,371. There are 44,193 shared site RVAs, 2,205 original-only sites (2,165 code, 40 initialized data), and 1,178 final-only sites (1,161 code, 17 initialized data). A shared site can still hold a different operand.
 
+The endpoint counts below use the hash-pinned supplied `nfs3_org.exe` and official 1.6.1. The hosted `history/nfs3_orig.7z` member has SHA-256 `8ace9af9d197a938f0ddd6b013f552104d23b34580b900a52f052ed800938fe2`. It yields the same relocation-site and stored-DWORD counts, though it is a distinct executable baseline.
+
 Comparing the four file-backed bytes at each shared site finds **325 changed stored DWORDs**. All shared sites fall within corresponding code or initialized-data sections in both baselines.
 
 | Section containing the relocation site | Equal DWORD | Changed DWORD |
