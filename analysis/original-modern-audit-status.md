@@ -1,5 +1,18 @@
 # Original versus Modern audit: current stopping point
 
+## Verified coverage and remaining questions
+
+The [main comparison](original-modern-differences.md) uses the supplied original `nfs3_org.exe` and official Modern Patch 1.6.1 as its endpoints. The separate hosted original supports historical checks where its identity is stated.
+
+| Evidence | Verified scope | Remaining work |
+|---|---|---|
+| [Release notes](original-modern-differences.md#complete-release-note-change-list) | 290 entries from 12 releases. 62 static-supported, 215 partial, 13 vendor-only. | For each consequential partial or vendor-only claim, use its catalogue link and missing evidence to decide whether it needs a historical binary, a code trace or a runtime comparison. |
+| [Code](original-modern-function-index.md) and [outside-function ranges](original-modern-outside-function-index.md#research-index-coverage) | All 41,441 unequal bytes accounted for, including 19,515 in saved function ranges and 21,926 outside them. All 361 changed saved entries have a report reference. | A report reference may only locate the code. Attribute unexplained changes where they affect the reconstruction module selected for work. |
+| [Initialized data](original-modern-initialized-data-index.md) | All 11,576 unequal bytes in 605 runs verified against the files, including recorded relocation overlaps. | Resolve the structure and initialization contracts needed by each reconstructed module. |
+| [Race precision](og-modern-x87-precision.md), replay and multiplayer | Static evidence shows explicit x87 switches and their release boundaries. Existing LAN tests showed a same-setup multiplayer session could connect and run. | Cross-version equivalence needs matched inputs and state at the same simulation ticks. The existing LAN session supplies no original-versus-Modern comparison. |
+
+The strongest open compatibility question is which x87 control word reaches the first divergent arithmetic operation on a matched race path. A controlled comparison would record the executable hashes, renderer profile, circuit, inputs, tick, control word and stored simulation state at the same boundaries in both builds. A replay or multiplayer mismatch would then need to be traced to its first observable difference before attributing it to arithmetic, timing or the data exchanged.
+
 ## Core comparison priorities
 
 The primary deliverable is an evidence-backed original/Modern comparison for reconstruction. Historical DLL/menu details support it; completing every historical/runtime unknown is not the next action. The shallow release-note inventory is complete, while exhaustive binary semantics and cross-version compatibility remain unproved.
