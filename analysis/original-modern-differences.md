@@ -806,6 +806,8 @@ The three consumer windows retain identical bytes in the hosted original and all
 
 Reproduce by comparing these file-backed windows at image-base-relative RVAs. Before 1.5.0, a consumer reached before registration or after clearing could see a null slot. From 1.5.0, the file-backed initial value already selects the callback route if it remains untouched. This is a startup-state distinction. The byte comparison does not establish when the consumers first execute in a live session.
 
+For the two remaining slots, a raw scan of the final EXE's file-backed sections finds neither their preferred VAs (`00567dd0`, `00567dd4`) nor their RVAs as little-endian DWORDs. The only literal encodings of their target VAs occur in the slots themselves. The disassembly does find direct calls at `00517732` and `0051774c` to target `005179d0`, independently of the stored pointer. It finds no direct CALL or JMP to `00517990`, whose short body calls `005178d0` and then the renderer slot `009ef940`. This narrows the evidence for use of the two stored pointers. Computed and indirect routes remain possible.
+
 ## 4. Import and resource changes
 
 Both executables have 207 import entries. Of these, 193 retain the same DLL, symbol or ordinal, and IAT address. Fourteen original bindings are removed and fourteen Modern bindings are added.
