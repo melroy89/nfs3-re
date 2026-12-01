@@ -1395,7 +1395,7 @@ Generated from the hash-pinned English README and the catalog by `python3 analys
 | MP161-004 | DX7 doesn't output 640×480×16 if this mode isn't supported. Also it returns sorted list of resolutions now. | Static |
 | MP161-005 | Redundant texture-loading renderer queries | Partial. [1.6.1 removes one query and uses cached descriptors on other paths](original-modern-texture-loading-followup.md). Speedup unmeasured. |
 | MP161-006 | More strict checking of validity of a thrash driver (a renderer). | Static |
-| MP161-007 | New error messages for some problematic situations: too long path to the root directory (it has not to be longer than 210 characters); thrash driver not found. | Partial |
+| MP161-007 | Root-path and renderer startup diagnostics | [Static-supported in 1.6.1](original-modern-startup-paths.md#release-note-correspondence-root-path-diagnostic). |
 | MP161-008 | DirectDrawLagFix was renamed to DisableMaxWindowedMode in the thrash.ini files. It is disabled by default now. | Partial |
 | MP161-009 | A new DirectDraw compatibility flag NoDwmOffForPrimaryLock was added to the thrash.ini files. | Partial |
 | MP161-010 | The game asks a renderer if it supports the fog effect. DX5 and SoftTri always report that they do not support the fog effect. | Partial |
