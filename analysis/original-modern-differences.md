@@ -779,6 +779,21 @@ The configuration page at `00472000` accounts for 213 relocation-site changes. T
 
 The header/default initialization window has the largest net removal on this page (44 sites). The display-defaults window has 70 site changes but a net removal of only four. Compare type-3 RVAs and shared DWORD values as above, then group by these boundaries. This locates the changes. Individual operand and saved-setting semantics follow from the corresponding code paths. [Configuration load and save](original-modern-config-loading.md) · [Display defaults](original-modern-resolution-defaults.md)
 
+The remaining two pages in the top-five ranking partition at the startup landmarks below. These are fixed-address windows in the original-to-final comparison, so the same window can contain different routines in the two EXEs.
+
+| Site VA range (end exclusive) | Original only | Modern only | Shared, value changed | Related code |
+|---|---:|---:|---:|---|
+| `004b5000..004b570c` | 75 | 26 | 5 | Startup settings and helpers |
+| `004b570c..004b5844` | 4 | 18 | 1 | Diagnostics and compatibility helpers |
+| `004b5844..004b5a58` | 34 | 47 | 2 | Renderer configuration constructor |
+| `004b5a58..004b6000` | 103 | 54 | 7 | Renderer startup and setup tail |
+| `004a3000..004a3690` | 15 | 13 | 0 | Code preceding the race-session entry |
+| `004a3690..004a38bc` | 3 | 0 | 0 | Race-session body |
+| `004a38bc..004a3db0` | 86 | 26 | 2 | Earlier application entry and final startup helpers |
+| `004a3db0..004a4000` | 25 | 10 | 3 | Final application entry, dispatch and following code |
+
+The three race-session removals at `004a36c8`, `004a36d1` and `004a36dd` all held the DWORD `00552854` in the supplied original and are NOP-filled in final. The separately documented byte match for that body is specifically 1.6.0→1.6.1. Together the fixed windows account for 376 renderer-page and 183 application-page site changes. [Renderer startup](original-modern-renderer-lifecycle.md) · [Application startup](original-modern-startup-policy.md)
+
 The 89 initialized-data sites with changed DWORDs are confined to two pages. Page `0055e000` contains 66 consecutive changed pointer entries at `0055eb34..0055ec3c` in the [command-line table](original-modern-command-line.md#table-contents-change-while-layout-remains), plus the [startup exception handler pointer](original-modern-startup-policy.md) at `0055e8cf`. The table count covers that full pointer span, while the ordinary switch scan uses its first 33 entries. Page `00556000` contains the other 22 sites, including the [rear-camera descriptors](original-modern-viewport-pose.md), the [fog descriptor](original-modern-state14.md) and [list pointer changes](original-modern-startup-requirements.md). The [initialized-data byte index](original-modern-initialized-data-index.md) retains the changed offsets and values. Four of the 22 sites are callback pointers, verified against the [menu registration table](original-modern-menu-callback-table.md):
 
 | Pointer site | Original → Modern target | Change |
