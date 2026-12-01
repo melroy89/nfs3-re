@@ -440,13 +440,13 @@ and code-versus-data interpretation requiring separate evidence.
 
 | Outside-body interval | Verified byte replacement | Original linear decode |
 |---|---|---|
-| `0040ffb3..0040ffb4` | At `0040ffb3`, `00` becomes NOP. | `0040ffb1: inc    DWORD PTR [eax+0x0]` |
+| `0040ffb3..0040ffb4` | One padding byte after the final return at `0040ffb2`. | `0040ffb1: inc    DWORD PTR [eax+0x0]` |
 | `00431c33..00431c34` | The original stub epilogue becomes alignment between the final fog helpers at `00431c1c` and `00431c34`. | Original `POP EBP` belongs to the five-byte stub at `00431c30`. [Stub retirement](og-modern-x87-precision.md#complete-race-frame-partition-against-the-official-final-executable) · [Final fog helpers](original-modern-state14.md) |
-| `0043697f..00436980` | At `0043697f`, `c9` becomes NOP. | `0043697e: mov    ecx,ecx` |
+| `0043697f..00436980` | One padding byte after the final return at `0043697c`. | `0043697e: mov    ecx,ecx` |
 | `004376fb..004376fc` | At `004376fb`, `50` becomes NOP. | `004376f9: mov    WORD PTR [eax+0x6],dx` |
-| `00439cd3..00439cd4` | At `00439cd3`, `8d` becomes NOP. | `00439cd3: lea    eax,[eax+0x0]` |
-| `0043fd43..0043fd44` | At `0043fd43`, `00` becomes NOP. | `0043fd3f: call   0x4d1850` |
-| `0044072f..00440730` | At `0044072f`, `00` becomes NOP. | `0044072a: lea    eax,[eax+0x0]` |
+| `00439cd3..00439cd4` | One padding byte after the final return at `00439cd2`. | `00439cd3: lea    eax,[eax+0x0]` |
+| `0043fd43..0043fd44` | One padding byte after the final return at `0043fd42`. | `0043fd3f: call   0x4d1850` |
+| `0044072f..00440730` | One padding byte after the final return at `0044072e`. | `0044072a: lea    eax,[eax+0x0]` |
 | `0044a24b..0044a24c` | At `0044a24b`, `c6` becomes NOP. | `0044a24a: mov    esi,eax` |
 | `00472430..00472431` | At `00472430`, `00` becomes NOP. | `0047242c: call   0x4b56d0` |
 | `00472923..00472924` | `75` becomes padding in the retired timestamp-reader code. | Original `LEA ESI,[EBP-0x10]` at `00472922` prepares the source for copying the file-time value. [Configuration timestamp comparison](original-modern-config-loading.md#retained-file-load-prefix-removed-timestamp-comparison) |
@@ -460,8 +460,8 @@ and code-versus-data interpretation requiring separate evidence.
 | `004be89b..004be89c` | Alignment between the final viewport wrapper return and the record writer at `004be89c`. | Original byte belongs to the fixed width 640 at `004be899`. [Viewport geometry](original-modern-viewport-geometry.md) |
 | `004beea3..004beea4` | Alignment between the final mode eligibility and scoring helpers. | Original byte belongs to the displacement of the mode-count limit branch at `004beea0`. [Mode selection](original-modern-mode-selection.md) |
 | `004ccc3f..004ccc40` | At `004ccc3f`, `c3` becomes NOP. | `004ccc3f: ret` |
-| `004d17af..004d17b0` | At `004d17af`, `c0` becomes NOP. | `004d17ae: mov    eax,eax` |
-| `004d188f..004d1890` | At `004d188f`, `89` becomes NOP. | `004d188f: mov    eax,edx` |
+| `004d17af..004d17b0` | One padding byte after the final return at `004d17ae`. | `004d17ae: mov    eax,eax` |
+| `004d188f..004d1890` | One padding byte after the final return at `004d188e`. | `004d188f: mov    eax,edx` |
 | `004dbc47..004dbc48` | Alignment after the replacement scene-load wrapper returns at `004dbc46`. | Original byte starts a cancellation poll call. The replacement still polls at `004dbc40`. [Loading sequence](original-modern-loading-timing.md) |
 | `004e3013..004e3014` | At `004e3013`, `d1` becomes NOP. | `004e3012: not    ecx` |
 | `004f1ebb..004f1ebc` | Alignment after the final timer helper returns at `004f1eba`. | Original byte is part of the stack-destination store at `004f1eba` in the old calibration code. [CPU and timer history](original-modern-cpu-tier.md) |
