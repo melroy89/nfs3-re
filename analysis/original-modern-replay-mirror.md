@@ -66,3 +66,9 @@ The original also exposes the separate HUD-enable branch through action 12. Bind
 Static evidence supports changes in the F7 toggle and eligibility predicate that feed retained refresh and presentation gates. **MP140-064 remains partial** because the final mirror render chain and output are unverified. The removal of renderer-mask admission is a separate observed change. Actual support across renderers remains untested.
 
 Pending: all enable-global initialization/reset paths, layout-field role across profiles, complete camera eligibility, nondefault input/remapping and rendered replay mirror behavior. This does not alter or validate replay trajectory/file compatibility; the audited changes concern presentation admission.
+
+### Paused-menu setup can already set the mirror opt-in
+
+Three other writers set `00791b1c` to 1 at `0044d4f0`, `0044d7d0` and `0044db00`. Each 54-byte initializer prefix loads EDX=1, copies settings from `006fbb4c` to `00662ca0` with no intervening call, then stores EDX to the flag. The first is registered by the paused HUD menu. This supplies another way for the mirror toggle to encounter a flag that is already set. It does not show that each initializer is reachable during replay.
+
+All three prefixes match byte for byte in the hosted original and all twelve retained Modern releases. The toggle and eligibility spans identified above also agree with the original through 1.3.1 and with final from 1.4.0 onward across the same archive set. Reproduce by reading 54 file-backed bytes at PE RVAs `0x4d4c0`, `0x4d7a0` and `0x4dad0` and comparing the existing toggle and eligibility ranges. This distinguishes the retained writers from the new readers added in 1.4.0. Which writer runs last in a live replay remains open. [Paused HUD registration](original-modern-hud-settings-policy.md)
