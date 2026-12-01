@@ -457,19 +457,19 @@ and code-versus-data interpretation requiring separate evidence.
 | `004a3557..004a3558` | `00` becomes alignment after the new loading-clock initializer returns at `004a3556`. | Original byte is part of the immediate in the abort return value assignment at `004a3555`. [Loading clock comparison](original-modern-loading-timing.md) |
 | `004b57f3..004b57f4` | One alignment NOP after the final helper return at `004b57f2`. | Original immediate byte in the selector-8 override at `004b57f1`. [Original selector priority](original-modern-renderer-loading.md) |
 | `004b5d83..004b5d84` | One alignment NOP after the final startup routine returns at `004b5d82`. | Original byte belongs to the readiness comparison at `004b5d7e` in the old PowerVR setup. [Renderer startup dispatch](original-modern-renderer-initialization.md) |
-| `004be89b..004be89c` | At `004be89b`, `02` becomes NOP. | `004be899: mov    ecx,0x280` |
-| `004beea3..004beea4` | At `004beea3`, `00` becomes NOP. | `004beea0: jg     0x4bef35` |
+| `004be89b..004be89c` | Alignment between the final viewport wrapper return and the record writer at `004be89c`. | Original byte belongs to the fixed width 640 at `004be899`. [Viewport geometry](original-modern-viewport-geometry.md) |
+| `004beea3..004beea4` | Alignment between the final mode eligibility and scoring helpers. | Original byte belongs to the displacement of the mode-count limit branch at `004beea0`. [Mode selection](original-modern-mode-selection.md) |
 | `004ccc3f..004ccc40` | At `004ccc3f`, `c3` becomes NOP. | `004ccc3f: ret` |
 | `004d17af..004d17b0` | At `004d17af`, `c0` becomes NOP. | `004d17ae: mov    eax,eax` |
 | `004d188f..004d1890` | At `004d188f`, `89` becomes NOP. | `004d188f: mov    eax,edx` |
-| `004dbc47..004dbc48` | At `004dbc47`, `e8` becomes NOP. | `004dbc47: call   0x4a33d0` |
+| `004dbc47..004dbc48` | Alignment after the replacement scene-load wrapper returns at `004dbc46`. | Original byte starts a cancellation poll call. The replacement still polls at `004dbc40`. [Loading sequence](original-modern-loading-timing.md) |
 | `004e3013..004e3014` | At `004e3013`, `d1` becomes NOP. | `004e3012: not    ecx` |
-| `004f1ebb..004f1ebc` | At `004f1ebb`, `54` becomes NOP. | `004f1eba: fst    DWORD PTR [esp+0x8]` |
+| `004f1ebb..004f1ebc` | Alignment after the final timer helper returns at `004f1eba`. | Original byte is part of the stack-destination store at `004f1eba` in the old calibration code. [CPU and timer history](original-modern-cpu-tier.md) |
 | `004f8513..004f8514` | One alignment NOP between the final loader return and cleanup entry. | Original byte is part of the destination operand for a resolved export at `004f8512`. [Renderer binding and cleanup](original-modern-renderer-loading.md) |
 | `004f853b..004f853c` | One alignment NOP between the final cleanup return and descriptor refresh entry. | Original byte starts a load of the module handle for export resolution. [Renderer binding and cleanup](original-modern-renderer-loading.md) |
 | `004f9417..004f9418` | At `004f9417`, `89` becomes NOP. | `004f9417: mov    edx,eax` |
 | `004f943b..004f943c` | At `004f943b`, `14` becomes NOP. | `004f943a: add    BYTE PTR [esp],dl` |
-| `004fb713..004fb714` | At `004fb713`, `57` becomes NOP. | `004fb713: push   edi` |
+| `004fb713..004fb714` | Alignment between the final INI helper return and the string reader at `004fb714`. | Original byte is `PUSH EDI` in the stack setup at `004fb710`. [Configuration readers](original-modern-configuration.md) |
 | `00517783..00517784` | One alignment NOP after the final video initializer returns at `00517782`. | Original byte is `POP EDI` in the video initializer epilogue. [Video initialization comparison](original-modern-renderer-lifecycle.md) |
 
 ## Research index coverage
