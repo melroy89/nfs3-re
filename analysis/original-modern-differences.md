@@ -788,9 +788,13 @@ The initialized-data sites present at only one endpoint partition as follows. Co
 | Modern only, `0054d750..0054d7e0` | 8 | GDI+ resolver names and JPEG parameter pointer described above. |
 | Modern only, `00555c0c`, `00555c10` | 2 | About page resource and token pointers. |
 | Modern only, `005612a4`, `005612a8` | 2 | File-backed window class and icon name pointers. [Window initialization](original-modern-window-handling.md) |
-| Modern only, `00567dc4..00567dd8` | 5 | Graphics callback targets `00517580`, `00517620`, `00517920`, `00517990`, `005179d0`. The table identifies the static targets. Callback lifetimes and all indirect callers still need tracing. |
+| Modern only, `00567dc4..00567dd8` | 5 | Graphics callback targets `00517580`, `00517620`, `00517920`, `00517990`, `005179d0`. These become file-backed defaults in 1.5.0. See the lifecycle note below. |
 
 The groups sum to 40 original-only and 17 Modern-only sites. Counts are relocation sites and can include fields in the same record.
+
+The five graphics slots start as zero DWORDs in the supplied original and all retained Modern releases through 1.4.0. Original setup installs the pointers at `004f885d..004f887a`, and the clear path writes zero to all five at `004f88cc..004f88ea`. Both store sequences are still present in 1.4.0 and disappear from the decoded direct references in 1.5.0, when the five file-backed defaults appear. Four defaults match the original installed target addresses, and the video initializer in slot `00567dc8` goes from original installed `00517610` to file-backed `00517630` in 1.5.0–1.6.0 and `00517620` in 1.6.1.
+
+The original and final EXEs both have decoded indirect calls through slots `00567dc4` at `00508597`, `00567dc8` at `00508a0f`, and `00567dcc` at `004eae0e`. No direct operand referring to either remaining slot is decoded in final. Reproduce by reading five DWORDs at PE RVA `0x167dc4` in each archive and filtering `objdump -d -Mintel` output for the slot addresses. This establishes the shift from runtime registration to file-backed initialization. It leaves computed references and runtime call order open. [Renderer lifecycle evidence](original-modern-renderer-lifecycle.md)
 
 ## 4. Import and resource changes
 
