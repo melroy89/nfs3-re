@@ -740,6 +740,18 @@ Comparing the four file-backed bytes at each shared site finds **325 changed sto
 
 To reproduce, intersect the type-3 site RVAs, confirm each four-byte range is within its section's raw extent in both images, then compare the DWORD at that RVA. These counts describe the stored operand at each site. A changed value may refer to a relocated object or to a different object, and an unchanged value may address data whose contents changed.
 
+The five largest code-page clusters account for 1,279 of the 3,562 code-site changes. Page counts use the address of the relocated DWORD, and count a moved site once at each of its old and new addresses.
+
+| Code page | Original only | Modern only | Shared, value changed | Related analysis |
+|---|---:|---:|---:|---|
+| `004b5000` | 216 | 145 | 15 | [Renderer configuration and startup](original-modern-renderer-lifecycle.md) |
+| `004f8000` | 209 | 68 | 18 | [Renderer binding and cleanup](original-modern-renderer-loading.md) |
+| `00472000` | 130 | 78 | 5 | [Configuration loading](original-modern-config-loading.md) |
+| `004a3000` | 129 | 49 | 5 | [Application startup](original-modern-startup-policy.md) |
+| `00517000` | 154 | 15 | 3 | [Renderer snapshot retirement and video initialization](original-modern-renderer-lifecycle.md) |
+
+Reproduce by grouping the two exclusive site sets and changed shared sites by 4 KiB page RVA within the matched code section. The remaining 2,283 sites are spread across other pages. These links identify investigated code on each page. A site-by-site mapping to instructions and data still needs the corresponding function or range comparison.
+
 The 89 initialized-data sites with changed DWORDs are confined to two pages. Page `0055e000` contains 66 consecutive changed pointer entries at `0055eb34..0055ec3c` in the [command-line table](original-modern-command-line.md#table-contents-change-while-layout-remains), plus the [startup exception handler pointer](original-modern-startup-policy.md) at `0055e8cf`. The table count covers that full pointer span, while the ordinary switch scan uses its first 33 entries. Page `00556000` contains the other 22 sites, including the [rear-camera descriptors](original-modern-viewport-pose.md), the [fog descriptor](original-modern-state14.md) and [list pointer changes](original-modern-startup-requirements.md). The [initialized-data byte index](original-modern-initialized-data-index.md) retains the changed offsets and values. Four of the 22 sites are callback pointers, verified against the [menu registration table](original-modern-menu-callback-table.md):
 
 | Pointer site | Original → Modern target | Change |
