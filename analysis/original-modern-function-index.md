@@ -8,6 +8,8 @@ A linked chapter may only mention a caller, unknown or partial span. Read its sc
 
 Original/official executable hashes and saved Modern function-inventory hash are checked when regenerating. Names/ranges remain Modern analysis metadata; same-address byte differences do not establish original function correspondence. The main summary, release-note catalog and generated function/outside-body indexes are excluded as reference sources.
 
+The current manifest was rechecked against the supplied original and official 1.6.1. For all 4,133 saved entries in the manifest, concatenating the listed body ranges reproduces both body hashes and each changed-byte count. Taking the union of the changed positions yields 19,515 distinct bytes inside the saved ranges. That union and the 21,926 changed positions in the outside-body manifest are disjoint and together equal a fresh direct comparison of all 41,441 changed positions in the matched code section. To reproduce, read the half-open ranges in manifest order for the per-function hashes, then use sets of VAs for the section comparison to avoid double-counting overlapping bodies. This verifies byte accounting. A report mention does not establish a behavioral explanation for the changed bytes it links to.
+
 The original code comparison also records **21,926 changed code bytes outside the saved Modern function ranges**. This table does not classify those bytes, enumerate all patch changes or cover data, assets, DLLs, imports and resources. See the [main comparison](original-modern-differences.md).
 
 | Modern entry | Saved analysis label | Body bytes | Changed bytes | Chapters mentioning an address in the saved body |
