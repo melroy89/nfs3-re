@@ -518,6 +518,8 @@ verification remain separate.
 
 Count coverage by intersecting the union of the half-open address ranges in the mechanism table with each interval's `changed_runs` from the JSON inventory. Do not require table ranges to match inventory endpoints: several rows deliberately cover only the changed run within a longer interval.
 
+The current index was checked directly against both hash-pinned EXEs. For each of the 337 intervals, the original and Modern span hashes and the exact positions of all unequal bytes match the JSON. The JSON's source hash also matches the retained function-diff manifest. The union of 340 address ranges in the mechanism and single-byte tables covers all 21,926 changed positions, with zero missing. Apply the range-intersection check to those tables only. The ranked inventory and baseline tables are summaries and do not independently establish a mechanism.
+
 ## Largest removed startup span: entry-by-entry handoff
 
 All12 original autoanalysis entry locators overlapping `004b5db1..004b67b0` now have explicit research routes below. The script checks exact entry-set equality and report/address presence, retaining report hashes in JSON. This is reviewed classification/navigation, not a claim that every byte, callee, alternate path or runtime effect is understood. The first row is only the overlapping tail of a longer initializer; entries alone do not partition every byte of the NOP run.
