@@ -82,3 +82,9 @@ The [menu binder](original-modern-menu-callback-table.md) copies this field to r
 This supplies another way for the mirror toggle to encounter a flag that is already set. It does not show that each initializer is reachable during replay.
 
 All three prefixes match byte for byte in the hosted original and all twelve retained Modern releases. The toggle and eligibility spans identified above also agree with the original through 1.3.1 and with final from 1.4.0 onward across the same archive set. Reproduce by reading 54 file-backed bytes at PE RVAs `0x4d4c0`, `0x4d7a0` and `0x4dad0` and comparing the existing toggle and eligibility ranges. This distinguishes the retained writers from the new readers added in 1.4.0. Which writer runs last in a live replay remains open. [Paused HUD registration](original-modern-hud-settings-policy.md)
+
+### Initial storage and direct flag references
+
+The flag at `00791b1c` lies in loader-zero-filled storage in all 13 retained EXEs. In each PE section table, RVA `0x391b1c` falls inside the declared uninitialized extent with a zero raw-data pointer. The initial zero is therefore a loader value, with no backing bytes in the file.
+
+The hosted original through 1.3.1 have nine decoded direct references to the flag. They include one zero store at `0048409c`, four set-to-one stores at `0044d4f0`, `0044d7d0`, `0044db00` and `004842d8`, and four comparisons. From 1.4.0 onward the old nine sites remain, and the eligibility and toggle changes add two comparisons at `00422aec` and `00484486` and a set-to-one store at `0048449b`. No later release adds a direct clear in this census. Reproduce with `objdump -d -Mintel` and filter decoded operands for `0x791b1c` in each extracted EXE. Computed or bulk writes and the order of writes during a replay session remain open.
