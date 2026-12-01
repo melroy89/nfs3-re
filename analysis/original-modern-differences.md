@@ -749,7 +749,19 @@ The 89 initialized-data sites with changed DWORDs are confined to two pages. Pag
 | `00556194` | `00454ea0` → `00454dc8` | Credits initializer changes its navigation bindings. [Credits setup](original-modern-credits-panorama.md) |
 | `00556198` | `00454e80` → `00454da8` | Credits transition moved. Its full original and Modern bodies are byte-identical. [Credits transition](original-modern-credits-panorama.md) |
 
-The other page entries still need a consolidated record-by-record crosswalk to their readers.
+The other 18 changed sites are fields in the following 20-byte frontend descriptors. Offsets are relative to the record start.
+
+| Record | Original → Modern token | Changed relocated fields |
+|---|---|---|
+| `00556550` | `level` → `rearcamera` | Name (+0), list (+4), selector storage (+0x10). [Rear-camera binding](original-modern-viewport-pose.md) |
+| `00556564` | `DownloadWebSite` → `mirrorlevel` | Name, list, selector storage. [Mirror-level binding](original-modern-night-lighting.md) |
+| `005566b8` | `winsize` | List and selector storage. [Window and resolution defaults](original-modern-resolution-defaults.md) |
+| `00556758`, `005567a8` | `viewangle`, `widescreen` | One list pointer per record. |
+| `005567bc`, `00556938` | `buyERTS`, `buyERTS_at100` → `hudtypesingle`, `hudtypesplit` | Name only in each record. [HUD binding](original-modern-hud-settings-policy.md) |
+| `00556924` | `buyERTS_at75` → `fog` | Name, list, selector storage. [Fog binding](original-modern-state14.md) |
+| `00556bcc`, `00556be0`, `00556bf4` | `enginesound`, `tunenames`, `menutunes` | One list pointer per record. [Audio list comparison](original-modern-startup-requirements.md) |
+
+Reproduce by reading five little-endian DWORDs at each record in both pinned EXEs, resolving field +0 as a string, and intersecting the changed DWORD addresses with the shared relocation sites. This census excludes fields that lost or gained a relocation, such as the original secondary list pointer at `00556558`. The two changed view list pointers are identified statically. Their list contents and menu effects still need tracing.
 
 The number of relocation blocks rises from 331 to 332 in 1.4.0, with a new block for RVA page `0x14d000`. Its eight non-padding entries in 1.4.0 cover seven GDI+ resolver name pointers at `0054d880..0054d8b8` (stride 8) and the JPEG quality value pointer at `0054d90c`. Official 1.6.1 has the same roles on that page, with the pointer fields moved to `0054d750..0054d788` and `0054d7dc`, respectively. The relocation block follows the added screenshot data and survives later moves within the page.
 
