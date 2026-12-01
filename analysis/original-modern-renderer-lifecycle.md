@@ -497,6 +497,18 @@ and uses a reorganized code window, as detailed in the
 | `004beec0` | `004beec0` |
 | `004d37bf` | `004d37be` |
 
+The cached descriptor serves several distinct data contracts. The offsets below are fields actually read on the inspected paths, with nested offsets kept separate from the descriptor itself.
+
+| Cache reader | Observed fields and use |
+|---|---|
+| `00488a8f` | Tests capability bytes at +0x74/+0x75, compares +0x70 against two size thresholds and checks +0x10/+0x14/+0x1c/+0x20 against 256. A separate path follows +0x220 and reads +0x14 of that object. |
+| `0049c5c6` | Follows the pointer at +0x30 and tests bit 0 of bytes +0x0c and +0x1c in the pointed-to record. |
+| `004b5bd6` | Uses the unsigned minimum of +0x14 and +0x20 for the [texture-limit calculation](original-modern-texture-limits.md). |
+| `004be582`, `004bed99`, `004beddd`, `004beec0` | Read +0x3c and +0x40 as the mode count and mode record table. [Mode selection](original-modern-mode-selection.md) |
+| `004d37bf` | Compares the +0x10/+0x1c and +0x14/+0x20 pairs for [shape conversion bounds](original-modern-shape-conversion.md). |
+
+These observations establish fields a reconstruction must preserve for the listed paths. They leave the complete descriptor layout and the provenance of each returned value open.
+
 In the mode-dimension helper `004be570..004be5d1` (end
 exclusive), only five bytes differ between the builds. The
 six-byte about call at `004be581` becomes a NOP plus the
