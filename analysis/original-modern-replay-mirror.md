@@ -69,6 +69,16 @@ Pending: all enable-global initialization/reset paths, layout-field role across 
 
 ### Paused-menu setup can already set the mirror opt-in
 
-Three other writers set `00791b1c` to 1 at `0044d4f0`, `0044d7d0` and `0044db00`. Each 54-byte initializer prefix loads EDX=1, copies settings from `006fbb4c` to `00662ca0` with no intervening call, then stores EDX to the flag. The first is registered by the paused HUD menu. This supplies another way for the mirror toggle to encounter a flag that is already set. It does not show that each initializer is reachable during replay.
+Three other writers set `00791b1c` to 1 at `0044d4f0`, `0044d7d0` and `0044db00`. Each 54-byte initializer prefix loads EDX=1, copies settings from `006fbb4c` to `00662ca0` with no intervening call, then stores EDX to the flag. All three writers are registered as paused HUD initializers in every retained EXE.
+
+| Static row | Menu token | Initializer at row +0x0c | Flag store |
+|---|---|---|---|
+| `00555db0` | `pshud` | `0044d4c0` | `0044d4f0` |
+| `00555dc8` | `pshud1p` | `0044d7a0` | `0044d7d0` |
+| `00555de0` | `pshud2p` | `0044dad0` | `0044db00` |
+
+The [menu binder](original-modern-menu-callback-table.md) copies this field to runtime descriptor +0x08. Read each 24-byte row from the archived EXE, resolve its first DWORD as a name and compare the pointer at +0x0c.
+
+This supplies another way for the mirror toggle to encounter a flag that is already set. It does not show that each initializer is reachable during replay.
 
 All three prefixes match byte for byte in the hosted original and all twelve retained Modern releases. The toggle and eligibility spans identified above also agree with the original through 1.3.1 and with final from 1.4.0 onward across the same archive set. Reproduce by reading 54 file-backed bytes at PE RVAs `0x4d4c0`, `0x4d7a0` and `0x4dad0` and comparing the existing toggle and eligibility ranges. This distinguishes the retained writers from the new readers added in 1.4.0. Which writer runs last in a live replay remains open. [Paused HUD registration](original-modern-hud-settings-policy.md)
