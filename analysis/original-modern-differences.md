@@ -796,6 +796,16 @@ The five graphics slots start as zero DWORDs in the supplied original and all re
 
 The original and final EXEs both have decoded indirect calls through slots `00567dc4` at `00508597`, `00567dc8` at `00508a0f`, and `00567dcc` at `004eae0e`. No direct operand referring to either remaining slot is decoded in final. Reproduce by reading five DWORDs at PE RVA `0x167dc4` in each archive and filtering `objdump -d -Mintel` output for the slot addresses. This establishes the shift from runtime registration to file-backed initialization. It leaves computed references and runtime call order open. [Renderer lifecycle evidence](original-modern-renderer-lifecycle.md)
 
+The three consumer windows retain identical bytes in the hosted original and all twelve archived Modern EXEs. The change to file-backed callback defaults therefore alters the inputs to existing dispatch code.
+
+| Slot | Checked VA window (end exclusive) | Retained branch |
+|---|---|---|
+| `00567dc4` | `00508510..005085a0` | Deselects the active raster window, then a non-null slot takes the override call at `00508597` instead of the local graphics restoration path. |
+| `00567dc8` | `005089d0..00508a17` | A non-null slot takes the mode-request override at `00508a0f`, bypassing the initial fallback mode dispatch. |
+| `00567dcc` | `004ead90..004eae16` | A non-null slot selects the callback at `004eae0e` and rejoins the raster selection routine to check the result. |
+
+Reproduce by comparing these file-backed windows at image-base-relative RVAs. Before 1.5.0, a consumer reached before registration or after clearing could see a null slot. From 1.5.0, the file-backed initial value already selects the callback route if it remains untouched. This is a startup-state distinction. The byte comparison does not establish when the consumers first execute in a live session.
+
 ## 4. Import and resource changes
 
 Both executables have 207 import entries. Of these, 193 retain the same DLL, symbol or ordinal, and IAT address. Fourteen original bindings are removed and fourteen Modern bindings are added.
