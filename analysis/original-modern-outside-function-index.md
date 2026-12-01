@@ -443,32 +443,32 @@ and code-versus-data interpretation requiring separate evidence.
 | `0040ffb3..0040ffb4` | One padding byte after the final return at `0040ffb2`. | `0040ffb1: inc    DWORD PTR [eax+0x0]` |
 | `00431c33..00431c34` | The original stub epilogue becomes alignment between the final fog helpers at `00431c1c` and `00431c34`. | Original `POP EBP` belongs to the five-byte stub at `00431c30`. [Stub retirement](og-modern-x87-precision.md#complete-race-frame-partition-against-the-official-final-executable) · [Final fog helpers](original-modern-state14.md) |
 | `0043697f..00436980` | One padding byte after the final return at `0043697c`. | `0043697e: mov    ecx,ecx` |
-| `004376fb..004376fc` | At `004376fb`, `50` becomes NOP. | `004376f9: mov    WORD PTR [eax+0x6],dx` |
+| `004376fb..004376fc` | One padding byte after the final return at `004376fa`. | `004376f9: mov    WORD PTR [eax+0x6],dx` |
 | `00439cd3..00439cd4` | One padding byte after the final return at `00439cd2`. | `00439cd3: lea    eax,[eax+0x0]` |
 | `0043fd43..0043fd44` | One padding byte after the final return at `0043fd42`. | `0043fd3f: call   0x4d1850` |
 | `0044072f..00440730` | One padding byte after the final return at `0044072e`. | `0044072a: lea    eax,[eax+0x0]` |
-| `0044a24b..0044a24c` | At `0044a24b`, `c6` becomes NOP. | `0044a24a: mov    esi,eax` |
-| `00472430..00472431` | At `00472430`, `00` becomes NOP. | `0047242c: call   0x4b56d0` |
+| `0044a24b..0044a24c` | One padding byte after the final return at `0044a24a`. | `0044a24a: mov    esi,eax` |
+| `00472430..00472431` | Padding skipped by the short jump at `0047242e`, after the final call to `004f2790`. | Original byte is the final displacement byte of the call at `0047242c`. [Configuration defaults](original-modern-config-loading.md) |
 | `00472923..00472924` | `75` becomes padding in the retired timestamp-reader code. | Original `LEA ESI,[EBP-0x10]` at `00472922` prepares the source for copying the file-time value. [Configuration timestamp comparison](original-modern-config-loading.md#retained-file-load-prefix-removed-timestamp-comparison) |
 | `0047a1b1..0047a1b2` | `19` becomes padding after the environment-grid admission rewrite. | Original `JE` at `0047a1b0` skipped the grid when the incoming pass tag was 1. [Grid dispatcher comparison](original-modern-environment-grid.md) |
-| `0047b39f..0047b3a0` | At `0047b39f`, `00` becomes NOP. | `0047b39a: lea    eax,[eax+0x0]` |
-| `0049559f..004955a0` | At `0049559f`, `c4` becomes NOP. | `0049559e: mov    eax,0x55e4c4` |
+| `0047b39f..0047b3a0` | One padding byte after the final return at `0047b39e`. | `0047b39a: lea    eax,[eax+0x0]` |
+| `0049559f..004955a0` | One padding byte after the final return at `0049559c`. | `0049559e: mov    eax,0x55e4c4` |
 | `004a354b..004a354c` | `ff` becomes alignment after the replacement race initializer returns at `004a354a`. | Original byte is the final displacement byte of the progress call at `004a3547`. [Race initializer comparison](original-modern-music-selection.md) |
 | `004a3557..004a3558` | `00` becomes alignment after the new loading-clock initializer returns at `004a3556`. | Original byte is part of the immediate in the abort return value assignment at `004a3555`. [Loading clock comparison](original-modern-loading-timing.md) |
 | `004b57f3..004b57f4` | One alignment NOP after the final helper return at `004b57f2`. | Original immediate byte in the selector-8 override at `004b57f1`. [Original selector priority](original-modern-renderer-loading.md) |
 | `004b5d83..004b5d84` | One alignment NOP after the final startup routine returns at `004b5d82`. | Original byte belongs to the readiness comparison at `004b5d7e` in the old PowerVR setup. [Renderer startup dispatch](original-modern-renderer-initialization.md) |
 | `004be89b..004be89c` | Alignment between the final viewport wrapper return and the record writer at `004be89c`. | Original byte belongs to the fixed width 640 at `004be899`. [Viewport geometry](original-modern-viewport-geometry.md) |
 | `004beea3..004beea4` | Alignment between the final mode eligibility and scoring helpers. | Original byte belongs to the displacement of the mode-count limit branch at `004beea0`. [Mode selection](original-modern-mode-selection.md) |
-| `004ccc3f..004ccc40` | At `004ccc3f`, `c3` becomes NOP. | `004ccc3f: ret` |
+| `004ccc3f..004ccc40` | One padding byte after the final return at `004ccc3c`. | `004ccc3f: ret` |
 | `004d17af..004d17b0` | One padding byte after the final return at `004d17ae`. | `004d17ae: mov    eax,eax` |
 | `004d188f..004d1890` | One padding byte after the final return at `004d188e`. | `004d188f: mov    eax,edx` |
 | `004dbc47..004dbc48` | Alignment after the replacement scene-load wrapper returns at `004dbc46`. | Original byte starts a cancellation poll call. The replacement still polls at `004dbc40`. [Loading sequence](original-modern-loading-timing.md) |
-| `004e3013..004e3014` | At `004e3013`, `d1` becomes NOP. | `004e3012: not    ecx` |
+| `004e3013..004e3014` | One padding byte after the final return at `004e3012`. | `004e3012: not    ecx` |
 | `004f1ebb..004f1ebc` | Alignment after the final timer helper returns at `004f1eba`. | Original byte is part of the stack-destination store at `004f1eba` in the old calibration code. [CPU and timer history](original-modern-cpu-tier.md) |
 | `004f8513..004f8514` | One alignment NOP between the final loader return and cleanup entry. | Original byte is part of the destination operand for a resolved export at `004f8512`. [Renderer binding and cleanup](original-modern-renderer-loading.md) |
 | `004f853b..004f853c` | One alignment NOP between the final cleanup return and descriptor refresh entry. | Original byte starts a load of the module handle for export resolution. [Renderer binding and cleanup](original-modern-renderer-loading.md) |
-| `004f9417..004f9418` | At `004f9417`, `89` becomes NOP. | `004f9417: mov    edx,eax` |
-| `004f943b..004f943c` | At `004f943b`, `14` becomes NOP. | `004f943a: add    BYTE PTR [esp],dl` |
+| `004f9417..004f9418` | One padding byte after the final return at `004f9416`. | `004f9417: mov    edx,eax` |
+| `004f943b..004f943c` | One padding byte after the final return at `004f943a`. | `004f943a: add    BYTE PTR [esp],dl` |
 | `004fb713..004fb714` | Alignment between the final INI helper return and the string reader at `004fb714`. | Original byte is `PUSH EDI` in the stack setup at `004fb710`. [Configuration readers](original-modern-configuration.md) |
 | `00517783..00517784` | One alignment NOP after the final video initializer returns at `00517782`. | Original byte is `POP EDI` in the video initializer epilogue. [Video initialization comparison](original-modern-renderer-lifecycle.md) |
 
