@@ -93,6 +93,17 @@ In the 1.6.0 → 1.6.1 comparison, the insertion shift at `004482a2` now compute
 
 The shorter collector also moves the following entries four bytes earlier. The initializer moves from `00448324` to `00448320`. It still skips enumeration when the count at `00a18260` is nonzero, and otherwise clears 51 DWORDs at `00a18264` before calling `004bed90` with collector `00448210`. The selected-row accessor moves from `0044834c` to `00448348`. Its complete 32-byte body matches at those two addresses. It still resets an out-of-range selection to zero before returning `00a18330 + index * 0x114`. The two following accessors move with it and read the same record fields at +0x10 and +0. Compare the file bytes of `00448324..00448380` in 1.6.0 with `00448320..0044837c` in 1.6.1. The [mode-selection report](original-modern-mode-selection.md) tracks the separate change inside the enumerator and the conditional zero-row fallback.
 
+All seven decoded direct call sites to the four moved entries follow them in 1.6.1.
+
+| Callee in 1.6.0 → 1.6.1 | Call sites in 1.6.0 → 1.6.1 |
+|---|---|
+| `00448324` → `00448320` | `00448399` → `00448395` |
+| `0044834c` → `00448348` | `0044836c` → `00448368`, `00448378` → `00448374`, and fixed site `00448508` |
+| `0044836c` → `00448368` | Fixed sites `00448631` and `00472de3` |
+| `00448378` → `00448374` | Fixed site `004a3408` |
+
+The three calls that move together with their callees retain their relative encoding. The four fixed call sites update their displacements. Reproduce with `objdump -d -Mintel`, searching for direct CALL and JMP operands to all eight entry addresses in both EXEs. No decoded direct CALL or JMP in 1.6.1 still targets any of the four old addresses. Computed targets and runtime selection are outside this census.
+
 The next three entries also move four bytes earlier in 1.6.1. Comparing each at its own entry yields the following:
 
 | Routine | 1.6.0 → 1.6.1 entry | Aligned byte differences |
