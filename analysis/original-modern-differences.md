@@ -761,7 +761,17 @@ The other 18 changed sites are fields in the following 20-byte frontend descript
 | `00556924` | `buyERTS_at75` → `fog` | Name, list, selector storage. [Fog binding](original-modern-state14.md) |
 | `00556bcc`, `00556be0`, `00556bf4` | `enginesound`, `tunenames`, `menutunes` | One list pointer per record. [Audio list comparison](original-modern-startup-requirements.md) |
 
-Reproduce by reading five little-endian DWORDs at each record in both pinned EXEs, resolving field +0 as a string, and intersecting the changed DWORD addresses with the shared relocation sites. This census excludes fields that lost or gained a relocation, such as the original secondary list pointer at `00556558`. The two changed view list pointers are identified statically. Their list contents and menu effects still need tracing.
+Reproduce by reading five little-endian DWORDs at each record in both pinned EXEs, resolving field +0 as a string, and intersecting the changed DWORD addresses with the shared relocation sites. This census excludes fields that lost or gained a relocation, such as the original secondary list pointer at `00556558`. The view lists also have a verified release timeline. Read the pointers at `0055675c` and `005567ac`, then decode little-endian WORD label IDs through the first zero in each archived EXE.
+
+| Release | `viewangle` IDs | `widescreen` IDs |
+|---|---|---|
+| Original and 1.0.0–1.3.1 | 274, 275 | 229, 228 |
+| 1.4.0 | 175, 274, 275 | 229, 228 |
+| 1.5.0 | 175, 274, 275 | 184, 1933 |
+| 1.5.1–1.5.3 | 175, 274, 275 | 1932, 1933 |
+| 1.6.0–1.6.1 | 1947–1950 | 1951–1954 |
+
+The angle list moves when the third choice appears in 1.4.0, then adds Automatic in 1.6.0 at the same address. The frame list moves twice, in 1.5.0 and 1.6.0, with a label ID change at the same address in 1.5.1. The linked reports trace the [angle chooser](original-modern-projection.md) and [Frame Size consumers](original-modern-frame-setting.md). Visible menu behavior and migration of persisted ordinals remain unverified.
 
 The number of relocation blocks rises from 331 to 332 in 1.4.0, with a new block for RVA page `0x14d000`. Its eight non-padding entries in 1.4.0 cover seven GDI+ resolver name pointers at `0054d880..0054d8b8` (stride 8) and the JPEG quality value pointer at `0054d90c`. Official 1.6.1 has the same roles on that page, with the pointer fields moved to `0054d750..0054d788` and `0054d7dc`, respectively. The relocation block follows the added screenshot data and survives later moves within the page.
 
