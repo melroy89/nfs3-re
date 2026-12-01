@@ -728,6 +728,16 @@ This supports a specific mechanism: important unchanged physics/input-replay ins
 
 All non-padding relocation entries in the 13 retained EXEs are type 3 (HIGHLOW), which identifies a DWORD to adjust when the image is rebased. The supplied original has 46,398 sites and 1.6.1 has 45,371. There are 44,193 shared site RVAs, 2,205 original-only sites (2,165 code, 40 initialized data), and 1,178 final-only sites (1,161 code, 17 initialized data). A shared site can still hold a different operand.
 
+Comparing the four file-backed bytes at each shared site finds **325 changed stored DWORDs**. All shared sites fall within corresponding code or initialized-data sections in both baselines.
+
+| Section containing the relocation site | Equal DWORD | Changed DWORD |
+|---|---:|---:|
+| Original `AUTO` / Modern `.code` | 39,357 | 236 |
+| Original `DGROUP` / Modern `.data` | 4,511 | 89 |
+| Total | 43,868 | 325 |
+
+To reproduce, intersect the type-3 site RVAs, confirm each four-byte range is within its section's raw extent in both images, then compare the DWORD at that RVA. These counts describe the stored operand at each site. A changed value may refer to a relocated object or to a different object, and an unchanged value may address data whose contents changed.
+
 The number of relocation blocks rises from 331 to 332 in 1.4.0, with a new block for RVA page `0x14d000`. Its eight non-padding entries in 1.4.0 cover seven GDI+ resolver name pointers at `0054d880..0054d8b8` (stride 8) and the JPEG quality value pointer at `0054d90c`. Official 1.6.1 has the same roles on that page, with the pointer fields moved to `0054d750..0054d788` and `0054d7dc`, respectively. The relocation block follows the added screenshot data and survives later moves within the page.
 
 Reproduce by parsing the archived EXEs with `pefile`, comparing `(entry.rva, entry.type)` across `DIRECTORY_ENTRY_BASERELOC`, and excluding type-0 padding. For the new block, read each relocated DWORD at its RVA and resolve the stored preferred VA in the same image. This accounts for relocation-site membership and the new block. It leaves operand-level attribution elsewhere and actual rebasing behavior open.
