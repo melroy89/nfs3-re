@@ -777,6 +777,21 @@ The number of relocation blocks rises from 331 to 332 in 1.4.0, with a new block
 
 Reproduce by parsing the archived EXEs with `pefile`, comparing `(entry.rva, entry.type)` across `DIRECTORY_ENTRY_BASERELOC`, and excluding type-0 padding. For the new block, read each relocated DWORD at its RVA and resolve the stored preferred VA in the same image. This accounts for relocation-site membership and the new block. It leaves operand-level attribution elsewhere and actual rebasing behavior open.
 
+The initialized-data sites present at only one endpoint partition as follows. Compare the type-3 RVA set differences, then read the file-backed DWORDs at those addresses in both images.
+
+| Sites | Count | Record or storage change |
+|---|---:|---|
+| Original only, `00555c70` through `00556108` | 8 | Cleared menu callback slots for Main, MainMult, MainSplt, Slides, Interior (two), Graphics and Funkeys. [Callback table](original-modern-menu-callback-table.md) |
+| Original only, `00556558` | 1 | The secondary list pointer disappears when `level` is replaced by `rearcamera`. |
+| Original only, `0055968c..005596b0` | 9 | Third track-length string pointer table cleared. [Track length text](original-modern-track-length-text.md) |
+| Original only, `0055fd3c..0055fd94` | 22 | Retired pointer bank. Modern reuses its first portion for switch and help text and zeroes the last five DWORDs. [Command-line text](original-modern-command-line.md) |
+| Modern only, `0054d750..0054d7e0` | 8 | GDI+ resolver names and JPEG parameter pointer described above. |
+| Modern only, `00555c0c`, `00555c10` | 2 | About page resource and token pointers. |
+| Modern only, `005612a4`, `005612a8` | 2 | File-backed window class and icon name pointers. [Window initialization](original-modern-window-handling.md) |
+| Modern only, `00567dc4..00567dd8` | 5 | Graphics callback targets `00517580`, `00517620`, `00517920`, `00517990`, `005179d0`. The table identifies the static targets. Callback lifetimes and all indirect callers still need tracing. |
+
+The groups sum to 40 original-only and 17 Modern-only sites. Counts are relocation sites and can include fields in the same record.
+
 ## 4. Import and resource changes
 
 Both executables have 207 import entries. Of these, 193 retain the same DLL, symbol or ordinal, and IAT address. Fourteen original bindings are removed and fourteen Modern bindings are added.
