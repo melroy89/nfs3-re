@@ -1393,7 +1393,7 @@ Generated from the hash-pinned English README and the catalog by `python3 analys
 | MP161-002 | DX8 supports fog effect. Thanks to Verok for investigation. | Partial |
 | MP161-003 | The DX7 graphical glitches like the black polygon near the Old Church were workarounded. | Partial |
 | MP161-004 | DX7 doesn't output 640×480×16 if this mode isn't supported. Also it returns sorted list of resolutions now. | Static |
-| MP161-005 | A small optimization of texture loading. The thrash_about isn't called when it is not really needed. | Partial |
+| MP161-005 | Redundant texture-loading renderer queries | Partial. [1.6.1 removes one query and uses cached descriptors on other paths](original-modern-texture-loading-followup.md). Speedup unmeasured. |
 | MP161-006 | More strict checking of validity of a thrash driver (a renderer). | Static |
 | MP161-007 | New error messages for some problematic situations: too long path to the root directory (it has not to be longer than 210 characters); thrash driver not found. | Partial |
 | MP161-008 | DirectDrawLagFix was renamed to DisableMaxWindowedMode in the thrash.ini files. It is disabled by default now. | Partial |
