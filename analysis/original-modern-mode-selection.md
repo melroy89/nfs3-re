@@ -325,6 +325,8 @@ Those versions get the descriptor through the indirect call via
 with count zero, both forms skip the collector, so the empty-list
 outcome above does not depend on matching descriptor acquisition.
 
+The 1.6.1 descriptor substitution shortens the load at `004bed99` and `004beddd) by one byte each. Align the enumerator suffixes at `004bed9f..004bedcb` (1.6.0) and `004bed9e..004bedca` (1.6.1). Only the low displacement byte of the call to fixed eligibility helper `004bee60` differs. The adjacent selector suffixes at `004bede3..004bee5f` and `004bede2..004bee5e` likewise retain their call targets `004bee60` and `004beea4`, with adjusted displacements. Their epilogues exchange the order of restoring ESP from EBP and storing EAX through `[EBP+0x1c]`. The saved EAX destination still uses EBP in both. This byte-level alignment isolates the descriptor source change from the retained loops and selection arithmetic. A fresh about result and a cached descriptor can still differ at runtime.
+
 The graphics-menu commit path sets bit 0 at `00448500` before
 examining the selected and final rows. If those pointers match,
 it saves the packed sentinel and leaves the bit set. Otherwise it
