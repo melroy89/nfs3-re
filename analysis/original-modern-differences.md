@@ -1377,7 +1377,7 @@ MP150-028 still needs a pinned Motor City Online driver to verify the claimed DX
 <!-- BEGIN GENERATED MODERN CHANGE LIST -->
 ## Complete release-note change list
 
-Current catalog labels: **14 Claimed, 61 Static, 215 Partial, 0 Unresolved**. These are evidence labels, not a completion percentage.
+Current catalog labels: **13 Claimed, 62 Static, 215 Partial, 0 Unresolved**. These are evidence labels, not a completion percentage.
 
 This first-reference index includes all **290 release-note entries across 12 releases**, grouped newest first. Descriptions below reproduce the full source bullets, including vendor claims; they are not all independently verified differences between the supplied original and final Modern executables. Historical fixes, reversals, DLLs, assets and configuration changes are included. This is a release-history inventory, not an exhaustive inventory of undocumented binary changes.
 
@@ -1393,9 +1393,9 @@ Generated from the hash-pinned English README and the catalog by `python3 analys
 | MP161-002 | DX8 supports fog effect. Thanks to Verok for investigation. | Partial |
 | MP161-003 | The DX7 graphical glitches like the black polygon near the Old Church were workarounded. | Partial |
 | MP161-004 | DX7 doesn't output 640×480×16 if this mode isn't supported. Also it returns sorted list of resolutions now. | Static |
-| MP161-005 | Redundant texture-loading renderer queries | Partial. [1.6.1 removes one query and uses cached descriptors on other paths](original-modern-texture-loading-followup.md). Speedup unmeasured. |
+| MP161-005 | A small optimization of texture loading. The thrash_about isn't called when it is not really needed. | Partial |
 | MP161-006 | More strict checking of validity of a thrash driver (a renderer). | Static |
-| MP161-007 | Root-path and renderer startup diagnostics | [Static-supported in 1.6.1](original-modern-startup-paths.md#release-note-correspondence-root-path-diagnostic). |
+| MP161-007 | New error messages for some problematic situations: too long path to the root directory (it has not to be longer than 210 characters); thrash driver not found. | Static |
 | MP161-008 | DirectDrawLagFix was renamed to DisableMaxWindowedMode in the thrash.ini files. It is disabled by default now. | Partial |
 | MP161-009 | A new DirectDraw compatibility flag NoDwmOffForPrimaryLock was added to the thrash.ini files. | Partial |
 | MP161-010 | The game asks a renderer if it supports the fog effect. DX5 and SoftTri always report that they do not support the fog effect. | Partial |
@@ -1469,7 +1469,7 @@ Generated from the hash-pinned English README and the catalog by `python3 analys
 | MP150-004 | “Rear View Mirror” detail setting. Low is equivalent to the original; Medium is for better track 3D model and view distance; High is for the best track 3D model, clouds, lightnings, and light from the car headlights and cop flashers rendering. | Partial |
 | MP150-005 | Better proportions of the objects in the rear view mirror. | Partial |
 | MP150-006 | Fixed direction of the camera of the rear view mirror. The horizon is on the middle of the mirror now (for a better view). | Partial |
-| MP150-007 | Fixed a small horizon glitch at the edge of a screen when the wide view angle is enabled. | Partial. [The horizon-strip offset changes in 1.5.0](original-modern-environment-grid.md#150-reduces-an-offset-used-to-build-the-projected-strips). The visible edge fix remains unverified. |
+| MP150-007 | Fixed a small horizon glitch at the edge of a screen when the wide view angle is enabled. | Partial |
 | MP150-008 | An ability to enable or disable the fog effect directly from the graphics settings menu. | Partial |
 | MP150-009 | An ability to set volume of menu sounds separately from the volume of the ingame special effects. | Static |
 | MP150-010 | No more "Render_GetTm() raM out of raN" error for high poly cars. Corresponding buffer is increased from 0.8 MiB to 8 MiB. | Partial |
@@ -1655,7 +1655,7 @@ Generated from the hash-pinned English README and the catalog by `python3 analys
 | MP110-005 | Original dx5.dll not always works on modern operating systems (e.g. Windows 8.1). That's why dx8.dll was created. | Claimed |
 | MP110-006 | Based on the dx8z.dll from the Motor City Online (uses DirectX 8). | Claimed |
 | MP110-007 | The driver hides resolutions lower than 640×480 pixels. | Partial |
-| MP110-008 | Driver mode order | [Partial. Early DX8 append order differs from the original DX5 fixed-slot policy](original-modern-display-modes.md#dx8-ordinary-mode-order-is-append-order-with-a-special-slot). |
+| MP110-008 | The driver reports resolutions in a slightly different order. | Partial |
 | MP110-009 | The problem with ugly 16-bit menu was fixed by using 32-bit mode. | Partial |
 | MP110-010 | The problem with non-working video still not solved. It's recommended to disable the intro video by the NoMovie ini setting. | Partial |
 | MP110-011 | Renamed from voodoo2a.dll to voodoo2.dll. | Partial |
