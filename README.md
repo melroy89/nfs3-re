@@ -1,28 +1,28 @@
-# NFS III Reversed Engineered
+<p align="center">
+  <img src="images/nfs3-re.png" alt="Need for Speed III: Hot Pursuit — Reverse Engineered" width="520">
+</p>
 
-Reverse engineering and decompilation of **Need for Speed III: Hot Pursuit** using Ghidra. All **4,046 identified internal functions are named**. The Ghidra project includes comments, types, and references. This project provides an annotated Ghidra database rather than a buildable game reconstruction.
+<p align="center">Explore the code behind <strong>Need for Speed III: Hot Pursuit</strong> in Ghidra.</p>
 
-The target is based on [VEG's Modern Patch v1.6.1](https://veg.by/en/projects/nfs3/), with small copyright and version-text changes in `nfs3.exe` and the setup menu preparing our local **1.6.2** version. The two modified files are included under [`nfs3_decomp.rep/Electronic Arts/Need For Speed III/`](nfs3_decomp.rep/Electronic%20Arts/Need%20For%20Speed%20III/):
+Browse the assembly and decompiled code for `nfs3.exe` in a ready-to-open Ghidra project. All **4,046 identified internal functions** have names. You can explore the analysis without installing the game.
 
-- `nfs3.exe`: local v1.6.2 version/About text and VEG & Melroy attribution.
-- `FEDATA/MENUS/setup.mnu`: updated `Visit veg.by (v1.6.2)` menu text.
-
-See [target provenance](docs/TARGET.md) for details and file fingerprints.
+<p align="center">
+  <a href="#clone-and-open">Open the project</a> &nbsp; | &nbsp;
+  <a href="#analysis-and-evidence">Explore the analysis</a> &nbsp; | &nbsp;
+  <a href="#contributing-and-license">Contribute</a>
+</p>
 
 ![NFS III analysis in Ghidra](images/nfs3_ghidra.png)
 
-*The annotated NFS III project in Ghidra.*
+## Clone and open
 
-## Bug reports and game improvements
+We use **Ghidra 12.1.4** with **JDK 21**. Keep `nfs3_decomp.gpr` and `nfs3_decomp.rep/` together.
 
-The reverse-engineered code and annotated Ghidra project give us a foundation for investigating bugs, implementing fixes, and adapting the game. You can now [open an issue](https://github.com/melroy89/nfs3-re/issues) to report a problem or propose an improvement, such as multiplayer changes, expanded race options, or adjustments to pursuit and traffic behavior.
-
-For bugs, include your game/patch version, operating system or Wine version, reproduction steps, and expected versus actual behavior. For feature requests, describe how you want the game to behave and why the change would help. Each proposal still needs investigation and in-game validation; see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
-
-## Install Ghidra
+<details>
+  <summary>Install Ghidra and check your Java version</summary>
 
 1. Download the latest stable release from [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases). Under **Assets**, choose the **`.zip` with `PUBLIC` in its name**, such as `ghidra_<version>_PUBLIC_<date>.zip`. Avoid the **Source code** archives.
-2. Install the **64-bit JDK** required by that release, as documented in its bundled `GettingStarted.html`. Our current environment uses **Ghidra 12.1.4 and JDK 21**. The JDK includes the Java runtime; a standalone JRE is insufficient.
+2. Install the **64-bit JDK** required by that release, as documented in its bundled `GettingStarted.html`. The JDK includes the Java runtime; a standalone JRE is insufficient.
 3. Extract Ghidra into a new directory and launch `./ghidraRun` on Linux/macOS or `ghidraRun.bat` on Windows.
 
 On Debian, Ubuntu, Linux Mint, and derivatives where the default JDK provides Java 21:
@@ -34,14 +34,23 @@ sudo apt install default-jdk
 
 Check with `java -version` and `javac -version`. Older distribution releases may default to an older JDK. If needed, install [Temurin 21](https://adoptium.net/temurin/releases/?version=21) separately. If Ghidra asks for a Java location, select the JDK directory containing `bin/`.
 
-## Clone and open
+</details>
 
 ```sh
 git clone https://github.com/melroy89/nfs3-re.git
 cd nfs3-re
 ```
 
-The checkout includes the complete Ghidra project layout:
+1. In Ghidra, choose **File → Open Project** and select `nfs3-re/nfs3_decomp.gpr`.
+2. Expand **Electronic Arts → Need For Speed III** and double-click **nfs3.exe**.
+3. Pick a function in **Symbol Tree → Functions** to see its assembly and pseudocode.
+
+Use **Window → Decompiler** to show the decompiler or press **G** to jump to an address.
+
+<details>
+  <summary>Why is the project file empty?</summary>
+
+The `.gpr` file is a project marker. Ghidra stores the analysis in the matching `.rep` directory. The folder you see inside Ghidra belongs to that database.
 
 ```text
 nfs3-re/
@@ -61,23 +70,34 @@ nfs3-re/
     └── versioned/
 ```
 
-The `.gpr` file is an empty project marker; the analysis is stored in the matching `.rep` directory. Keep them together.
+Save regularly. Save and close Ghidra before backing up the project, upgrading or committing database changes. See [release preparation](docs/RELEASE.md) for validation status.
 
-1. In Ghidra, choose **File → Open Project** and select **`nfs3-re/nfs3_decomp.gpr`**.
-2. Expand **Electronic Arts → Need For Speed III** and double-click **nfs3.exe**.
-3. Select a function under **Symbol Tree → Functions** to inspect its assembly and pseudocode. Use **Window → Decompiler** if the pane is hidden, or press **G** to navigate to an address.
-
-Only the two modified files listed above are tracked from the standalone game directory; all other game files remain excluded. These standalone files are **not needed to browse the saved analysis**: the similarly named folder inside Ghidra is part of the database. A separate game installation and its remaining assets are required to play.
-
-Save regularly. Save and close Ghidra before committing database changes, making backups, or upgrading. See [release preparation](docs/RELEASE.md) for validation status.
+</details>
 
 ## Analysis and evidence
 
-Research notes, retained evidence and reusable analysis helpers are indexed in [analysis/](analysis/README.md), with findings recorded in the [detailed notes](analysis/detailed-analysis-notes.md). See the [script guide](analysis/scripts/README.md) for dependencies, inputs and rerun commands. Evidence includes static calculations, isolated instruction probes, installed-asset inventories and selected runtime observations; each has different limitations. Most internal functions have descriptive names and annotations; a small generic-name backlog, behavioral validation and deeper decompilation remain ongoing.
+The analysis covers a local **1.6.2** build based on [VEG’s Modern Patch v1.6.1](https://veg.by/en/projects/nfs3/). The repository does not yet provide a buildable game. Playing requires a separate installation and its assets.
 
-Raw captures stay local under ignored `analysis/captures/`.
+- [Analysis index](analysis/README.md) lists research notes and supporting evidence.
+- [Detailed findings](analysis/detailed-analysis-notes.md) explain how functions were identified and which behaviours still need verification.
+- [Script guide](analysis/scripts/README.md) lists dependencies, inputs and commands for repeating the analysis.
 
-## How we approached the decompilation
+<details>
+  <summary>Which files changed in the local 1.6.2 build?</summary>
+
+Only two files from the standalone game directory are tracked under [Electronic Arts/Need For Speed III](nfs3_decomp.rep/Electronic%20Arts/Need%20For%20Speed%20III/).
+
+- `nfs3.exe` contains updated version and About text crediting VEG and Melroy.
+- `FEDATA/MENUS/setup.mnu` displays `Visit veg.by (v1.6.2)` in the setup menu.
+
+Ghidra saves annotations in its database without modifying the executable. See [target provenance](docs/TARGET.md) for file fingerprints.
+
+</details>
+
+<details>
+  <summary>How we named functions and checked the decompiled code</summary>
+
+Analysts assigned the function names. A few names remain generic, and the pseudocode reconstructs the compiled program. Static calculations, isolated instruction probes, installed-asset inventories and runtime observations each have different limitations.
 
 We combined reverse-engineering tools, AI-assisted analysis, and hands-on testing:
 
@@ -89,12 +109,24 @@ We combined reverse-engineering tools, AI-assisted analysis, and hands-on testin
 
 Names and explanations were grounded in assembly, callers, constants, and data flow. Selected numerical routines were checked by executing extracted original instructions in isolated test harnesses. For questions requiring live behavior, Melroy played specific scenarios under **Wine** while runtime memory was inspected and compared with the static analysis.
 
-The resulting names are descriptive analyst assignments; the pseudocode is a reconstruction of the compiled program. Evidence and remaining uncertainties are recorded in Ghidra and the [detailed analysis notes](analysis/detailed-analysis-notes.md). Analysis annotations are saved in the project without modifying the executable; the separate version/menu edits are described above.
+Raw captures stay local under the ignored `analysis/captures/` directory.
+
+</details>
 
 ## Contributing and license
 
-See [contribution guidance](CONTRIBUTING.md), [sharing analysis](docs/SHARING.md), and [release preparation](docs/RELEASE.md).
+[Open an issue](https://github.com/melroy89/nfs3-re/issues) to report a bug or suggest a game improvement. See the [contribution guide](CONTRIBUTING.md) and [instructions for sharing analysis](docs/SHARING.md).
 
-Original contributions are licensed under **Apache-2.0**; see [LICENSE](LICENSE) and [NOTICE](NOTICE). This does not relicense the game, VEG's patch, or imported third-party bytes in the databases. Review redistribution rights before publication.
+<details>
+  <summary>What to include in a bug report or feature request</summary>
+
+- **Bug reports** should include the game and patch versions, operating system or Wine version, steps to reproduce, and expected and actual behaviour.
+- **Feature requests** should describe what should change and why. Examples include multiplayer options, race settings and how police or traffic respond during a pursuit.
+
+Each proposal needs investigation and in-game validation.
+
+</details>
+
+Original contributions are licensed under **Apache-2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE). This does not relicense the game, VEG's patch, or imported third-party bytes in the databases. Review redistribution rights before publication.
 
 Credit to Electronic Arts, VEG, and the Ghidra authors. This independent project claims no affiliation or endorsement.
